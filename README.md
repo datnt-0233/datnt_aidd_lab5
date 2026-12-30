@@ -14,7 +14,7 @@ Backlog, estimate và báo cáo tiến độ cho hệ thống chuỗi kho lạnh
 - **Repo:** https://github.com/datnt-0233/datnt_aidd_lab5
 - **Project:** https://github.com/users/datnt-0233/projects/1
 - **Báo cáo HTML của skill:** [swp-report/report.html](./swp-report/report.html). GitHub chỉ hiện mã nguồn, tải tệp về rồi mở bằng trình duyệt.
-- **Mở thử bằng cửa sổ ẩn danh:** chưa ghi nhận.
+- **Mở thử bằng cửa sổ ẩn danh:** đã mở thử ngày 30/12/2026. Repo, Project và báo cáo tiến độ mở được trong cửa sổ ẩn danh của Chrome, không cần đăng nhập (AI mở và chụp màn hình).
 
 ## Cấu trúc repo
 
@@ -26,7 +26,7 @@ Backlog, estimate và báo cáo tiến độ cho hệ thống chuỗi kho lạnh
 | [estimate.md](./estimate.md) | Issue mẫu, cách quy giờ, tổng theo epic, so với LAB-1 |
 | [progress-report.md](./progress-report.md) | Báo cáo Sprint 1: trạng thái, burndown, rủi ro |
 | [AI-report.md](./AI-report.md) | Cách dùng AI, người review bước nào, chỗ tốt và chưa tốt |
-| [data/](./data/) | `backlog.json` là nguồn của mọi issue; `sprint-1-log.json` là nhật ký sprint giả lập; hai script kiểm số liệu |
+| [data/](./data/) | `backlog.json` là nguồn của mọi issue; `sprint-1-log.json` là nhật ký sprint giả lập; `burndown.svg` vẽ từ nhật ký đó; hai script kiểm số liệu |
 | [swp-report/](./swp-report/) | Báo cáo HTML của skill chấm SWP |
 | [skills/](./skills/) | `github-project-sync`: đưa backlog lên Project rồi đọc lại để so |
 | [.gitignore](./.gitignore) | Tệp không đưa lên repo |

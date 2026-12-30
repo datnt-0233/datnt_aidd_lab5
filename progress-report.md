@@ -44,16 +44,7 @@ Ngoài sprint còn 101 issue, 420 SWP, trạng thái Todo. Năm issue chưa xong
 
 SWP còn lại cuối mỗi ngày. Chỉ trừ khi issue Done, không trừ phần đang làm. Số tính từ [data/sprint-1-log.json](./data/sprint-1-log.json).
 
-```mermaid
-xychart-beta
-    title "SWP còn lại, Sprint 1 (giả lập)"
-    x-axis ["04/01", "05/01", "06/01", "07/01", "08/01", "11/01", "12/01", "13/01", "14/01", "15/01"]
-    y-axis "SWP" 0 --> 110
-    line [101, 82, 77, 58, 47, 39, 21, 8, 3, 0]
-    line [101, 82, 77, 58, 58, 50, 34, 24, 17, 16]
-```
-
-Đường kết thúc ở 0 là kế hoạch, đường kết thúc ở 16 là thực tế.
+![Burndown Sprint 1: kế hoạch về 0, thực tế còn 16 SWP](./data/burndown.svg)
 
 | Ngày | Kế hoạch | Thực tế | Lệch |
 |---|---|---|---|

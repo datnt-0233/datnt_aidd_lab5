@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" font-family="Helvetica,Arial,sans-serif" font-size="13"><rect width="800" height="380" fill="#fff"/><text x="70" y="28" font-size="16" font-weight="bold" fill="#222">SWP còn lại, Sprint 1 (giả lập)</text>
+<line x1="70" x2="682" y1="320.0" y2="320.0" stroke="#ddd"/><text x="60" y="324.0" text-anchor="end" fill="#555">0</text>
+<line x1="70" x2="682" y1="270.0" y2="270.0" stroke="#ddd"/><text x="60" y="274.0" text-anchor="end" fill="#555">20</text>
+<line x1="70" x2="682" y1="220.0" y2="220.0" stroke="#ddd"/><text x="60" y="224.0" text-anchor="end" fill="#555">40</text>
+<line x1="70" x2="682" y1="170.0" y2="170.0" stroke="#ddd"/><text x="60" y="174.0" text-anchor="end" fill="#555">60</text>
+<line x1="70" x2="682" y1="120.0" y2="120.0" stroke="#ddd"/><text x="60" y="124.0" text-anchor="end" fill="#555">80</text>
+<line x1="70" x2="682" y1="70.0" y2="70.0" stroke="#ddd"/><text x="60" y="74.0" text-anchor="end" fill="#555">100</text>
+<text x="70" y="345" text-anchor="middle" fill="#555">04/01</text>
+<text x="138" y="345" text-anchor="middle" fill="#555">05/01</text>
+<text x="206" y="345" text-anchor="middle" fill="#555">06/01</text>
+<text x="274" y="345" text-anchor="middle" fill="#555">07/01</text>
+<text x="342" y="345" text-anchor="middle" fill="#555">08/01</text>
+<text x="410" y="345" text-anchor="middle" fill="#555">11/01</text>
+<text x="478" y="345" text-anchor="middle" fill="#555">12/01</text>
+<text x="546" y="345" text-anchor="middle" fill="#555">13/01</text>
+<text x="614" y="345" text-anchor="middle" fill="#555">14/01</text>
+<text x="682" y="345" text-anchor="middle" fill="#555">15/01</text>
+<polyline points="70,67.5 138,115.0 206,127.5 274,175.0 342,202.5 410,222.5 478,267.5 546,300.0 614,312.5 682,320.0" fill="none" stroke="#777" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="70" cy="67.5" r="3.5" fill="#777"/><circle cx="138" cy="115.0" r="3.5" fill="#777"/><circle cx="206" cy="127.5" r="3.5" fill="#777"/><circle cx="274" cy="175.0" r="3.5" fill="#777"/><circle cx="342" cy="202.5" r="3.5" fill="#777"/><circle cx="410" cy="222.5" r="3.5" fill="#777"/><circle cx="478" cy="267.5" r="3.5" fill="#777"/><circle cx="546" cy="300.0" r="3.5" fill="#777"/><circle cx="614" cy="312.5" r="3.5" fill="#777"/><circle cx="682" cy="320.0" r="3.5" fill="#777"/><text x="694" y="324.0" fill="#777" font-weight="bold">Kế hoạch: 0</text>
+<polyline points="70,67.5 138,115.0 206,127.5 274,175.0 342,175.0 410,195.0 478,235.0 546,260.0 614,277.5 682,280.0" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-dasharray=""/><circle cx="70" cy="67.5" r="3.5" fill="#c2410c"/><circle cx="138" cy="115.0" r="3.5" fill="#c2410c"/><circle cx="206" cy="127.5" r="3.5" fill="#c2410c"/><circle cx="274" cy="175.0" r="3.5" fill="#c2410c"/><circle cx="342" cy="175.0" r="3.5" fill="#c2410c"/><circle cx="410" cy="195.0" r="3.5" fill="#c2410c"/><circle cx="478" cy="235.0" r="3.5" fill="#c2410c"/><circle cx="546" cy="260.0" r="3.5" fill="#c2410c"/><circle cx="614" cy="277.5" r="3.5" fill="#c2410c"/><circle cx="682" cy="280.0" r="3.5" fill="#c2410c"/><text x="694" y="284.0" fill="#c2410c" font-weight="bold">Thực tế: 16</text>
+</svg>
