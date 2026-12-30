@@ -1,0 +1,425 @@
+{
+ "note": "Dữ liệu giả lập cho bài tập. Không có đội, khách hàng hay code thật.",
+ "sprint": "Sprint 1",
+ "days": [
+  "2027-01-04",
+  "2027-01-05",
+  "2027-01-06",
+  "2027-01-07",
+  "2027-01-08",
+  "2027-01-11",
+  "2027-01-12",
+  "2027-01-13",
+  "2027-01-14",
+  "2027-01-15"
+ ],
+ "hoursPerDay": 6,
+ "maxLoad": 0.8,
+ "team": [
+  "BE-1",
+  "BE-2",
+  "FE-1",
+  "QA-1"
+ ],
+ "partTime": {
+  "BrSE-1": 2
+ },
+ "commit": [
+  {
+   "key": "E01-01a",
+   "assignee": "BE-2",
+   "start": "2027-01-04",
+   "planDone": "2027-01-05"
+  },
+  {
+   "key": "E01-01b",
+   "assignee": "BE-2",
+   "start": "2027-01-05",
+   "planDone": "2027-01-06"
+  },
+  {
+   "key": "E01-01c",
+   "assignee": "BE-2",
+   "start": "2027-01-06",
+   "planDone": "2027-01-07"
+  },
+  {
+   "key": "E01-01d",
+   "assignee": "BE-2",
+   "start": "2027-01-07",
+   "planDone": "2027-01-11"
+  },
+  {
+   "key": "E08-02",
+   "assignee": "BE-2",
+   "start": "2027-01-11",
+   "planDone": "2027-01-12"
+  },
+  {
+   "key": "E08-04",
+   "assignee": "BE-2",
+   "start": "2027-01-12",
+   "planDone": "2027-01-12"
+  },
+  {
+   "key": "E08-05a",
+   "assignee": "BE-2",
+   "start": "2027-01-13",
+   "planDone": "2027-01-13"
+  },
+  {
+   "key": "E08-05b",
+   "assignee": "BE-2",
+   "start": "2027-01-13",
+   "planDone": "2027-01-13"
+  },
+  {
+   "key": "E08-05e",
+   "assignee": "BE-2",
+   "start": "2027-01-13",
+   "planDone": "2027-01-13"
+  },
+  {
+   "key": "E02-01",
+   "assignee": "BE-1",
+   "start": "2027-01-05",
+   "planDone": "2027-01-07"
+  },
+  {
+   "key": "E02-03",
+   "assignee": "BE-1",
+   "start": "2027-01-07",
+   "planDone": "2027-01-08"
+  },
+  {
+   "key": "E02-04a",
+   "assignee": "BE-1",
+   "start": "2027-01-08",
+   "planDone": "2027-01-12"
+  },
+  {
+   "key": "E03-01",
+   "assignee": "BE-1",
+   "start": "2027-01-12",
+   "planDone": "2027-01-13"
+  },
+  {
+   "key": "E08-01",
+   "assignee": "BE-1",
+   "start": "2027-01-13",
+   "planDone": "2027-01-14"
+  },
+  {
+   "key": "E01-06",
+   "assignee": "FE-1",
+   "start": "2027-01-04",
+   "planDone": "2027-01-05"
+  },
+  {
+   "key": "E01-07",
+   "assignee": "FE-1",
+   "start": "2027-01-05",
+   "planDone": "2027-01-07"
+  },
+  {
+   "key": "E02-04b",
+   "assignee": "FE-1",
+   "start": "2027-01-07",
+   "planDone": "2027-01-12"
+  },
+  {
+   "key": "E02-05",
+   "assignee": "FE-1",
+   "start": "2027-01-08",
+   "planDone": "2027-01-13"
+  },
+  {
+   "key": "E11-01",
+   "assignee": "QA-1",
+   "start": "2027-01-04",
+   "planDone": "2027-01-05"
+  },
+  {
+   "key": "E08-12",
+   "assignee": "BrSE-1",
+   "start": "2027-01-04",
+   "planDone": "2027-01-08"
+  },
+  {
+   "key": "E08-13",
+   "assignee": "BrSE-1",
+   "start": "2027-01-11",
+   "planDone": "2027-01-15"
+  }
+ ],
+ "events": [
+  {
+   "date": "2027-01-04",
+   "key": "E08-12",
+   "to": "In Progress",
+   "note": "Gửi Yuki câu hỏi bốn ngày mốc, xin trả lời trước 08/01"
+  },
+  {
+   "date": "2027-01-04",
+   "key": "E01-01a",
+   "to": "In Progress",
+   "note": ""
+  },
+  {
+   "date": "2027-01-04",
+   "key": "E01-06",
+   "to": "In Progress",
+   "note": ""
+  },
+  {
+   "date": "2027-01-04",
+   "key": "E11-01",
+   "to": "In Progress",
+   "note": ""
+  },
+  {
+   "date": "2027-01-05",
+   "key": "E01-01a",
+   "to": "Done",
+   "note": ""
+  },
+  {
+   "date": "2027-01-05",
+   "key": "E01-06",
+   "to": "Done",
+   "note": ""
+  },
+  {
+   "date": "2027-01-05",
+   "key": "E11-01",
+   "to": "Done",
+   "note": ""
+  },
+  {
+   "date": "2027-01-05",
+   "key": "E01-01b",
+   "to": "In Progress",
+   "note": ""
+  },
+  {
+   "date": "2027-01-05",
+   "key": "E02-01",
+   "to": "In Progress",
+   "note": ""
+  },
+  {
+   "date": "2027-01-05",
+   "key": "E01-07",
+   "to": "In Progress",
+   "note": ""
+  },
+  {
+   "date": "2027-01-06",
+   "key": "E01-01b",
+   "to": "Done",
+   "note": ""
+  },
+  {
+   "date": "2027-01-06",
+   "key": "E01-01c",
+   "to": "In Progress",
+   "note": ""
+  },
+  {
+   "date": "2027-01-07",
+   "key": "E01-01c",
+   "to": "Done",
+   "note": ""
+  },
+  {
+   "date": "2027-01-07",
+   "key": "E02-01",
+   "to": "Done",
+   "note": ""
+  },
+  {
+   "date": "2027-01-07",
+   "key": "E01-07",
+   "to": "Done",
+   "note": ""
+  },
+  {
+   "date": "2027-01-07",
+   "key": "E01-01d",
+   "to": "In Progress",
+   "note": ""
+  },
+  {
+   "date": "2027-01-07",
+   "key": "E02-03",
+   "to": "In Progress",
+   "note": ""
+  },
+  {
+   "date": "2027-01-07",
+   "key": "E02-04b",
+   "to": "In Progress",
+   "note": "Làm trước với API giả lập, chờ E02-04a"
+  },
+  {
+   "date": "2027-01-08",
+   "key": "E02-03",
+   "to": "In Review",
+   "note": ""
+  },
+  {
+   "date": "2027-01-08",
+   "key": "E02-05",
+   "to": "In Progress",
+   "note": "Làm trước với API giả lập, chờ E02-04a"
+  },
+  {
+   "date": "2027-01-08",
+   "key": "E08-12",
+   "to": "Blocked",
+   "note": "Yuki chưa trả lời. Đã nhắc lần một"
+  },
+  {
+   "date": "2027-01-11",
+   "key": "E02-03",
+   "to": "In Progress",
+   "note": "QA-1 trả lại: vai trò Kiểm toán vẫn gọi được một API ghi"
+  },
+  {
+   "date": "2027-01-11",
+   "key": "E01-01d",
+   "to": "Done",
+   "note": ""
+  },
+  {
+   "date": "2027-01-11",
+   "key": "E08-02",
+   "to": "In Progress",
+   "note": ""
+  },
+  {
+   "date": "2027-01-11",
+   "key": "E08-13",
+   "to": "In Progress",
+   "note": "Gửi câu hỏi ca vắt cuối tháng và 960 giờ"
+  },
+  {
+   "date": "2027-01-12",
+   "key": "E02-03",
+   "to": "Done",
+   "note": "Sửa quyền, thêm kiểm mọi API ghi với 11 vai trò"
+  },
+  {
+   "date": "2027-01-12",
+   "key": "E02-04a",
+   "to": "In Progress",
+   "note": ""
+  },
+  {
+   "date": "2027-01-12",
+   "key": "E08-02",
+   "to": "Done",
+   "note": ""
+  },
+  {
+   "date": "2027-01-12",
+   "key": "E08-04",
+   "to": "In Progress",
+   "note": ""
+  },
+  {
+   "date": "2027-01-12",
+   "key": "E08-04",
+   "to": "Done",
+   "note": ""
+  },
+  {
+   "date": "2027-01-13",
+   "key": "E02-04a",
+   "to": "Done",
+   "note": ""
+  },
+  {
+   "date": "2027-01-13",
+   "key": "E02-04b",
+   "to": "Done",
+   "note": ""
+  },
+  {
+   "date": "2027-01-13",
+   "key": "E03-01",
+   "to": "In Progress",
+   "note": ""
+  },
+  {
+   "date": "2027-01-13",
+   "key": "E08-05a",
+   "to": "In Progress",
+   "note": ""
+  },
+  {
+   "date": "2027-01-13",
+   "key": "E08-12",
+   "to": "Blocked",
+   "note": "Nhắc lần hai. Yuki hẹn họp 19/01"
+  },
+  {
+   "date": "2027-01-14",
+   "key": "E08-05a",
+   "to": "Done",
+   "note": "Mất 7 giờ thay vì 2,5: ca sau lấn vào cửa sổ 24 giờ của ca trước, phải viết lại cách cắt cửa sổ"
+  },
+  {
+   "date": "2027-01-14",
+   "key": "E03-01",
+   "to": "Done",
+   "note": ""
+  },
+  {
+   "date": "2027-01-14",
+   "key": "E08-01",
+   "to": "In Progress",
+   "note": ""
+  },
+  {
+   "date": "2027-01-14",
+   "key": "E08-05b",
+   "to": "In Progress",
+   "note": ""
+  },
+  {
+   "date": "2027-01-15",
+   "key": "E08-05b",
+   "to": "Done",
+   "note": ""
+  },
+  {
+   "date": "2027-01-15",
+   "key": "E08-05e",
+   "to": "In Progress",
+   "note": ""
+  },
+  {
+   "date": "2027-01-15",
+   "key": "E08-05e",
+   "to": "In Review",
+   "note": ""
+  },
+  {
+   "date": "2027-01-15",
+   "key": "E02-05",
+   "to": "In Review",
+   "note": "Đã nối API thật, chờ QA-1 kiểm"
+  },
+  {
+   "date": "2027-01-15",
+   "key": "E08-01",
+   "to": "Blocked",
+   "note": "Chạy được với ngày thử GĐ-09, không nghiệm thu được vì thiếu ngày mốc thật"
+  }
+ ],
+ "actualHours": {
+  "E08-05a": 7,
+  "E02-03": 15.5
+ }
+}

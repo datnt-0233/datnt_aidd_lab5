@@ -61,6 +61,8 @@ class Sync:
         leaves = self.leaves(item["key"])
         if leaves != [item] and all(i["swp"] for i in leaves):  # mục cha chỉ ghi tổng trong nội dung, để trống trường điểm
             text += f"\n\n**Tổng từ {len(leaves)} mục con:** {sum(i['swp'] for i in leaves)} SWP · {sum(i['hours'] for i in leaves):g} giờ"
+        if item.get("status"):
+            text += "\n\n**Lưu ý:** trạng thái Sprint 1 là dữ liệu giả lập cho bài tập, chưa có code."
         return f"{text}\n\n<!-- key:{item['key']} -->"
 
     def leaves(self, key):
@@ -69,7 +71,7 @@ class Sync:
 
     def load_issues(self):
         q = """query($o:String!,$n:String!,$cursor:String){repository(owner:$o,name:$n){id issues(first:100,after:$cursor){
-          pageInfo{hasNextPage endCursor} nodes{id number title body parent{number} labels(first:20){nodes{name}}}}}}"""
+          pageInfo{hasNextPage endCursor} nodes{id number title body state parent{number} labels(first:20){nodes{name}}}}}}"""
         self.issues = {}
         for n in pages(q, lambda d: d["repository"]["issues"], o=self.owner, n=self.name):
             m = re.search(r"<!-- key:(E[\w-]+) -->", n["body"])
@@ -100,6 +102,9 @@ class Sync:
             if (now["title"], now["body"].replace("\r\n", "\n")) != (title, body):
                 changes.append((i["key"], {"id": now["id"], "title": title, "body": body}))
         self.batch("cập nhật", changes, "updateIssue", "UpdateIssueInput", 10)
+        closing = [(i["key"], {"issueId": self.issues[i["key"]]["id"], "stateReason": "COMPLETED"}) for i in scope
+                   if i.get("status") == "Done" and self.issues.get(i["key"], {}).get("state") == "OPEN"]
+        self.batch("đóng", closing, "closeIssue", "CloseIssueInput", 10)
         if self.apply:
             for i in self.items:
                 i["number"] = numbers.get(i["key"])
@@ -126,7 +131,7 @@ class Sync:
     def create(self, i):
         payload = {"title": f"[{i['key']}] {i['title']}", "body": self.body(i, {}), "labels": i["labels"]}
         made = json.loads(gh(["api", f"repos/{self.repo}/issues", "--input", "-"], json.dumps(payload)))
-        node = {"id": made["node_id"], "number": made["number"], "title": made["title"], "body": made["body"], "parent": None}
+        node = {"id": made["node_id"], "number": made["number"], "title": made["title"], "body": made["body"], "parent": None, "state": "OPEN"}
         if i["parent"]:
             self.link(i, node["id"])
             node["parent"] = {"number": self.issues[i["parent"]]["number"]}
@@ -250,6 +255,8 @@ class Sync:
                 bad.append(f"{k} sai nhãn")
             if now["body"].replace("\r\n", "\n") != self.body(i, numbers):
                 bad.append(f"{k} sai nội dung")
+            if now["state"] != ("CLOSED" if i.get("status") == "Done" else "OPEN"):
+                bad.append(f"{k} đang {now['state']}, không khớp trạng thái {i.get('status') or 'Todo'}")
             vals = self.values.get(now["number"], (None, {}))[1]
             bad += [f"{k} trường {f}: {vals.get(f)} ≠ {v}" for f, v in self.target(i).items() if vals.get(f) != v]
         extra = set(self.values) - set(numbers.values())

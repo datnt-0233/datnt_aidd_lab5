@@ -22,7 +22,8 @@
    "swp": null,
    "hours": null,
    "assignee": null,
-   "number": 10
+   "number": 10,
+   "status": "In Progress"
   },
   {
    "key": "E01-01",
@@ -44,7 +45,8 @@
    "swp": null,
    "hours": null,
    "assignee": null,
-   "number": 11
+   "number": 11,
+   "status": "Done"
   },
   {
    "key": "E01-01a",
@@ -65,7 +67,9 @@
    "swp": 6,
    "hours": 8.0,
    "assignee": "BE-2",
-   "number": 12
+   "number": 12,
+   "iteration": "Sprint 1",
+   "status": "Done"
   },
   {
    "key": "E01-01b",
@@ -88,7 +92,9 @@
    "swp": 5,
    "hours": 6.5,
    "assignee": "BE-2",
-   "number": 13
+   "number": 13,
+   "iteration": "Sprint 1",
+   "status": "Done"
   },
   {
    "key": "E01-01c",
@@ -111,7 +117,9 @@
    "swp": 5,
    "hours": 6.5,
    "assignee": "BE-2",
-   "number": 14
+   "number": 14,
+   "iteration": "Sprint 1",
+   "status": "Done"
   },
   {
    "key": "E01-01d",
@@ -136,7 +144,9 @@
    "swp": 8,
    "hours": 10.5,
    "assignee": "BE-2",
-   "number": 15
+   "number": 15,
+   "iteration": "Sprint 1",
+   "status": "Done"
   },
   {
    "key": "E01-02",
@@ -254,7 +264,9 @@
    "swp": 8,
    "hours": 10.5,
    "assignee": "FE-1",
-   "number": 20
+   "number": 20,
+   "iteration": "Sprint 1",
+   "status": "Done"
   },
   {
    "key": "E01-07",
@@ -278,7 +290,9 @@
    "swp": 6,
    "hours": 8.0,
    "assignee": "FE-1",
-   "number": 21
+   "number": 21,
+   "iteration": "Sprint 1",
+   "status": "Done"
   },
   {
    "key": "E01-08",
@@ -323,7 +337,8 @@
    "swp": null,
    "hours": null,
    "assignee": null,
-   "number": 23
+   "number": 23,
+   "status": "In Progress"
   },
   {
    "key": "E02-01",
@@ -347,7 +362,9 @@
    "swp": 8,
    "hours": 10.5,
    "assignee": "BE-1",
-   "number": 24
+   "number": 24,
+   "iteration": "Sprint 1",
+   "status": "Done"
   },
   {
    "key": "E02-02",
@@ -395,7 +412,9 @@
    "swp": 8,
    "hours": 10.5,
    "assignee": "BE-1",
-   "number": 26
+   "number": 26,
+   "iteration": "Sprint 1",
+   "status": "Done"
   },
   {
    "key": "E02-04",
@@ -417,7 +436,8 @@
    "swp": null,
    "hours": null,
    "assignee": null,
-   "number": 27
+   "number": 27,
+   "status": "Done"
   },
   {
    "key": "E02-04a",
@@ -441,7 +461,9 @@
    "swp": 6,
    "hours": 8.0,
    "assignee": "BE-1",
-   "number": 28
+   "number": 28,
+   "iteration": "Sprint 1",
+   "status": "Done"
   },
   {
    "key": "E02-04b",
@@ -465,7 +487,9 @@
    "swp": 4,
    "hours": 5.5,
    "assignee": "FE-1",
-   "number": 29
+   "number": 29,
+   "iteration": "Sprint 1",
+   "status": "Done"
   },
   {
    "key": "E02-05",
@@ -492,7 +516,9 @@
    "swp": 4,
    "hours": 5.5,
    "assignee": "FE-1",
-   "number": 30
+   "number": 30,
+   "iteration": "Sprint 1",
+   "status": "In Review"
   },
   {
    "key": "E02-06",
@@ -536,7 +562,8 @@
    "swp": null,
    "hours": null,
    "assignee": null,
-   "number": 32
+   "number": 32,
+   "status": "In Progress"
   },
   {
    "key": "E03-01",
@@ -559,8 +586,10 @@
    "role": "BE",
    "swp": 5,
    "hours": 6.5,
-   "assignee": "BE-2",
-   "number": 33
+   "assignee": "BE-1",
+   "number": 33,
+   "iteration": "Sprint 1",
+   "status": "Done"
   },
   {
    "key": "E03-02",
@@ -2170,7 +2199,8 @@
    "swp": null,
    "hours": null,
    "assignee": null,
-   "number": 98
+   "number": 98,
+   "status": "In Progress"
   },
   {
    "key": "E08-01",
@@ -2178,7 +2208,7 @@
    "parent": "E08",
    "kind": "issue",
    "title": "Phiên bản luật giờ lái và bốn ngày mốc",
-   "body": "Tổng theo tuần, tháng, năm phụ thuộc ngày bắt đầu kỳ; khách chưa cho ngày này.\n\n**Phạm vi**\n- Các giới hạn và bốn ngày mốc: đầu năm, đầu tháng, đầu tuần, mốc khối 2 tuần\n- Thẻ Luật giờ lái trên màn luật\n- Đổi giờ sang phút trước khi lưu\n\n**Không gồm**\n- Đoán ngày mốc thay khách\n\n**Tiêu chí nghiệm thu**\n- [ ] Thiếu một ngày mốc: không gửi duyệt được, M_151\n- [ ] Ngày bắt đầu tháng chỉ nhận 1 đến 28\n- [ ] Tuyến đã công bố giữ phiên bản luật cũ khi có bản mới\n\n**Nguồn:** LAB-4 U-04, PREMISE.md GĐ-09, LAB-4 GAP-01, LAB-4 GAP-02, LAB-4 GAP-15, LAB-4 ADR-003, LAB-4 ADR-005\n**Phụ thuộc:** {{E03-01}}, {{E02-04b}}",
+   "body": "Tổng theo tuần, tháng, năm phụ thuộc ngày bắt đầu kỳ; khách chưa cho ngày này.\n\n**Phạm vi**\n- Các giới hạn và bốn ngày mốc: đầu năm, đầu tháng, đầu tuần, mốc khối 2 tuần\n- Thẻ Luật giờ lái trên màn luật\n- Đổi giờ sang phút trước khi lưu\n\n**Không gồm**\n- Đoán ngày mốc thay khách\n\n**Tiêu chí nghiệm thu**\n- [ ] Thiếu một ngày mốc: không gửi duyệt được, M_151\n- [ ] Ngày bắt đầu tháng chỉ nhận 1 đến 28\n- [ ] Tuyến đã công bố giữ phiên bản luật cũ khi có bản mới\n\n**Nguồn:** LAB-4 U-04, PREMISE.md GĐ-09, LAB-4 GAP-01, LAB-4 GAP-02, LAB-4 GAP-15, LAB-4 ADR-003, LAB-4 ADR-005\n**Phụ thuộc:** {{E03-01}}, {{E02-04b}}, {{E08-12}}",
    "labels": [
     "task",
     "rb:gio-lai-2024"
@@ -2194,13 +2224,16 @@
    ],
    "dependsOn": [
     "E03-01",
-    "E02-04b"
+    "E02-04b",
+    "E08-12"
    ],
    "role": "BE",
    "swp": 5,
    "hours": 6.5,
-   "assignee": "BE-2",
-   "number": 99
+   "assignee": "BE-1",
+   "number": 99,
+   "iteration": "Sprint 1",
+   "status": "Blocked"
   },
   {
    "key": "E08-02",
@@ -2226,7 +2259,9 @@
    "swp": 5,
    "hours": 6.5,
    "assignee": "BE-2",
-   "number": 100
+   "number": 100,
+   "iteration": "Sprint 1",
+   "status": "Done"
   },
   {
    "key": "E08-03",
@@ -2326,7 +2361,9 @@
    "swp": 3,
    "hours": 4.0,
    "assignee": "BE-2",
-   "number": 104
+   "number": 104,
+   "iteration": "Sprint 1",
+   "status": "Done"
   },
   {
    "key": "E08-05",
@@ -2349,7 +2386,8 @@
    "swp": null,
    "hours": null,
    "assignee": null,
-   "number": 105
+   "number": 105,
+   "status": "In Progress"
   },
   {
    "key": "E08-05a",
@@ -2374,7 +2412,9 @@
    "swp": 2,
    "hours": 2.5,
    "assignee": "BE-2",
-   "number": 106
+   "number": 106,
+   "iteration": "Sprint 1",
+   "status": "Done"
   },
   {
    "key": "E08-05b",
@@ -2399,7 +2439,9 @@
    "swp": 1,
    "hours": 1.5,
    "assignee": "BE-2",
-   "number": 107
+   "number": 107,
+   "iteration": "Sprint 1",
+   "status": "Done"
   },
   {
    "key": "E08-05c",
@@ -2473,7 +2515,9 @@
    "swp": 1,
    "hours": 1.5,
    "assignee": "BE-2",
-   "number": 110
+   "number": 110,
+   "iteration": "Sprint 1",
+   "status": "In Review"
   },
   {
    "key": "E08-06",
@@ -2791,7 +2835,9 @@
    "swp": 3,
    "hours": 4.0,
    "assignee": "BrSE-1",
-   "number": 122
+   "number": 122,
+   "iteration": "Sprint 1",
+   "status": "Blocked"
   },
   {
    "key": "E08-13",
@@ -2813,7 +2859,9 @@
    "swp": 3,
    "hours": 4.0,
    "assignee": "BrSE-1",
-   "number": 123
+   "number": 123,
+   "iteration": "Sprint 1",
+   "status": "In Progress"
   },
   {
    "key": "E08-14",
@@ -3457,7 +3505,8 @@
    "swp": null,
    "hours": null,
    "assignee": null,
-   "number": 140
+   "number": 140,
+   "status": "In Progress"
   },
   {
    "key": "E11-01",
@@ -3477,8 +3526,10 @@
    "role": "BE",
    "swp": 5,
    "hours": 6.5,
-   "assignee": "BE-2",
-   "number": 141
+   "assignee": "QA-1",
+   "number": 141,
+   "iteration": "Sprint 1",
+   "status": "Done"
   },
   {
    "key": "E11-02",
