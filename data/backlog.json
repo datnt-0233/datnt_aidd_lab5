@@ -62,8 +62,8 @@
    ],
    "dependsOn": [],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 6,
+   "hours": 8.0,
    "assignee": "BE-2",
    "number": 12
   },
@@ -85,8 +85,8 @@
     "E01-01a"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "BE-2",
    "number": 13
   },
@@ -108,8 +108,8 @@
     "E01-01a"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "BE-2",
    "number": 14
   },
@@ -133,8 +133,8 @@
     "E01-01c"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 8,
+   "hours": 10.5,
    "assignee": "BE-2",
    "number": 15
   },
@@ -158,8 +158,8 @@
     "E01-01d"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 6,
+   "hours": 8.0,
    "assignee": "BE-2",
    "number": 16
   },
@@ -182,8 +182,8 @@
     "E01-02"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 6,
+   "hours": 8.0,
    "assignee": "BE-2",
    "number": 17
   },
@@ -205,8 +205,8 @@
     "E01-02"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "BE-2",
    "number": 18
   },
@@ -230,8 +230,8 @@
     "E01-02"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 6,
+   "hours": 8.0,
    "assignee": "BE-2",
    "number": 19
   },
@@ -251,8 +251,8 @@
    ],
    "dependsOn": [],
    "role": "FE",
-   "swp": null,
-   "hours": null,
+   "swp": 8,
+   "hours": 10.5,
    "assignee": "FE-1",
    "number": 20
   },
@@ -275,8 +275,8 @@
     "E01-06"
    ],
    "role": "FE",
-   "swp": null,
-   "hours": null,
+   "swp": 6,
+   "hours": 8.0,
    "assignee": "FE-1",
    "number": 21
   },
@@ -299,8 +299,8 @@
     "E01-02"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "BE-2",
    "number": 22
   },
@@ -344,8 +344,8 @@
     "E01-01a"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 8,
+   "hours": 10.5,
    "assignee": "BE-1",
    "number": 24
   },
@@ -368,8 +368,8 @@
     "E02-01"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BE-1",
    "number": 25
   },
@@ -392,8 +392,8 @@
     "E02-01"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 8,
+   "hours": 10.5,
    "assignee": "BE-1",
    "number": 26
   },
@@ -438,8 +438,8 @@
     "E02-03"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 6,
+   "hours": 8.0,
    "assignee": "BE-1",
    "number": 28
   },
@@ -462,8 +462,8 @@
     "E01-06"
    ],
    "role": "FE",
-   "swp": null,
-   "hours": null,
+   "swp": 4,
+   "hours": 5.5,
    "assignee": "FE-1",
    "number": 29
   },
@@ -489,8 +489,8 @@
     "E01-06"
    ],
    "role": "FE",
-   "swp": null,
-   "hours": null,
+   "swp": 4,
+   "hours": 5.5,
    "assignee": "FE-1",
    "number": 30
   },
@@ -511,8 +511,8 @@
    ],
    "dependsOn": [],
    "role": "PL",
-   "swp": null,
-   "hours": null,
+   "swp": 1,
+   "hours": 1.5,
    "assignee": "BrSE-1",
    "number": 31
   },
@@ -557,8 +557,8 @@
     "E02-04a"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "BE-2",
    "number": 33
   },
@@ -584,8 +584,8 @@
     "E02-04b"
    ],
    "role": "FE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "FE-1",
    "number": 34
   },
@@ -634,8 +634,8 @@
     "E03-01"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "BE-2",
    "number": 36
   },
@@ -660,8 +660,8 @@
     "E02-04b"
    ],
    "role": "FE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "FE-1",
    "number": 37
   },
@@ -710,8 +710,8 @@
     "E01-01b"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "BE-2",
    "number": 39
   },
@@ -735,8 +735,8 @@
     "E02-04b"
    ],
    "role": "FE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "FE-1",
    "number": 40
   },
@@ -758,8 +758,8 @@
     "E03-04a"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BE-2",
    "number": 41
   },
@@ -779,8 +779,8 @@
    ],
    "dependsOn": [],
    "role": "PL",
-   "swp": null,
-   "hours": null,
+   "swp": 1,
+   "hours": 1.5,
    "assignee": "BrSE-1",
    "number": 42
   },
@@ -846,8 +846,8 @@
     "E01-02"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 1,
+   "hours": 1.5,
    "assignee": "BE-1",
    "number": 45
   },
@@ -871,8 +871,8 @@
     "E03-01"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BE-1",
    "number": 46
   },
@@ -897,8 +897,8 @@
     "E01-02"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 1,
+   "hours": 1.5,
    "assignee": "BE-1",
    "number": 47
   },
@@ -922,8 +922,8 @@
     "E01-02"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 1,
+   "hours": 1.5,
    "assignee": "BE-1",
    "number": 48
   },
@@ -946,8 +946,8 @@
     "E01-02"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BE-1",
    "number": 49
   },
@@ -978,8 +978,8 @@
     "E01-05"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 10,
+   "hours": 13.5,
    "assignee": "BE-1",
    "number": 50
   },
@@ -1003,8 +1003,8 @@
     "E01-06"
    ],
    "role": "FE",
-   "swp": null,
-   "hours": null,
+   "swp": 4,
+   "hours": 5.5,
    "assignee": "FE-1",
    "number": 51
   },
@@ -1052,8 +1052,8 @@
     "E01-06"
    ],
    "role": "FE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "FE-1",
    "number": 53
   },
@@ -1078,8 +1078,8 @@
     "E02-04b"
    ],
    "role": "FE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "FE-1",
    "number": 54
   },
@@ -1103,8 +1103,8 @@
     "E06-04a"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 8,
+   "hours": 10.5,
    "assignee": "BE-1",
    "number": 55
   },
@@ -1128,8 +1128,8 @@
     "E04-02"
    ],
    "role": "FE",
-   "swp": null,
-   "hours": null,
+   "swp": 4,
+   "hours": 5.5,
    "assignee": "FE-1",
    "number": 56
   },
@@ -1176,8 +1176,8 @@
     "E04-02"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 6,
+   "hours": 8.0,
    "assignee": "BE-1",
    "number": 58
   },
@@ -1204,8 +1204,8 @@
     "E03-04a"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BE-1",
    "number": 59
   },
@@ -1229,8 +1229,8 @@
     "E04-07a"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 1,
+   "hours": 1.5,
    "assignee": "BE-1",
    "number": 60
   },
@@ -1256,8 +1256,8 @@
     "E01-06"
    ],
    "role": "FE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "FE-1",
    "number": 61
   },
@@ -1277,8 +1277,8 @@
    ],
    "dependsOn": [],
    "role": "PL",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BrSE-1",
    "number": 62
   },
@@ -1325,8 +1325,8 @@
     "E03-03a"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "BE-1",
    "number": 64
   },
@@ -1351,8 +1351,8 @@
     "E01-06"
    ],
    "role": "FE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "FE-1",
    "number": 65
   },
@@ -1376,8 +1376,8 @@
     "E01-06"
    ],
    "role": "FE",
-   "swp": null,
-   "hours": null,
+   "swp": 4,
+   "hours": 5.5,
    "assignee": "FE-1",
    "number": 66
   },
@@ -1401,8 +1401,8 @@
     "E05-01"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "BE-1",
    "number": 67
   },
@@ -1448,8 +1448,8 @@
     "E01-02"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 1,
+   "hours": 1.5,
    "assignee": "BE-1",
    "number": 69
   },
@@ -1473,8 +1473,8 @@
     "E01-02"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 1,
+   "hours": 1.5,
    "assignee": "BE-1",
    "number": 70
   },
@@ -1500,8 +1500,8 @@
     "E03-03a"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BE-1",
    "number": 71
   },
@@ -1526,8 +1526,8 @@
     "E01-02"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BE-1",
    "number": 72
   },
@@ -1550,8 +1550,8 @@
     "E01-02"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BE-1",
    "number": 73
   },
@@ -1581,8 +1581,8 @@
     "E05-01"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 6,
+   "hours": 8.0,
    "assignee": "BE-1",
    "number": 74
   },
@@ -1608,8 +1608,8 @@
     "E01-06"
    ],
    "role": "FE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "FE-1",
    "number": 75
   },
@@ -1629,8 +1629,8 @@
    ],
    "dependsOn": [],
    "role": "PL",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BrSE-1",
    "number": 76
   },
@@ -1699,8 +1699,8 @@
     "E05-05a"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BE-1",
    "number": 79
   },
@@ -1725,8 +1725,8 @@
     "E05-05d"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BE-1",
    "number": 80
   },
@@ -1750,8 +1750,8 @@
     "E05-05c"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 1,
+   "hours": 1.5,
    "assignee": "BE-1",
    "number": 81
   },
@@ -1777,8 +1777,8 @@
     "E05-06"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 6,
+   "hours": 8.0,
    "assignee": "BE-1",
    "number": 82
   },
@@ -1802,8 +1802,8 @@
     "E01-06"
    ],
    "role": "FE",
-   "swp": null,
-   "hours": null,
+   "swp": 4,
+   "hours": 5.5,
    "assignee": "FE-1",
    "number": 83
   },
@@ -1848,8 +1848,8 @@
     "E02-04a"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "BE-1",
    "number": 85
   },
@@ -1874,8 +1874,8 @@
     "E02-04b"
    ],
    "role": "FE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "FE-1",
    "number": 86
   },
@@ -1895,8 +1895,8 @@
    ],
    "dependsOn": [],
    "role": "PL",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BrSE-1",
    "number": 87
   },
@@ -1941,8 +1941,8 @@
     "E05-06"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BE-2",
    "number": 89
   },
@@ -1968,8 +1968,8 @@
     "E07-01"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 8,
+   "hours": 10.5,
    "assignee": "BE-2",
    "number": 90
   },
@@ -1992,8 +1992,8 @@
     "E07-02"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "BE-2",
    "number": 91
   },
@@ -2019,8 +2019,8 @@
     "E01-06"
    ],
    "role": "FE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "FE-1",
    "number": 92
   },
@@ -2046,8 +2046,8 @@
     "E07-03"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 4,
+   "hours": 5.5,
    "assignee": "BE-2",
    "number": 93
   },
@@ -2094,8 +2094,8 @@
     "E01-02"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 6,
+   "hours": 8.0,
    "assignee": "BE-2",
    "number": 95
   },
@@ -2119,8 +2119,8 @@
     "E07-06a"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "BE-2",
    "number": 96
   },
@@ -2144,8 +2144,8 @@
     "E08-07b"
    ],
    "role": "FE",
-   "swp": null,
-   "hours": null,
+   "swp": 4,
+   "hours": 5.5,
    "assignee": "FE-1",
    "number": 97
   },
@@ -2197,8 +2197,8 @@
     "E02-04b"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "BE-2",
    "number": 99
   },
@@ -2223,8 +2223,8 @@
     "E01-01d"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "BE-2",
    "number": 100
   },
@@ -2271,8 +2271,8 @@
     "E01-01c"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "BE-2",
    "number": 102
   },
@@ -2297,8 +2297,8 @@
     "E02-04b"
    ],
    "role": "FE",
-   "swp": null,
-   "hours": null,
+   "swp": 4,
+   "hours": 5.5,
    "assignee": "FE-1",
    "number": 103
   },
@@ -2323,8 +2323,8 @@
     "E08-02"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BE-2",
    "number": 104
   },
@@ -2371,8 +2371,8 @@
     "E08-04"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 2,
+   "hours": 2.5,
    "assignee": "BE-2",
    "number": 106
   },
@@ -2396,8 +2396,8 @@
     "E08-04"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 1,
+   "hours": 1.5,
    "assignee": "BE-2",
    "number": 107
   },
@@ -2422,8 +2422,8 @@
     "E08-04"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 2,
+   "hours": 2.5,
    "assignee": "BE-2",
    "number": 108
   },
@@ -2446,8 +2446,8 @@
     "E08-04"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 2,
+   "hours": 2.5,
    "assignee": "BE-2",
    "number": 109
   },
@@ -2470,8 +2470,8 @@
     "E08-04"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 1,
+   "hours": 1.5,
    "assignee": "BE-2",
    "number": 110
   },
@@ -2521,8 +2521,8 @@
     "E08-04"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BE-2",
    "number": 112
   },
@@ -2549,8 +2549,8 @@
     "E08-04"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BE-2",
    "number": 113
   },
@@ -2577,8 +2577,8 @@
     "E08-04"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BE-2",
    "number": 114
   },
@@ -2633,8 +2633,8 @@
     "E07-02"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "BE-2",
    "number": 116
   },
@@ -2660,8 +2660,8 @@
     "E01-06"
    ],
    "role": "FE",
-   "swp": null,
-   "hours": null,
+   "swp": 4,
+   "hours": 5.5,
    "assignee": "FE-1",
    "number": 117
   },
@@ -2685,8 +2685,8 @@
     "E07-02"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "BE-2",
    "number": 118
   },
@@ -2713,8 +2713,8 @@
     "E07-06a"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 6,
+   "hours": 8.0,
    "assignee": "BE-2",
    "number": 119
   },
@@ -2739,8 +2739,8 @@
     "E07-04"
    ],
    "role": "FE",
-   "swp": null,
-   "hours": null,
+   "swp": 4,
+   "hours": 5.5,
    "assignee": "FE-1",
    "number": 120
   },
@@ -2766,8 +2766,8 @@
     "E08-09"
    ],
    "role": "QA",
-   "swp": null,
-   "hours": null,
+   "swp": 8,
+   "hours": 10.5,
    "assignee": "QA-1",
    "number": 121
   },
@@ -2788,8 +2788,8 @@
    ],
    "dependsOn": [],
    "role": "PL",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BrSE-1",
    "number": 122
   },
@@ -2810,8 +2810,8 @@
    ],
    "dependsOn": [],
    "role": "PL",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BrSE-1",
    "number": 123
   },
@@ -2832,8 +2832,8 @@
    ],
    "dependsOn": [],
    "role": "PL",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BrSE-1",
    "number": 124
   },
@@ -2901,8 +2901,8 @@
     "E01-08"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BE-2",
    "number": 127
   },
@@ -2928,8 +2928,8 @@
     "E01-02"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "BE-2",
    "number": 128
   },
@@ -2955,8 +2955,8 @@
     "E09-01b"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "BE-2",
    "number": 129
   },
@@ -2982,8 +2982,8 @@
     "E04-07b"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 6,
+   "hours": 8.0,
    "assignee": "BE-2",
    "number": 130
   },
@@ -3007,8 +3007,8 @@
     "E09-03"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BE-2",
    "number": 131
   },
@@ -3033,8 +3033,8 @@
     "E09-02"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BE-2",
    "number": 132
   },
@@ -3059,8 +3059,8 @@
     "E01-05"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "BE-2",
    "number": 133
   },
@@ -3084,8 +3084,8 @@
     "E09-05"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "BE-2",
    "number": 134
   },
@@ -3136,8 +3136,8 @@
     "E01-06"
    ],
    "role": "FE",
-   "swp": null,
-   "hours": null,
+   "swp": 4,
+   "hours": 5.5,
    "assignee": "FE-1",
    "number": 136
   },
@@ -3163,8 +3163,8 @@
     "E01-06"
    ],
    "role": "FE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "FE-1",
    "number": 137
   },
@@ -3184,8 +3184,8 @@
    ],
    "dependsOn": [],
    "role": "PL",
-   "swp": null,
-   "hours": null,
+   "swp": 1,
+   "hours": 1.5,
    "assignee": "BrSE-1",
    "number": 138
   },
@@ -3207,8 +3207,8 @@
    ],
    "dependsOn": [],
    "role": "PL",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BrSE-1",
    "number": 139
   },
@@ -3275,8 +3275,8 @@
     "E06-02"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "BE-1",
    "number": 3
   },
@@ -3301,8 +3301,8 @@
     "E04-01c"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BE-1",
    "number": 4
   },
@@ -3327,8 +3327,8 @@
     "E04-01d"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 1,
+   "hours": 1.5,
    "assignee": "BE-1",
    "number": 5
   },
@@ -3351,8 +3351,8 @@
     "E10-01a"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BE-1",
    "number": 6
   },
@@ -3379,8 +3379,8 @@
     "E10-02"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 3,
+   "hours": 4.0,
    "assignee": "BE-1",
    "number": 7
   },
@@ -3409,8 +3409,8 @@
     "E01-06"
    ],
    "role": "FE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "FE-1",
    "number": 8
   },
@@ -3434,8 +3434,8 @@
     "E10-03"
    ],
    "role": "QA",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "QA-1",
    "number": 9
   },
@@ -3475,8 +3475,8 @@
    ],
    "dependsOn": [],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "BE-2",
    "number": 141
   },
@@ -3498,8 +3498,8 @@
     "E11-01"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 6,
+   "hours": 8.0,
    "assignee": "BE-2",
    "number": 142
   },
@@ -3522,8 +3522,8 @@
     "E01-04"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "BE-2",
    "number": 143
   },
@@ -3549,8 +3549,8 @@
     "E09-03"
    ],
    "role": "QA",
-   "swp": null,
-   "hours": null,
+   "swp": 8,
+   "hours": 10.5,
    "assignee": "QA-1",
    "number": 144
   },
@@ -3598,8 +3598,8 @@
     "E04-05"
    ],
    "role": "QA",
-   "swp": null,
-   "hours": null,
+   "swp": 8,
+   "hours": 10.5,
    "assignee": "QA-1",
    "number": 146
   },
@@ -3624,8 +3624,8 @@
     "E08-11"
    ],
    "role": "QA",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "QA-1",
    "number": 147
   },
@@ -3650,8 +3650,8 @@
     "E03-04b"
    ],
    "role": "QA",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "QA-1",
    "number": 148
   },
@@ -3679,8 +3679,8 @@
     "E10-04"
    ],
    "role": "QA",
-   "swp": null,
-   "hours": null,
+   "swp": 6,
+   "hours": 8.0,
    "assignee": "QA-1",
    "number": 149
   },
@@ -3707,8 +3707,8 @@
     "E08-01"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 5,
+   "hours": 6.5,
    "assignee": "BE-2",
    "number": 150
   },
@@ -3733,8 +3733,8 @@
     "E11-07"
    ],
    "role": "BE",
-   "swp": null,
-   "hours": null,
+   "swp": 10,
+   "hours": 13.5,
    "assignee": "BE-2",
    "number": 151
   },
@@ -3760,8 +3760,8 @@
     "E01-08"
    ],
    "role": "QA",
-   "swp": null,
-   "hours": null,
+   "swp": 8,
+   "hours": 10.5,
    "assignee": "QA-1",
    "number": 152
   }

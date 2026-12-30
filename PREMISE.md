@@ -36,6 +36,7 @@ Các giả định này chỉ lấp chỗ RFP và LAB-4 để ngỏ. Khách tr�
 | GĐ-14 | Khu còn lô vẫn ngừng dùng được | Q8 | E03-04a ([#39](https://github.com/datnt-0233/datnt_aidd_lab5/issues/39)) |
 | GĐ-15 | Đội làm tiếp từ code và bộ test luật của LAB-2, không viết lại từ đầu | `ADR-001` nói dùng lại được, chưa ai đo | Toàn bộ estimate |
 | GĐ-16 | Đăng nhập công ty và bản đồ thử với dịch vụ giả lập; khách cấp tài khoản thử sau | Chưa rõ nhà cung cấp cả hai | E02-01 ([#24](https://github.com/datnt-0233/datnt_aidd_lab5/issues/24)), E07-03 ([#91](https://github.com/datnt-0233/datnt_aidd_lab5/issues/91)). Giờ nối với dịch vụ thật chưa tính |
+| GĐ-17 | Đội làm có AI hỗ trợ. Giờ tính bằng SWP × 1,33 | Chưa có số đo tốc độ thật của đội | Toàn bộ giờ ước lượng. Sai giả định này thì sửa một hệ số, SWP giữ nguyên |
 
 ## 3. Hướng đã chốt
 

@@ -58,7 +58,14 @@ class Sync:
 
     def body(self, item, numbers):
         text = re.sub(r"\{\{(E[\w-]+)\}\}", lambda m: f"#{numbers[m[1]]}" if m[1] in numbers else m[1], item["body"])
+        leaves = self.leaves(item["key"])
+        if leaves != [item] and all(i["swp"] for i in leaves):  # mục cha chỉ ghi tổng trong nội dung, để trống trường điểm
+            text += f"\n\n**Tổng từ {len(leaves)} mục con:** {sum(i['swp'] for i in leaves)} SWP · {sum(i['hours'] for i in leaves):g} giờ"
         return f"{text}\n\n<!-- key:{item['key']} -->"
+
+    def leaves(self, key):
+        children = [i for i in self.items if i["parent"] == key]
+        return [x for c in children for x in self.leaves(c["key"])] or [i for i in self.items if i["key"] == key]
 
     def load_issues(self):
         q = """query($o:String!,$n:String!,$cursor:String){repository(owner:$o,name:$n){id issues(first:100,after:$cursor){

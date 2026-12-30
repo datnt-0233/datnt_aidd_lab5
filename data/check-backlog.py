@@ -73,6 +73,22 @@ for r in rows:
     elif m[4] and "lam-ro" not in by_key.get(m[4], {"labels": []})["labels"]:
         errors.append(f"{m[4]} không phải issue làm rõ")
 
+# Estimate: điểm, giờ và tổng phải khớp giữa backlog, báo cáo HTML và estimate.md
+if (ROOT / "estimate.md").exists():
+    report = json.loads(re.search(r'<script[^>]*type="application/json"[^>]*>(.*?)</script>', (ROOT / "swp-report/report.html").read_text(), re.S)[1])
+    scored = {int(i["issueRef"].split("#")[1]): i["finalSWP"] for i in report["issues"]}
+    estimate = (ROOT / "estimate.md").read_text().split("## 4.")[1].split("## 5.")[0]
+    for i in leaves:
+        if i["swp"] != scored.get(i["number"]):
+            errors.append(f"{i['key']} SWP {i['swp']} khác báo cáo {scored.get(i['number'])}")
+        if i["hours"] != int((i["swp"] or 0) * 1.33 * 2 + 0.5) / 2:
+            errors.append(f"{i['key']} giờ sai công thức")
+    for epic in sorted({i["epic"] for i in items}):
+        own = [i for i in leaves if i["epic"] == epic]
+        total = f"| {len(own)} | {sum(i['swp'] or 0 for i in own)} | {sum(i['hours'] or 0 for i in own):g} |".replace(".", ",")
+        if not re.search(rf"^\| {epic} .*{re.escape(total)}", estimate, re.M):
+            errors.append(f"estimate.md sai tổng {epic}, cần {total}")
+
 print(f"{len(items)} mục, {len(leaves)} mục nhỏ nhất, {len(rows)} chỗ hở")
 print("\n".join("LỖI " + e for e in errors) or "ĐẠT")
 sys.exit(bool(errors))
