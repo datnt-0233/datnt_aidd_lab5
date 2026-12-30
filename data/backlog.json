@@ -1,0 +1,3769 @@
+{
+ "product": "B",
+ "source": "LAB-4, nộp 2026-12-30",
+ "items": [
+  {
+   "key": "E01",
+   "epic": "E01",
+   "parent": null,
+   "kind": "epic",
+   "title": "Nền dữ liệu, giao dịch, tệp đính kèm, khung màn hình",
+   "body": "Phần nền mà mọi nghiệp vụ phía sau dùng chung.\n\n**Phạm vi**\n- Schema đích\n- Transaction, chống gửi trùng, nhật ký\n- Tệp đính kèm\n- Khung màn hình tiếng Nhật\n\n**Không gồm**\n- Luật nghiệp vụ của từng màn\n\n**Tiêu chí nghiệm thu**\n- [ ] Mọi issue con đã xong\n- [ ] Một API mẫu chạy đủ: kiểm quyền, transaction, gửi lại, mã lỗi tiếng Nhật\n\n**Nguồn:** LAB-4 U-01, LAB-4 U-07, LAB-4 U-22",
+   "labels": [
+    "epic"
+   ],
+   "specRefs": [
+    "U-01",
+    "U-07",
+    "U-22"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E01-01",
+   "epic": "E01",
+   "parent": "E01",
+   "kind": "issue",
+   "title": "Chuyển schema prototype LAB-2 sang bản đích",
+   "body": "Schema đích sửa 15 trong 20 bảng cũ và thêm 10 bảng.\n\n**Phạm vi**\n- Bốn phần theo nhóm bảng, chạy nối tiếp nhau\n\n**Không gồm**\n- Diễn tập chuyển phiên bản trên bản sao dữ liệu (E11-08)\n\n**Tiêu chí nghiệm thu**\n- [ ] Chạy từ database LAB-2 trống và database có dữ liệu mẫu đều không lỗi\n- [ ] Đủ 30 bảng\n\n**Nguồn:** LAB-4 U-01, LAB-4 GAP-08, LAB-4 YUKI_DB",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-01",
+    "GAP-08",
+    "YUKI_DB"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E01-01a",
+   "epic": "E01",
+   "parent": "E01-01",
+   "kind": "sub",
+   "title": "Schema: vai trò, luật, hợp đồng, yêu cầu duyệt",
+   "body": "Các bảng này phải có trước vì những bảng nghiệp vụ trỏ tới chúng.\n\n**Phạm vi**\n- Thêm user_roles, approval_requests\n- Thêm ngày hiệu lực và trạng thái cho rule_versions, customer_sku_contracts\n- Chép vai trò cũ sang bảng mới, admin cũ thành system_admin\n\n**Không gồm**\n- API và màn hình\n\n**Tiêu chí nghiệm thu**\n- [ ] Hai phiên bản luật cùng loại chồng ngày thì database từ chối\n- [ ] Một yêu cầu duyệt có người lập trùng người duyệt thì database từ chối\n- [ ] Chạy lại trên database đã có dữ liệu mẫu không mất dòng nào\n\n**Nguồn:** LAB-4 U-01, LAB-4 YUKI_DB",
+   "labels": [
+    "sub-task"
+   ],
+   "specRefs": [
+    "U-01",
+    "YUKI_DB"
+   ],
+   "dependsOn": [],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E01-01b",
+   "epic": "E01",
+   "parent": "E01-01",
+   "kind": "sub",
+   "title": "Schema: khu kho, phiếu nhập, lô, nhiệt độ, case",
+   "body": "Lô phải gắn khu kho thì mới suy ra được lô nào bị ảnh hưởng khi có báo động.\n\n**Phạm vi**\n- Thêm storage_areas, attachments, temp_log_imports, deviation_cases, deviation_case_lots\n- Thêm cột cho receipts, lots, lot_events, temp_logs, haccp_daily\n\n**Không gồm**\n- Luật tự cách ly\n\n**Tiêu chí nghiệm thu**\n- [ ] Lô mới không có khu thì database từ chối\n- [ ] Khu khác dải nhiệt với lô thì database từ chối\n- [ ] Trạng thái lô nhận đủ 5 giá trị, gồm pending\n\n**Nguồn:** LAB-4 U-01, LAB-4 YUKI_DB\n**Phụ thuộc:** {{E01-01a}}",
+   "labels": [
+    "sub-task"
+   ],
+   "specRefs": [
+    "U-01",
+    "YUKI_DB"
+   ],
+   "dependsOn": [
+    "E01-01a"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E01-01c",
+   "epic": "E01",
+   "parent": "E01-01",
+   "kind": "sub",
+   "title": "Schema: tài xế, tuyến, đơn, phân bổ, giao hàng",
+   "body": "Tuyến có phiên bản và giờ tài xế có sổ riêng, prototype chưa có cả hai.\n\n**Phạm vi**\n- Thêm driver_hour_entries, driver_opening_balances\n- Thêm số phiên bản cho routes, đơn tại điểm giao cho route_segments\n- Thêm số tham chiếu, điều kiện giao, khung giờ cho orders; giờ khách nhận cho deliveries\n\n**Không gồm**\n- Công thức giờ lái\n\n**Tiêu chí nghiệm thu**\n- [ ] Một mã tuyến có tối đa một bản nháp và một bản đang công bố, bản thứ hai bị database từ chối\n- [ ] Hai đơn cùng khách trùng số tham chiếu bị từ chối\n- [ ] Dữ liệu cũ thiếu cột mới vẫn đọc được\n\n**Nguồn:** LAB-4 U-01, LAB-4 YUKI_DB\n**Phụ thuộc:** {{E01-01a}}",
+   "labels": [
+    "sub-task"
+   ],
+   "specRefs": [
+    "U-01",
+    "YUKI_DB"
+   ],
+   "dependsOn": [
+    "E01-01a"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E01-01d",
+   "epic": "E01",
+   "parent": "E01-01",
+   "kind": "sub",
+   "title": "Trigger bất biến và RLS cho 30 bảng",
+   "body": "Lịch sử giao, sự kiện chặn và nhật ký không được sửa, kể cả khi code có lỗi.\n\n**Phạm vi**\n- Trigger chặn sửa, xóa ở bảng chỉ thêm\n- Tuyến đã công bố chỉ đổi được trạng thái sang superseded hoặc cancelled\n- Case đã đóng thì khóa\n- Bật RLS không policy trên mọi bảng\n\n**Không gồm**\n- Kiểm quyền theo vai trò ở API\n\n**Tiêu chí nghiệm thu**\n- [ ] Sửa hoặc xóa một dòng deliveries, block_events, audit_events đều lỗi\n- [ ] Đọc 30 bảng bằng khóa công khai trả về 0 dòng hoặc bị từ chối\n- [ ] Có test tự liệt kê bảng nào chưa bật RLS\n\n**Nguồn:** LAB-4 U-01, LAB-4 YUKI_DB, LAB-4 ADR-008\n**Phụ thuộc:** {{E01-01b}}, {{E01-01c}}",
+   "labels": [
+    "sub-task"
+   ],
+   "specRefs": [
+    "U-01",
+    "YUKI_DB",
+    "ADR-008"
+   ],
+   "dependsOn": [
+    "E01-01b",
+    "E01-01c"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E01-02",
+   "epic": "E01",
+   "parent": "E01",
+   "kind": "issue",
+   "title": "Khung transaction và thứ tự khóa dùng chung",
+   "body": "Prototype ghi bằng nhiều câu lệnh rời nên hai người thao tác cùng lúc có thể giữ quá tồn.\n\n**Phạm vi**\n- Hàm chạy một nghiệp vụ trong một transaction\n- Quy ước thứ tự khóa dòng cho mọi nghiệp vụ\n- Chạy lại tối đa 3 lần khi database báo khóa chéo\n- Lớp luật là hàm thuần, nhận giờ hiện tại từ ngoài\n\n**Không gồm**\n- Luật của từng nghiệp vụ\n\n**Tiêu chí nghiệm thu**\n- [ ] Hai transaction khóa chéo nhau: cả hai cuối cùng hoàn tất hoặc một bên trả lỗi, không treo\n- [ ] Lỗi giữa chừng thì không bảng nào đổi\n- [ ] Không có lời gọi hệ thống ngoài khi đang giữ khóa\n\n**Nguồn:** LAB-4 U-01, LAB-4 GAP-08, LAB-4 ADR-001, LAB-4 ADR-002\n**Phụ thuộc:** {{E01-01d}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-01",
+    "GAP-08",
+    "ADR-001",
+    "ADR-002"
+   ],
+   "dependsOn": [
+    "E01-01d"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E01-03",
+   "epic": "E01",
+   "parent": "E01",
+   "kind": "issue",
+   "title": "Chống gửi trùng bằng idempotencyKey và requestId",
+   "body": "Mạng ở cửa kho chập chờn, bấm lưu hai lần không được sinh hai phiếu.\n\n**Phạm vi**\n- idempotencyKey cho thao tác tạo phiếu, đơn, tuyến\n- requestId cho các thao tác ghi khác\n- Lưu và trả lại kết quả lần đầu\n\n**Không gồm**\n- Khóa nút ở màn hình\n\n**Tiêu chí nghiệm thu**\n- [ ] Gửi lại cùng mã, cùng nội dung: nhận kết quả cũ, số dòng không tăng\n- [ ] Cùng mã, khác nội dung: 409 M_17\n- [ ] Hai request cùng mã đến cùng lúc chỉ tạo một bản ghi\n\n**Nguồn:** LAB-4 U-01, LAB-4 GAP-20, LAB-4 ADR-002\n**Phụ thuộc:** {{E01-02}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-01",
+    "GAP-20",
+    "ADR-002"
+   ],
+   "dependsOn": [
+    "E01-02"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E01-04",
+   "epic": "E01",
+   "parent": "E01",
+   "kind": "issue",
+   "title": "Nhật ký thao tác và mã tra cứu xuyên suốt",
+   "body": "Khi có sự cố phải lần được một thao tác từ màn hình tới dòng dữ liệu.\n\n**Phạm vi**\n- Ghi audit_events cùng transaction với nghiệp vụ\n- Cùng một request_id ở phản hồi API, log và nhật ký\n- Lọc token, chữ ký, ảnh khỏi log\n\n**Không gồm**\n- Màn tra cứu nhật ký (ngoài 15 màn hình)\n\n**Tiêu chí nghiệm thu**\n- [ ] Từ mã tra cứu trên màn lỗi tìm được đúng dòng log\n- [ ] Nghiệp vụ bị rollback thì không để lại dòng nhật ký báo thành công\n- [ ] Log mẫu không chứa token hay nội dung ảnh\n\n**Nguồn:** LAB-4 U-01, LAB-4 YUKI_DESIGN\n**Phụ thuộc:** {{E01-02}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-01",
+    "YUKI_DESIGN"
+   ],
+   "dependsOn": [
+    "E01-02"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E01-05",
+   "epic": "E01",
+   "parent": "E01",
+   "kind": "issue",
+   "title": "Tải tệp, xem tệp và dọn tệp không gắn phiếu",
+   "body": "Ảnh kiểm nhập và bằng chứng case được tải lên trước khi lưu phiếu, nên có thể bị bỏ lại.\n\n**Phạm vi**\n- API-07 tải lên, trả mã tệp và SHA-256\n- API-08 cấp link xem tạm thời\n- Tác vụ hằng ngày xóa tệp quá 24 giờ mà không gắn phiếu hay case\n\n**Không gồm**\n- Chụp ảnh ngoại tuyến\n\n**Tiêu chí nghiệm thu**\n- [ ] Sai loại, quá dung lượng hoặc tệp hỏng trả đúng M_24, M_25, M_26\n- [ ] Link hết hạn thì không mở được\n- [ ] Tác vụ dọn không xóa tệp đã gắn phiếu, có test\n\n**Nguồn:** LAB-4 U-07, LAB-4 GAP-09, LAB-4 RECEIPT_EVALUATE, PREMISE.md T-06\n**Phụ thuộc:** {{E01-02}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-07",
+    "GAP-09",
+    "RECEIPT_EVALUATE",
+    "PREMISE:T-06"
+   ],
+   "dependsOn": [
+    "E01-02"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E01-06",
+   "epic": "E01",
+   "parent": "E01",
+   "kind": "issue",
+   "title": "Khung màn hình: menu, giờ Nhật, trạng thái tải và lỗi",
+   "body": "15 màn hình dùng chung menu, cách báo lỗi và cách xử lý mất mạng.\n\n**Phạm vi**\n- Menu theo vai trò, giờ JST lấy từ server, ô việc chờ duyệt\n- Trạng thái đang tải, rỗng, lỗi, không có quyền, không tìm thấy\n- Hộp thoại hết phiên và hỏi trước khi rời biểu mẫu\n\n**Không gồm**\n- Nội dung từng màn\n\n**Tiêu chí nghiệm thu**\n- [ ] Máy đặt múi giờ khác vẫn hiện giờ Nhật\n- [ ] Mất mạng khi gửi: giữ nguyên ô đã nhập và gửi lại cùng mã\n- [ ] Năm kiểu kết quả phân biệt được bằng chữ và viền khi xem đen trắng\n\n**Nguồn:** LAB-4 U-22, LAB-4 common-spec",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-22",
+    "common-spec"
+   ],
+   "dependsOn": [],
+   "role": "FE",
+   "swp": null,
+   "hours": null,
+   "assignee": "FE-1",
+   "number": null
+  },
+  {
+   "key": "E01-07",
+   "epic": "E01",
+   "parent": "E01",
+   "kind": "issue",
+   "title": "Chữ giao diện và mã lỗi tiếng Nhật",
+   "body": "Người dùng cuối là người Nhật, prototype đang hiện tiếng Việt.\n\n**Phạm vi**\n- Kho chữ tiếng Nhật cho nhãn và mã lỗi M_xx\n- Định dạng ngày giờ, nhiệt độ, số lượng\n- Nhãn 消費期限 và 賞味期限 luôn đi kèm ngày hạn\n\n**Không gồm**\n- Người Nhật đọc soát (E11-06)\n\n**Tiêu chí nghiệm thu**\n- [ ] Quét mã nguồn không còn chữ tiếng Việt hiện cho người dùng\n- [ ] Mã lỗi thiếu bản dịch thì test đỏ\n- [ ] Không chỗ nào hiện ngày hạn mà thiếu loại hạn\n\n**Nguồn:** LAB-4 U-22, LAB-4 GAP-13, LAB-4 error-codes\n**Phụ thuộc:** {{E01-06}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-22",
+    "GAP-13",
+    "error-codes"
+   ],
+   "dependsOn": [
+    "E01-06"
+   ],
+   "role": "FE",
+   "swp": null,
+   "hours": null,
+   "assignee": "FE-1",
+   "number": null
+  },
+  {
+   "key": "E01-08",
+   "epic": "E01",
+   "parent": "E01",
+   "kind": "issue",
+   "title": "Kiểm dữ liệu vào dùng chung ở server",
+   "body": "Prototype có vài lỗi nhỏ: thiếu kiểm nguồn gọi, nhận giờ không múi giờ, trả 500 thay vì 422, mã hết chỗ sau 9999.\n\n**Phạm vi**\n- Kiểm Origin cho mọi API ghi\n- Đổi chữ số toàn góc về nửa góc, cắt khoảng trắng, không thêm bớt chữ số\n- Từ chối giờ thiếu múi giờ và ngày sản xuất tương lai\n- Sinh mã đơn, mã tuyến không giới hạn 4 chữ số\n- Phân trang dùng chung\n\n**Không gồm**\n- Luật nghiệp vụ\n\n**Tiêu chí nghiệm thu**\n- [ ] Gọi từ Origin lạ bị từ chối\n- [ ] Dữ liệu sai trả 422 và chỉ rõ ô, không trả 500\n- [ ] Đơn thứ 10.000 tạo được\n- [ ] Mã 9 chữ số không bị tự thêm số 0\n\n**Nguồn:** LAB-4 U-01, LAB-4 common-spec, PREMISE.md T-08\n**Phụ thuộc:** {{E01-02}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-01",
+    "common-spec",
+    "PREMISE:T-08"
+   ],
+   "dependsOn": [
+    "E01-02"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E02",
+   "epic": "E02",
+   "parent": null,
+   "kind": "epic",
+   "title": "Đăng nhập, vai trò, người thứ hai duyệt",
+   "body": "Đúng người, đúng vai trò, và người lập không tự duyệt việc của mình.\n\n**Phạm vi**\n- Đăng nhập công ty\n- 11 vai trò\n- Yêu cầu duyệt dùng chung\n- Trang chủ\n\n**Không gồm**\n- Màn quản lý người dùng\n\n**Tiêu chí nghiệm thu**\n- [ ] Mọi issue con đã xong\n- [ ] Đủ 6 loại việc cần duyệt chạy qua cùng một cơ chế\n\n**Nguồn:** LAB-4 U-02, LAB-4 U-03",
+   "labels": [
+    "epic"
+   ],
+   "specRefs": [
+    "U-02",
+    "U-03"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E02-01",
+   "epic": "E02",
+   "parent": "E02",
+   "kind": "issue",
+   "title": "Đăng nhập bằng tài khoản công ty và giữ phiên",
+   "body": "Hệ thống không giữ mật khẩu; đăng nhập đi qua OIDC của công ty.\n\n**Phạm vi**\n- API-01 đến API-04, màn YK_LOGIN\n- Phiên bằng cookie chỉ server đọc được\n- Quay lại đúng địa chỉ đang mở khi hết phiên\n\n**Không gồm**\n- Cấu hình phía nhà cung cấp đăng nhập của khách\n\n**Tiêu chí nghiệm thu**\n- [ ] Nhà cung cấp không trả lời: M_21\n- [ ] Tài khoản lạ: M_22; chưa có vai trò: M_23; cả hai không tạo phiên\n- [ ] Chạy được với một máy chủ OIDC giả lập trong test\n\n**Nguồn:** LAB-4 U-02, LAB-4 ADR-008, LAB-4 common-spec\n**Phụ thuộc:** {{E01-01a}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-02",
+    "ADR-008",
+    "common-spec"
+   ],
+   "dependsOn": [
+    "E01-01a"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E02-02",
+   "epic": "E02",
+   "parent": "E02",
+   "kind": "issue",
+   "title": "Bắt xác thực nhiều bước với vai trò đặc quyền",
+   "body": "Bản thiết kế tổng thể yêu cầu nhưng chưa đơn vị nào nhận việc này.\n\n**Phạm vi**\n- Đọc dấu hiệu xác thực nhiều bước trong token đăng nhập\n- Từ chối tạo phiên cho system_admin và master_admin nếu thiếu dấu hiệu\n- Ghi nhật ký lần bị từ chối\n\n**Không gồm**\n- Tự làm màn nhập mã một lần\n\n**Tiêu chí nghiệm thu**\n- [ ] system_admin đăng nhập một bước bị từ chối\n- [ ] Vai trò thường không bị ảnh hưởng\n- [ ] Danh sách vai trò đặc quyền đổi được bằng cấu hình\n\n**Nguồn:** LAB-4 U-02, LAB-4 YUKI_DESIGN, PREMISE.md T-02\n**Phụ thuộc:** {{E02-01}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-02",
+    "YUKI_DESIGN",
+    "PREMISE:T-02"
+   ],
+   "dependsOn": [
+    "E02-01"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E02-03",
+   "epic": "E02",
+   "parent": "E02",
+   "kind": "issue",
+   "title": "Kiểm quyền 11 vai trò ở mọi API",
+   "body": "Prototype chỉ có 5 vai trò và quản trị vượt qua mọi kiểm tra.\n\n**Phạm vi**\n- Mỗi API khai báo vai trò được phép\n- Đọc vai trò từ database ở mỗi request\n- Bỏ quyền vượt rào của quản trị\n\n**Không gồm**\n- Ẩn hiện nút trên từng màn\n\n**Tiêu chí nghiệm thu**\n- [ ] Test duyệt hết ma trận API × vai trò, sai một ô là đỏ\n- [ ] API quên khai báo vai trò thì test đỏ\n- [ ] Thu hồi vai trò có hiệu lực ngay ở request kế tiếp\n\n**Nguồn:** LAB-4 U-02, LAB-4 GAP-10, LAB-4 permission-matrix\n**Phụ thuộc:** {{E02-01}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-02",
+    "GAP-10",
+    "permission-matrix"
+   ],
+   "dependsOn": [
+    "E02-01"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E02-04",
+   "epic": "E02",
+   "parent": "E02",
+   "kind": "issue",
+   "title": "Yêu cầu duyệt dùng chung",
+   "body": "Sáu loại việc cần người thứ hai duyệt dùng chung một cơ chế.\n\n**Phạm vi**\n- API và khối duyệt trên màn\n\n**Không gồm**\n- Việc ghi dữ liệu riêng của từng loại\n\n**Tiêu chí nghiệm thu**\n- [ ] Đủ 6 loại: lệch số, đảo giao, phiên bản luật, hợp đồng, số dư giờ, khu kho\n\n**Nguồn:** LAB-4 U-03, LAB-4 GAP-10, LAB-4 ADR-008",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-03",
+    "GAP-10",
+    "ADR-008"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E02-04a",
+   "epic": "E02",
+   "parent": "E02-04",
+   "kind": "sub",
+   "title": "API yêu cầu duyệt, chặn tự duyệt",
+   "body": "So theo người chứ không theo vai trò, vì một người có thể giữ hai vai trò.\n\n**Phạm vi**\n- API-50 danh sách, API-51 chi tiết, API-52 quyết định\n- Điểm cắm để mỗi loại việc ghi dữ liệu riêng trong cùng transaction\n\n**Không gồm**\n- Luật riêng của từng loại\n\n**Tiêu chí nghiệm thu**\n- [ ] Người lập có đủ hai vai trò vẫn nhận 409 M_91\n- [ ] Hai người cùng quyết một việc: người sau nhận 409 M_92\n- [ ] Từ chối mà không ghi chú: lỗi M_16\n\n**Nguồn:** LAB-4 U-03, LAB-4 GAP-10, LAB-4 ADR-008\n**Phụ thuộc:** {{E02-03}}",
+   "labels": [
+    "sub-task"
+   ],
+   "specRefs": [
+    "U-03",
+    "GAP-10",
+    "ADR-008"
+   ],
+   "dependsOn": [
+    "E02-03"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E02-04b",
+   "epic": "E02",
+   "parent": "E02-04",
+   "kind": "sub",
+   "title": "Khối duyệt trên màn: so sánh cũ và mới",
+   "body": "Không có màn duyệt riêng; khối duyệt hiện ngay ở màn phát sinh việc.\n\n**Phạm vi**\n- Bảng so với bản liền trước, chỉ hiện mục đổi\n- Người lập, lý do, ghi chú, nút duyệt và từ chối\n- Khóa nút khi người lập tự mở\n\n**Không gồm**\n- Nội dung riêng của từng thẻ\n\n**Tiêu chí nghiệm thu**\n- [ ] Người lập mở thì thấy lý do bị khóa\n- [ ] Mục không đổi gộp một dòng\n- [ ] Dùng lại được ở ít nhất ba màn mà không chép code\n\n**Nguồn:** LAB-4 U-03, LAB-4 YK_RULE_SETTINGS\n**Phụ thuộc:** {{E02-04a}}, {{E01-06}}",
+   "labels": [
+    "sub-task"
+   ],
+   "specRefs": [
+    "U-03",
+    "YK_RULE_SETTINGS"
+   ],
+   "dependsOn": [
+    "E02-04a",
+    "E01-06"
+   ],
+   "role": "FE",
+   "swp": null,
+   "hours": null,
+   "assignee": "FE-1",
+   "number": null
+  },
+  {
+   "key": "E02-05",
+   "epic": "E02",
+   "parent": "E02",
+   "kind": "issue",
+   "title": "Trang chủ: số việc cần làm theo vai trò",
+   "body": "Báo động và việc chờ duyệt chỉ hiện trong ứng dụng nên trang chủ phải kịp thời.\n\n**Phạm vi**\n- API-05 đếm việc theo vai trò\n- Màn YK_HOME, tải lại mỗi 60 giây\n- Bấm thẻ tới đúng màn đã lọc sẵn\n\n**Không gồm**\n- Gửi email thông báo\n\n**Tiêu chí nghiệm thu**\n- [ ] Người lập không thấy việc của chính mình trong mục chờ duyệt\n- [ ] Tài xế không vào được\n- [ ] Người có hai vai trò thấy thẻ của cả hai, không trùng\n\n**Nguồn:** LAB-4 U-02, LAB-4 U-03, LAB-4 GAP-11, LAB-4 common-spec, PREMISE.md T-05\n**Phụ thuộc:** {{E02-04a}}, {{E01-06}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-02",
+    "U-03",
+    "GAP-11",
+    "common-spec",
+    "PREMISE:T-05"
+   ],
+   "dependsOn": [
+    "E02-04a",
+    "E01-06"
+   ],
+   "role": "FE",
+   "swp": null,
+   "hours": null,
+   "assignee": "FE-1",
+   "number": null
+  },
+  {
+   "key": "E02-06",
+   "epic": "E02",
+   "parent": "E02",
+   "kind": "issue",
+   "title": "Làm rõ: quyền xem của Quản lý vận hành và người cấp vai trò đặc quyền",
+   "body": "Ma trận quyền LAB-4 khác LAB-1 ở ba chỗ, ghi là cần khách xác nhận nhưng không nằm trong danh sách câu hỏi.\n\n**Phạm vi**\n- Hỏi: Quản lý vận hành chỉ xem hay được duyệt việc nào\n- Hỏi: Sales xác nhận giao thay tài xế có được không\n- Hỏi: ai duyệt cấp vai trò đặc quyền\n\n**Không gồm**\n- Sửa ma trận khi chưa có trả lời\n\n**Tiêu chí nghiệm thu**\n- [ ] Ba câu hỏi đã gửi, có phương án đề xuất kèm theo\n- [ ] Trả lời được ghi vào PREMISE hoặc giữ trạng thái chờ\n\n**Nguồn:** LAB-4 U-02, LAB-4 permission-matrix, LAB-4 ADR-008",
+   "labels": [
+    "lam-ro"
+   ],
+   "specRefs": [
+    "U-02",
+    "permission-matrix",
+    "ADR-008"
+   ],
+   "dependsOn": [],
+   "role": "PL",
+   "swp": null,
+   "hours": null,
+   "assignee": "BrSE-1",
+   "number": null
+  },
+  {
+   "key": "E03",
+   "epic": "E03",
+   "parent": null,
+   "kind": "epic",
+   "title": "Ngưỡng nhiệt, hợp đồng khách–SKU, khu kho",
+   "body": "Các luật và danh mục phải có ngày hiệu lực và người duyệt, vì giao dịch cũ phải giữ đúng luật lúc đó.\n\n**Phạm vi**\n- Khung phiên bản\n- Ngưỡng nhiệt\n- Hợp đồng\n- Khu kho\n\n**Không gồm**\n- Luật giờ lái (E08)\n- Màn quản lý SKU, nhà cung cấp\n\n**Tiêu chí nghiệm thu**\n- [ ] Mọi issue con đã xong\n- [ ] Trả lời được: ngày X dùng ngưỡng nào, hợp đồng nào, ai duyệt\n\n**Nguồn:** LAB-4 U-04, LAB-4 U-05, LAB-4 U-06",
+   "labels": [
+    "epic"
+   ],
+   "specRefs": [
+    "U-04",
+    "U-05",
+    "U-06"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E03-01",
+   "epic": "E03",
+   "parent": "E03",
+   "kind": "issue",
+   "title": "Khung phiên bản luật có ngày hiệu lực",
+   "body": "Sửa đè cấu hình làm mất căn cứ của giao dịch cũ.\n\n**Phạm vi**\n- API-90 danh sách, API-91 đề xuất bản mới\n- Duyệt xong thì đóng bản cũ và mở bản mới trong một transaction\n- Hàm tìm phiên bản theo ngày\n\n**Không gồm**\n- Nội dung riêng của từng loại luật\n\n**Tiêu chí nghiệm thu**\n- [ ] Bản khác bắt đầu cùng ngày hoặc muộn hơn: 409 M_94\n- [ ] Duyệt sau ngày hiệu lực: 409 M_93\n- [ ] Giao dịch cũ vẫn trỏ phiên bản cũ sau khi có bản mới\n\n**Nguồn:** LAB-4 U-04, LAB-4 GAP-15, LAB-4 ADR-003\n**Phụ thuộc:** {{E02-04a}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-04",
+    "GAP-15",
+    "ADR-003"
+   ],
+   "dependsOn": [
+    "E02-04a"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E03-02",
+   "epic": "E03",
+   "parent": "E03",
+   "kind": "issue",
+   "title": "Thẻ Ngưỡng nhiệt",
+   "body": "Ngưỡng là chính sách riêng của khách nên phải sửa được mà không phát hành lại phần mềm.\n\n**Phạm vi**\n- Bảng phiên bản và biểu mẫu ba dải nhiệt\n- Hạn duyệt báo động và khoảng cách số đo nằm trong phiên bản\n\n**Không gồm**\n- Đánh giá số đo (E09)\n\n**Tiêu chí nghiệm thu**\n- [ ] Từ lớn hơn đến: M_152\n- [ ] Giá trị ban đầu 15–25, 0–5, từ −18 trở xuống, hạn 15 phút, cách nhau 15 phút\n- [ ] QA duyệt được, người lập không\n\n**Nguồn:** LAB-4 U-04, LAB-4 GAP-11, LAB-4 GAP-17, LAB-4 YK_RULE_SETTINGS\n**Phụ thuộc:** {{E03-01}}, {{E02-04b}}",
+   "labels": [
+    "task",
+    "rb:nhiet-do"
+   ],
+   "specRefs": [
+    "U-04",
+    "GAP-11",
+    "GAP-17",
+    "YK_RULE_SETTINGS"
+   ],
+   "dependsOn": [
+    "E03-01",
+    "E02-04b"
+   ],
+   "role": "FE",
+   "swp": null,
+   "hours": null,
+   "assignee": "FE-1",
+   "number": null
+  },
+  {
+   "key": "E03-03",
+   "epic": "E03",
+   "parent": "E03",
+   "kind": "issue",
+   "title": "Hợp đồng khách–SKU",
+   "body": "Cửa sổ giao 1/3 hay 1/2 là thỏa thuận theo từng hợp đồng, không phải luật chung.\n\n**Phạm vi**\n- API và thẻ màn hình\n\n**Không gồm**\n- Sửa đè hợp đồng cũ\n\n**Tiêu chí nghiệm thu**\n- [ ] Lưu được hợp đồng chưa chốt cửa sổ giao\n\n**Nguồn:** LAB-4 U-05, LAB-4 GAP-06, LAB-4 GAP-15",
+   "labels": [
+    "task",
+    "rb:han-dung"
+   ],
+   "specRefs": [
+    "U-05",
+    "GAP-06",
+    "GAP-15"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E03-03a",
+   "epic": "E03",
+   "parent": "E03-03",
+   "kind": "sub",
+   "title": "API hợp đồng và tra hợp đồng theo ngày giao",
+   "body": "Phân bổ và màn nhập đơn đều phải hỏi hợp đồng còn hiệu lực vào ngày giao.\n\n**Phạm vi**\n- API-92 danh sách, API-93 đề xuất, API-35 tra theo khách, SKU, ngày\n- Bốn giá trị cửa sổ: 1/3, 1/2, theo nhãn, chưa chốt\n- Điều kiện giao 車上渡し hoặc 軒先渡し của từng cặp khách–SKU\n- Đếm dòng đơn đang treo của từng hợp đồng\n\n**Không gồm**\n- Chạy lại phân bổ sau khi chốt\n\n**Tiêu chí nghiệm thu**\n- [ ] Tra ngày cuối của bản cũ và ngày đầu của bản mới ra đúng hai bản khác nhau\n- [ ] Không có hợp đồng thì trả rỗng, không tự lấy mặc định\n- [ ] Sales lập, Sales khác duyệt được\n\n**Nguồn:** LAB-4 U-05, LAB-4 GAP-06, LAB-4 GAP-15, LAB-4 ADR-003, PREMISE.md T-12\n**Phụ thuộc:** {{E03-01}}",
+   "labels": [
+    "sub-task",
+    "rb:han-dung"
+   ],
+   "specRefs": [
+    "U-05",
+    "GAP-06",
+    "GAP-15",
+    "ADR-003",
+    "PREMISE:T-12"
+   ],
+   "dependsOn": [
+    "E03-01"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E03-03b",
+   "epic": "E03",
+   "parent": "E03-03",
+   "kind": "sub",
+   "title": "Thẻ Hợp đồng trên màn luật",
+   "body": "Sales cần thấy hợp đồng nào đang làm treo đơn để xử lý trước.\n\n**Phạm vi**\n- Bảng có cột số dòng đơn đang treo\n- Biểu mẫu và khối duyệt\n- Mở sẵn bộ lọc khi đi từ dòng đơn bị treo\n\n**Không gồm**\n- Sửa hợp đồng cũ\n\n**Tiêu chí nghiệm thu**\n- [ ] Mở từ dòng treo thì khách và SKU đã được chọn\n- [ ] Duyệt xong nhắc Sales bấm phân bổ lại, không tự chạy\n- [ ] Kiểm toán chỉ xem được\n\n**Nguồn:** LAB-4 U-05, LAB-4 GAP-06, LAB-4 YK_RULE_SETTINGS\n**Phụ thuộc:** {{E03-03a}}, {{E02-04b}}",
+   "labels": [
+    "sub-task",
+    "rb:han-dung"
+   ],
+   "specRefs": [
+    "U-05",
+    "GAP-06",
+    "YK_RULE_SETTINGS"
+   ],
+   "dependsOn": [
+    "E03-03a",
+    "E02-04b"
+   ],
+   "role": "FE",
+   "swp": null,
+   "hours": null,
+   "assignee": "FE-1",
+   "number": null
+  },
+  {
+   "key": "E03-04",
+   "epic": "E03",
+   "parent": "E03",
+   "kind": "issue",
+   "title": "Khu kho",
+   "body": "Khu kho là mắt xích để từ số đo suy ra lô bị ảnh hưởng.\n\n**Phạm vi**\n- API và thẻ màn hình\n\n**Không gồm**\n- Sức chứa và gợi ý chỗ cất\n\n**Tiêu chí nghiệm thu**\n- [ ] Khu mới chưa duyệt không xuất hiện ở bất kỳ ô chọn nào\n\n**Nguồn:** LAB-4 U-06, LAB-4 GAP-05, LAB-4 ADR-007",
+   "labels": [
+    "task",
+    "rb:nhiet-do"
+   ],
+   "specRefs": [
+    "U-06",
+    "GAP-05",
+    "ADR-007"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E03-04a",
+   "epic": "E03",
+   "parent": "E03-04",
+   "kind": "sub",
+   "title": "API khu kho qua duyệt",
+   "body": "Mọi thay đổi khu kho cần Phụ trách hiện trường duyệt, giá trị cũ dùng tới khi duyệt.\n\n**Phạm vi**\n- API-96, API-97, API-98\n- Ghi ngày bắt đầu và ngừng dùng của khu\n- Kiểm lại điều kiện lúc duyệt\n\n**Không gồm**\n- Chặn ngừng dùng khu còn lô\n\n**Tiêu chí nghiệm thu**\n- [ ] Đổi dải nhiệt khi khu đã có lô hoặc số đo: 409 M_155\n- [ ] Trùng mã khu hoặc mã thiết bị: 422 M_156\n- [ ] Khu đang có đề xuất chờ: 409 M_96\n\n**Nguồn:** LAB-4 U-06, LAB-4 GAP-05, LAB-4 ADR-007, LAB-4 ADR-008\n**Phụ thuộc:** {{E02-04a}}, {{E01-01b}}",
+   "labels": [
+    "sub-task",
+    "rb:nhiet-do"
+   ],
+   "specRefs": [
+    "U-06",
+    "GAP-05",
+    "ADR-007",
+    "ADR-008"
+   ],
+   "dependsOn": [
+    "E02-04a",
+    "E01-01b"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E03-04b",
+   "epic": "E03",
+   "parent": "E03-04",
+   "kind": "sub",
+   "title": "Thẻ Khu kho trên màn luật",
+   "body": "Quản trị danh mục lập, Phụ trách hiện trường duyệt trên cùng thẻ.\n\n**Phạm vi**\n- Danh sách khu kèm trạng thái\n- Biểu mẫu thêm, sửa, ngừng dùng, dùng lại\n- Khối duyệt cho Phụ trách hiện trường\n\n**Không gồm**\n- Sơ đồ kho\n\n**Tiêu chí nghiệm thu**\n- [ ] Dòng có đề xuất chờ mang nhãn chờ duyệt và mở thẳng khối duyệt\n- [ ] Mã khu không sửa được sau khi tạo\n- [ ] Vai trò không liên quan không thấy thẻ\n\n**Nguồn:** LAB-4 U-06, LAB-4 YK_RULE_SETTINGS\n**Phụ thuộc:** {{E03-04a}}, {{E02-04b}}",
+   "labels": [
+    "sub-task",
+    "rb:nhiet-do"
+   ],
+   "specRefs": [
+    "U-06",
+    "YK_RULE_SETTINGS"
+   ],
+   "dependsOn": [
+    "E03-04a",
+    "E02-04b"
+   ],
+   "role": "FE",
+   "swp": null,
+   "hours": null,
+   "assignee": "FE-1",
+   "number": null
+  },
+  {
+   "key": "E03-05",
+   "epic": "E03",
+   "parent": "E03",
+   "kind": "issue",
+   "title": "Danh sách chọn dùng chung",
+   "body": "Các biểu mẫu nhập, đơn, tuyến đều lấy danh sách từ một API.\n\n**Phạm vi**\n- API-06 cho SKU, nhà cung cấp, khách, khu kho, xe, tài xế\n- Kèm phiên bản luật đang hiệu lực\n\n**Không gồm**\n- Màn sửa danh mục\n\n**Tiêu chí nghiệm thu**\n- [ ] Khu chờ duyệt hoặc ngừng dùng không có trong kết quả\n- [ ] Tài xế gọi thì bị từ chối\n- [ ] Chỉ trả trường cần cho ô chọn, không trả địa chỉ hay điện thoại tài xế\n\n**Nguồn:** LAB-4 U-06, LAB-4 api-list\n**Phụ thuộc:** {{E03-04a}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-06",
+    "api-list"
+   ],
+   "dependsOn": [
+    "E03-04a"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E03-06",
+   "epic": "E03",
+   "parent": "E03",
+   "kind": "issue",
+   "title": "Làm rõ: ngừng dùng khu còn lô, khu cách ly riêng, danh sách mã thiết bị",
+   "body": "Thiết kế đang cho ngừng khu còn lô và cách ly bằng trạng thái; mã thiết bị chuyển khu mới chỉ là ô gõ tay.\n\n**Phạm vi**\n- Hỏi câu Q8 và Q12 của LAB-4, kèm phương án đang dùng\n- Nêu rõ phần nào lệch yêu cầu gốc\n\n**Không gồm**\n- Đổi thiết kế khi chưa có trả lời\n\n**Tiêu chí nghiệm thu**\n- [ ] Hai câu đã gửi kèm ảnh hưởng tới issue nào\n- [ ] Trả lời được ghi vào PREMISE\n\n**Nguồn:** LAB-4 U-06, LAB-4 U-09",
+   "labels": [
+    "lam-ro"
+   ],
+   "specRefs": [
+    "U-06",
+    "U-09"
+   ],
+   "dependsOn": [],
+   "role": "PL",
+   "swp": null,
+   "hours": null,
+   "assignee": "BrSE-1",
+   "number": null
+  },
+  {
+   "key": "E04",
+   "epic": "E04",
+   "parent": null,
+   "kind": "epic",
+   "title": "Kiểm nhập và tồn kho",
+   "body": "Hàng vào kho phải đúng hạn, đúng nhiệt, đủ truy xuất; lô đổi trạng thái phải có người chịu trách nhiệm.\n\n**Phạm vi**\n- Luật kiểm nhập\n- Ghi phiếu\n- Màn nhập và danh sách\n- Vòng đời lô\n\n**Không gồm**\n- Lịch nhận hàng, sức chứa, kiểm kê\n\n**Tiêu chí nghiệm thu**\n- [ ] Mọi issue con đã xong\n- [ ] Các ví dụ kiểm nhập của LAB-4 (VD1–VD11) đều qua\n\n**Nguồn:** LAB-4 U-08, LAB-4 U-09",
+   "labels": [
+    "epic"
+   ],
+   "specRefs": [
+    "U-08",
+    "U-09"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E04-01",
+   "epic": "E04",
+   "parent": "E04",
+   "kind": "issue",
+   "title": "Luật kiểm nhập một phiếu",
+   "body": "Năm luật chạy theo thứ tự cố định, mỗi luật một kết quả kiểm được riêng.\n\n**Phạm vi**\n- Năm sub-issue theo từng luật\n\n**Không gồm**\n- Ghi database (E04-02)\n\n**Tiêu chí nghiệm thu**\n- [ ] Thứ tự xét: hạn tiêu thụ, nhiệt độ, truy xuất, tách số, lệch số\n\n**Nguồn:** LAB-4 U-08, LAB-4 GAP-09, LAB-4 GAP-16",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-08",
+    "GAP-09",
+    "GAP-16"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E04-01a",
+   "epic": "E04",
+   "parent": "E04-01",
+   "kind": "sub",
+   "title": "Luật nhập: hạn tiêu thụ thì từ chối, hạn ngon nhất chỉ cảnh báo",
+   "body": "Hai loại hạn có hậu quả khác nhau, nhầm là mất an toàn hoặc bỏ phí hàng.\n\n**Phạm vi**\n- Hàm nhận loại hạn, ngày hạn, ngày hôm nay theo giờ Nhật\n- Kết quả: từ chối, cảnh báo hoặc đạt\n\n**Không gồm**\n- Cửa sổ giao theo hợp đồng\n\n**Tiêu chí nghiệm thu**\n- [ ] Hạn tiêu thụ bằng hôm nay: từ chối cả phiếu, M_33\n- [ ] Hạn tiêu thụ ngày mai: đạt\n- [ ] Hạn ngon nhất đã qua: nhận kèm M_35\n- [ ] Test lúc 23:59 và 00:00 giờ Nhật\n\n**Nguồn:** LAB-4 U-08, LAB-4 RECEIPT_EVALUATE\n**Phụ thuộc:** {{E01-02}}",
+   "labels": [
+    "sub-task",
+    "rb:han-dung"
+   ],
+   "specRefs": [
+    "U-08",
+    "RECEIPT_EVALUATE"
+   ],
+   "dependsOn": [
+    "E01-02"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E04-01b",
+   "epic": "E04",
+   "parent": "E04-01",
+   "kind": "sub",
+   "title": "Luật nhập: nhiệt độ ngoài ngưỡng thì cách ly",
+   "body": "Hàng sai nhiệt vẫn phải ghi nhận để biết đang ở đâu, nhưng không được bán.\n\n**Phạm vi**\n- So nhiệt độ đo với ngưỡng của dải nhiệt SKU theo ngày nhập\n- Sinh kết quả cách ly và mở case nguồn kiểm nhập\n\n**Không gồm**\n- Nhiệt độ trong kho (E09)\n\n**Tiêu chí nghiệm thu**\n- [ ] Hàng mát 5,0°C đạt, 5,1°C cách ly\n- [ ] Hàng đông −18,0°C đạt, −17,9°C cách ly\n- [ ] Chưa có ngưỡng hiệu lực: báo M_44, không tự lấy số mặc định\n\n**Nguồn:** LAB-4 U-08, LAB-4 GAP-05, LAB-4 RECEIPT_EVALUATE\n**Phụ thuộc:** {{E03-01}}",
+   "labels": [
+    "sub-task",
+    "rb:nhiet-do"
+   ],
+   "specRefs": [
+    "U-08",
+    "GAP-05",
+    "RECEIPT_EVALUATE"
+   ],
+   "dependsOn": [
+    "E03-01"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E04-01c",
+   "epic": "E04",
+   "parent": "E04-01",
+   "kind": "sub",
+   "title": "Luật nhập: truy xuất gạo",
+   "body": "Gạo phải giữ được xuất xứ và mã giao dịch theo luật riêng của gạo.\n\n**Phạm vi**\n- Bắt buộc xuất xứ và mã giao dịch với SKU nhóm gạo\n- Thiếu thì lưu lô cách ly kèm lý do\n\n**Không gồm**\n- Mã cá thể bò\n\n**Tiêu chí nghiệm thu**\n- [ ] Thiếu một trong hai: lô cách ly, M_34, API vẫn trả 200\n- [ ] Đủ cả hai: đạt\n- [ ] SKU không phải gạo thì không đòi\n\n**Nguồn:** LAB-4 U-08, LAB-4 GAP-12, LAB-4 GAP-16, LAB-4 RECEIPT_EVALUATE\n**Phụ thuộc:** {{E01-02}}",
+   "labels": [
+    "sub-task",
+    "rb:truy-xuat"
+   ],
+   "specRefs": [
+    "U-08",
+    "GAP-12",
+    "GAP-16",
+    "RECEIPT_EVALUATE"
+   ],
+   "dependsOn": [
+    "E01-02"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E04-01d",
+   "epic": "E04",
+   "parent": "E04-01",
+   "kind": "sub",
+   "title": "Luật nhập: mã cá thể bò đúng 10 chữ số",
+   "body": "Mã cá thể bò có luật riêng, tự thêm số 0 là làm sai hồ sơ.\n\n**Phạm vi**\n- Kiểm đúng 10 chữ số với SKU nhóm bò\n- Giữ nguyên văn mã sai trong lý do\n\n**Không gồm**\n- Tra mã với cơ quan ngoài\n\n**Tiêu chí nghiệm thu**\n- [ ] 9 hoặc 11 chữ số: lô cách ly, M_34, mã nhập được giữ nguyên\n- [ ] 10 chữ số toàn góc: đổi nửa góc rồi đạt\n- [ ] Có chữ cái: cách ly\n\n**Nguồn:** LAB-4 U-08, LAB-4 GAP-16, LAB-4 RECEIPT_EVALUATE\n**Phụ thuộc:** {{E01-02}}",
+   "labels": [
+    "sub-task",
+    "rb:truy-xuat"
+   ],
+   "specRefs": [
+    "U-08",
+    "GAP-16",
+    "RECEIPT_EVALUATE"
+   ],
+   "dependsOn": [
+    "E01-02"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E04-01e",
+   "epic": "E04",
+   "parent": "E04-01",
+   "kind": "sub",
+   "title": "Luật nhập: tách nhận, từ chối, treo và lệch số báo",
+   "body": "Tổng đếm được khác số báo trước thì phải có người khác duyệt.\n\n**Phạm vi**\n- Tách ba số và lý do từng phần\n- Phần treo thành lô riêng đuôi -H\n- So tổng ba số với số báo\n\n**Không gồm**\n- Khối duyệt trên màn\n\n**Tiêu chí nghiệm thu**\n- [ ] Nhận 90, từ chối 5, treo 5, báo 100: không lệch, có lô treo riêng\n- [ ] Tổng 98, báo 100: lô pending và có yêu cầu duyệt M_39\n- [ ] Lô đã cách ly mà lệch số: vẫn cách ly và vẫn phải duyệt\n\n**Nguồn:** LAB-4 U-08, LAB-4 GAP-09, LAB-4 RECEIPT_EVALUATE\n**Phụ thuộc:** {{E01-02}}",
+   "labels": [
+    "sub-task"
+   ],
+   "specRefs": [
+    "U-08",
+    "GAP-09",
+    "RECEIPT_EVALUATE"
+   ],
+   "dependsOn": [
+    "E01-02"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E04-02",
+   "epic": "E04",
+   "parent": "E04",
+   "kind": "issue",
+   "title": "API ghi phiếu nhập trong một transaction",
+   "body": "Phiếu, lô, case, ảnh và yêu cầu duyệt phải cùng được lưu hoặc cùng không.\n\n**Phạm vi**\n- API-11 gọi đủ năm luật\n- Khóa khu kho khi đọc để không bị ngừng dùng giữa chừng\n- Duyệt hoặc từ chối lệch số qua cơ chế duyệt chung\n\n**Không gồm**\n- Hàng về (E04-05)\n\n**Tiêu chí nghiệm thu**\n- [ ] Thiếu ô bắt buộc, gồm số lô nhà cung cấp và ảnh: 422 chỉ rõ ô thiếu, không lưu gì\n- [ ] Gửi lại cùng mã: không sinh lô thứ hai\n- [ ] Phiếu bị từ chối vẫn lưu nhưng không có lô\n- [ ] Từ chối lệch số: lô thành cách ly\n\n**Nguồn:** LAB-4 U-08, LAB-4 GAP-08, LAB-4 GAP-09, LAB-4 RECEIPT_EVALUATE, PREMISE.md T-10\n**Phụ thuộc:** {{E04-01a}}, {{E04-01b}}, {{E04-01c}}, {{E04-01d}}, {{E04-01e}}, {{E01-03}}, {{E01-05}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-08",
+    "GAP-08",
+    "GAP-09",
+    "RECEIPT_EVALUATE",
+    "PREMISE:T-10"
+   ],
+   "dependsOn": [
+    "E04-01a",
+    "E04-01b",
+    "E04-01c",
+    "E04-01d",
+    "E04-01e",
+    "E01-03",
+    "E01-05"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E04-03",
+   "epic": "E04",
+   "parent": "E04",
+   "kind": "issue",
+   "title": "Danh sách và chi tiết phiếu nhập",
+   "body": "Kho và QA cần xem lại phiếu cũ, phiếu không sửa và không xóa được.\n\n**Phạm vi**\n- API-10 có lọc và phân trang, API-12\n- Màn YK_RECEIVING_LIST\n- Mở phiếu cũ ở chế độ xem\n\n**Không gồm**\n- Xuất báo cáo\n\n**Tiêu chí nghiệm thu**\n- [ ] Lọc theo ngày, kết quả, từ khóa\n- [ ] Phiếu lệch số có nhãn chờ duyệt\n- [ ] Không có nút sửa hay xóa với mọi vai trò\n\n**Nguồn:** LAB-4 U-08, LAB-4 GAP-09, LAB-4 YK_RECEIVING_LIST\n**Phụ thuộc:** {{E04-02}}, {{E01-06}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-08",
+    "GAP-09",
+    "YK_RECEIVING_LIST"
+   ],
+   "dependsOn": [
+    "E04-02",
+    "E01-06"
+   ],
+   "role": "FE",
+   "swp": null,
+   "hours": null,
+   "assignee": "FE-1",
+   "number": null
+  },
+  {
+   "key": "E04-04",
+   "epic": "E04",
+   "parent": "E04",
+   "kind": "issue",
+   "title": "Màn kiểm nhập",
+   "body": "Màn dùng tại cửa kho, trên máy tính bảng.\n\n**Phạm vi**\n- Biểu mẫu; kết quả và duyệt\n\n**Không gồm**\n- Nhập khi mất mạng\n\n**Tiêu chí nghiệm thu**\n- [ ] Dùng được ở khổ 1024px\n\n**Nguồn:** LAB-4 U-08, LAB-4 GAP-09",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-08",
+    "GAP-09"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E04-04a",
+   "epic": "E04",
+   "parent": "E04-04",
+   "kind": "sub",
+   "title": "Biểu mẫu kiểm nhập đổi theo loại SKU",
+   "body": "Ô phải nhập khác nhau giữa hàng thường, gạo và bò.\n\n**Phạm vi**\n- Ô chung, ba số đếm, tình trạng bao bì, ảnh\n- Gạo hiện xuất xứ và mã giao dịch; bò hiện mã cá thể\n- Nhãn hạn đổi theo loại hạn\n\n**Không gồm**\n- Quét mã vạch\n\n**Tiêu chí nghiệm thu**\n- [ ] Đổi SKU gạo sang bò thì ô gạo mất và dữ liệu cũ không gửi đi\n- [ ] Nút cao từ 60px ở khổ 1024px\n- [ ] Bấm lưu còn lỗi thì nhảy tới ô sai đầu tiên\n\n**Nguồn:** LAB-4 U-08, LAB-4 GAP-09, LAB-4 GAP-12, LAB-4 YK_RECEIVING_NEW\n**Phụ thuộc:** {{E04-02}}, {{E03-05}}, {{E01-06}}",
+   "labels": [
+    "sub-task",
+    "rb:truy-xuat"
+   ],
+   "specRefs": [
+    "U-08",
+    "GAP-09",
+    "GAP-12",
+    "YK_RECEIVING_NEW"
+   ],
+   "dependsOn": [
+    "E04-02",
+    "E03-05",
+    "E01-06"
+   ],
+   "role": "FE",
+   "swp": null,
+   "hours": null,
+   "assignee": "FE-1",
+   "number": null
+  },
+  {
+   "key": "E04-04b",
+   "epic": "E04",
+   "parent": "E04-04",
+   "kind": "sub",
+   "title": "Kết quả kiểm nhập và khối duyệt lệch số",
+   "body": "Người nhập phải biết ngay hàng được nhận, cách ly hay từ chối và vì sao.\n\n**Phạm vi**\n- Hiện đủ các kết quả kèm lý do từng phần\n- Khối duyệt cho Phụ trách hiện trường\n- Link sang lô vừa tạo\n\n**Không gồm**\n- Đếm lại hàng (làm bằng phiếu mới)\n\n**Tiêu chí nghiệm thu**\n- [ ] Có đủ 5 kết quả: nhận, nhận một phần, cách ly, từ chối, chờ duyệt\n- [ ] Phiếu có nhiều lý do thì hiện hết\n- [ ] Người lập không bấm duyệt được\n\n**Nguồn:** LAB-4 U-08, LAB-4 U-03, LAB-4 GAP-09, LAB-4 YK_RECEIVING_NEW\n**Phụ thuộc:** {{E04-04a}}, {{E02-04b}}",
+   "labels": [
+    "sub-task"
+   ],
+   "specRefs": [
+    "U-08",
+    "U-03",
+    "GAP-09",
+    "YK_RECEIVING_NEW"
+   ],
+   "dependsOn": [
+    "E04-04a",
+    "E02-04b"
+   ],
+   "role": "FE",
+   "swp": null,
+   "hours": null,
+   "assignee": "FE-1",
+   "number": null
+  },
+  {
+   "key": "E04-05",
+   "epic": "E04",
+   "parent": "E04",
+   "kind": "issue",
+   "title": "Phiếu hàng về nối với lần giao gốc",
+   "body": "Hàng khách trả đã rời chuỗi lạnh nên phải kiểm nhập lại như hàng mới.\n\n**Phạm vi**\n- API-44 danh sách lần giao có thể nhận hàng về\n- Loại phiếu hàng về: khóa SKU, hạn, truy xuất theo lô gốc\n- Lưu liên kết tới lần giao gốc\n\n**Không gồm**\n- Màn khiếu nại\n\n**Tiêu chí nghiệm thu**\n- [ ] Nhiệt độ, bao bì, ảnh, số lượng vẫn phải nhập lại\n- [ ] Hàng về quá hạn tiêu thụ bị từ chối như hàng mới\n- [ ] Từ phiếu tra được lần giao gốc và ngược lại\n\n**Nguồn:** LAB-4 U-08, LAB-4 GAP-19, LAB-4 ADR-004\n**Phụ thuộc:** {{E04-02}}, {{E06-04a}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-08",
+    "GAP-19",
+    "ADR-004"
+   ],
+   "dependsOn": [
+    "E04-02",
+    "E06-04a"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E04-06",
+   "epic": "E04",
+   "parent": "E04",
+   "kind": "issue",
+   "title": "Tồn kho theo lô",
+   "body": "Kho cần thấy lô nào sắp tới hạn, sai khu hoặc đang bị giữ.\n\n**Phạm vi**\n- API-20 có lọc, phân trang\n- Màn YK_INVENTORY_LIST, hạn sớm ở trên\n- Nhãn tới hạn và nhãn sai dải nhiệt\n\n**Không gồm**\n- Kiểm kê\n\n**Tiêu chí nghiệm thu**\n- [ ] Số đang giữ bằng tổng phân bổ còn hiệu lực\n- [ ] Lô hết hàng ẩn mặc định, bật lên thì hiện\n- [ ] Trang 2 không lặp dòng của trang 1\n\n**Nguồn:** LAB-4 U-09, LAB-4 GAP-05, LAB-4 YK_INVENTORY_LIST\n**Phụ thuộc:** {{E01-06}}, {{E04-02}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-09",
+    "GAP-05",
+    "YK_INVENTORY_LIST"
+   ],
+   "dependsOn": [
+    "E01-06",
+    "E04-02"
+   ],
+   "role": "FE",
+   "swp": null,
+   "hours": null,
+   "assignee": "FE-1",
+   "number": null
+  },
+  {
+   "key": "E04-07",
+   "epic": "E04",
+   "parent": "E04",
+   "kind": "issue",
+   "title": "Vòng đời lô và màn chi tiết lô",
+   "body": "Chỉ QA giải phóng hoặc hủy lô; kho và kiểm nhập chỉ được đưa vào cách ly.\n\n**Phạm vi**\n- Trạng thái; chuyển khu; bổ sung truy xuất; màn hình\n\n**Không gồm**\n- Tách lô\n\n**Tiêu chí nghiệm thu**\n- [ ] Không có đường đổi trạng thái nào ngoài bảng cho phép\n\n**Nguồn:** LAB-4 U-09, LAB-4 GAP-05, LAB-4 GAP-16",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-09",
+    "GAP-05",
+    "GAP-16"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E04-07a",
+   "epic": "E04",
+   "parent": "E04-07",
+   "kind": "sub",
+   "title": "API đổi trạng thái lô: cách ly, giải phóng, hủy",
+   "body": "Giải phóng sai một lô là đưa hàng hỏng ra thị trường.\n\n**Phạm vi**\n- API-21 kèm danh sách điều kiện giải phóng, API-22\n- Khóa lô rồi kiểm lại điều kiện\n\n**Không gồm**\n- Quyết định trong case (E09)\n\n**Tiêu chí nghiệm thu**\n- [ ] Còn case chưa quyết, thiếu truy xuất, lệch số chưa duyệt hoặc chưa xem lại dải nhiệt: 409 M_51 nêu từng điều kiện\n- [ ] Kho bấm giải phóng: bị từ chối quyền\n- [ ] Hủy lô: tồn về 0 và số đã hủy còn trong lịch sử\n\n**Nguồn:** LAB-4 U-09, LAB-4 GAP-05, LAB-4 GAP-10, LAB-4 ADR-007\n**Phụ thuộc:** {{E04-02}}",
+   "labels": [
+    "sub-task",
+    "rb:nhiet-do"
+   ],
+   "specRefs": [
+    "U-09",
+    "GAP-05",
+    "GAP-10",
+    "ADR-007"
+   ],
+   "dependsOn": [
+    "E04-02"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E04-07b",
+   "epic": "E04",
+   "parent": "E04-07",
+   "kind": "sub",
+   "title": "API chuyển khu, lô từng sai dải nhiệt phải chờ QA",
+   "body": "Hàng để nhầm khu có thể đã hỏng dù nhãn còn hạn.\n\n**Phạm vi**\n- API-23 chuyển cả lô, ghi khu đi, khu đến, số lượng và mã thiết bị\n- Từ khu sai dải về đúng dải: vào cách ly trong cùng transaction\n\n**Không gồm**\n- Danh mục thiết bị cầm tay\n\n**Tiêu chí nghiệm thu**\n- [ ] Chuyển sang khu khác dải: 422 M_53\n- [ ] Lô đông ở khu mát chuyển về khu đông: thành cách ly, M_57\n- [ ] Hai khu cùng đúng dải: trạng thái không đổi\n- [ ] Thiếu mã thiết bị: 422, lô không đổi khu\n\n**Nguồn:** LAB-4 U-09, LAB-4 GAP-05, LAB-4 ADR-007, LAB-4 YK_LOT_DETAIL, PREMISE.md T-11\n**Phụ thuộc:** {{E04-07a}}, {{E03-04a}}",
+   "labels": [
+    "sub-task",
+    "rb:nhiet-do"
+   ],
+   "specRefs": [
+    "U-09",
+    "GAP-05",
+    "ADR-007",
+    "YK_LOT_DETAIL",
+    "PREMISE:T-11"
+   ],
+   "dependsOn": [
+    "E04-07a",
+    "E03-04a"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E04-07c",
+   "epic": "E04",
+   "parent": "E04-07",
+   "kind": "sub",
+   "title": "API bổ sung thông tin truy xuất còn thiếu",
+   "body": "Lô gạo, bò thiếu mã nằm cách ly tới khi QA bổ sung.\n\n**Phạm vi**\n- API-24 cho xuất xứ, mã giao dịch gạo, mã cá thể bò\n- Chỉ điền ô trống, không sửa đè\n\n**Không gồm**\n- Tự giải phóng lô\n\n**Tiêu chí nghiệm thu**\n- [ ] Trường đã có giá trị mà gửi giá trị khác: 422 M_56\n- [ ] Mã bò 9 số vẫn bị từ chối\n- [ ] Bổ sung xong lô vẫn cách ly cho tới khi QA giải phóng\n\n**Nguồn:** LAB-4 U-09, LAB-4 GAP-16, LAB-4 YK_LOT_DETAIL\n**Phụ thuộc:** {{E04-07a}}",
+   "labels": [
+    "sub-task",
+    "rb:truy-xuat"
+   ],
+   "specRefs": [
+    "U-09",
+    "GAP-16",
+    "YK_LOT_DETAIL"
+   ],
+   "dependsOn": [
+    "E04-07a"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E04-07d",
+   "epic": "E04",
+   "parent": "E04-07",
+   "kind": "sub",
+   "title": "Màn chi tiết lô",
+   "body": "Một màn gom trạng thái, điều kiện giải phóng, case, đơn giữ và khách đã nhận.\n\n**Phạm vi**\n- Các khối hiện theo vai trò và trạng thái, ô mã thiết bị khi chuyển khu\n- Dòng thời gian của lô\n- Link sang truy xuất và case\n\n**Không gồm**\n- Sửa lô\n\n**Tiêu chí nghiệm thu**\n- [ ] Nút giải phóng khóa khi còn điều kiện chưa đạt và nêu rõ điều kiện\n- [ ] Ô lý do trống thì không gọi API\n- [ ] Đơn đang giữ lô bị cách ly hiện cần phân bổ lại\n\n**Nguồn:** LAB-4 U-09, LAB-4 GAP-05, LAB-4 YK_LOT_DETAIL\n**Phụ thuộc:** {{E04-07a}}, {{E04-07b}}, {{E04-07c}}, {{E01-06}}",
+   "labels": [
+    "sub-task"
+   ],
+   "specRefs": [
+    "U-09",
+    "GAP-05",
+    "YK_LOT_DETAIL"
+   ],
+   "dependsOn": [
+    "E04-07a",
+    "E04-07b",
+    "E04-07c",
+    "E01-06"
+   ],
+   "role": "FE",
+   "swp": null,
+   "hours": null,
+   "assignee": "FE-1",
+   "number": null
+  },
+  {
+   "key": "E04-08",
+   "epic": "E04",
+   "parent": "E04",
+   "kind": "issue",
+   "title": "Làm rõ: hàng không in số lô nhà cung cấp, hàng thiếu truy xuất, lô từng sai khu",
+   "body": "Số lô nhà cung cấp nay là ô bắt buộc, nên hàng không in số lô chưa có cách nhập.\n\n**Phạm vi**\n- Hỏi câu Q9, Q11 và giả định GĐ-07 của LAB-4\n- Nêu ảnh hưởng tới truy xuất\n\n**Không gồm**\n- Đổi thiết kế khi chưa có trả lời\n\n**Tiêu chí nghiệm thu**\n- [ ] Ba câu đã gửi kèm phương án đang dùng\n- [ ] Trả lời được ghi vào PREMISE\n\n**Nguồn:** LAB-4 U-08, LAB-4 U-09",
+   "labels": [
+    "lam-ro"
+   ],
+   "specRefs": [
+    "U-08",
+    "U-09"
+   ],
+   "dependsOn": [],
+   "role": "PL",
+   "swp": null,
+   "hours": null,
+   "assignee": "BrSE-1",
+   "number": null
+  },
+  {
+   "key": "E05",
+   "epic": "E05",
+   "parent": null,
+   "kind": "epic",
+   "title": "Đơn hàng và phân bổ",
+   "body": "Chọn đúng lô cho đúng khách: hạn, dải nhiệt, hợp đồng và lịch sử khách đã nhận.\n\n**Phạm vi**\n- Nhập, xem, hủy đơn\n- Năm bước lọc lô\n- Phân bổ có khóa\n\n**Không gồm**\n- Lấy hàng, xếp xe\n\n**Tiêu chí nghiệm thu**\n- [ ] Mọi issue con đã xong\n- [ ] Các ví dụ phân bổ của LAB-4 (VD1–VD11) đều qua\n\n**Nguồn:** LAB-4 U-10, LAB-4 U-11",
+   "labels": [
+    "epic"
+   ],
+   "specRefs": [
+    "U-10",
+    "U-11"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E05-01",
+   "epic": "E05",
+   "parent": "E05",
+   "kind": "issue",
+   "title": "API nhập đơn hàng",
+   "body": "Prototype thiếu số tham chiếu, điều kiện giao, khung giờ và tạo trùng khi bấm hai lần.\n\n**Phạm vi**\n- API-31 ghi đơn và các dòng\n- Điều kiện giao của từng dòng lấy từ hợp đồng khách–SKU, không gõ tay\n- Số tham chiếu duy nhất theo khách\n- Khung giờ nhận hàng để kiểm tuyến\n\n**Không gồm**\n- Sửa đơn đã lưu\n\n**Tiêu chí nghiệm thu**\n- [ ] Trùng số tham chiếu: 422 M_61 kèm link đơn cũ\n- [ ] Gửi lại cùng mã: trả đơn cũ, M_62\n- [ ] Hợp đồng chưa chốt hoặc chưa có: vẫn lưu được đơn, dòng không có hợp đồng ghi điều kiện giao là chờ\n- [ ] Đơn có hai SKU khác điều kiện giao: mỗi dòng giữ đúng điều kiện của mình\n\n**Nguồn:** LAB-4 U-10, LAB-4 GAP-20, LAB-4 GAP-14, LAB-4 YK_ORDER_NEW, PREMISE.md T-12\n**Phụ thuộc:** {{E01-03}}, {{E03-03a}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-10",
+    "GAP-20",
+    "GAP-14",
+    "YK_ORDER_NEW",
+    "PREMISE:T-12"
+   ],
+   "dependsOn": [
+    "E01-03",
+    "E03-03a"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E05-02",
+   "epic": "E05",
+   "parent": "E05",
+   "kind": "issue",
+   "title": "Màn nhập đơn hàng",
+   "body": "Sales cần biết trước dòng nào sẽ bị treo.\n\n**Phạm vi**\n- Biểu mẫu nhiều dòng\n- Hiện cửa sổ giao theo hợp đồng của từng dòng\n- Báo trước dòng sẽ treo\n\n**Không gồm**\n- Nhập từ ERP\n\n**Tiêu chí nghiệm thu**\n- [ ] Đổi khách thì tra lại hợp đồng của mọi dòng\n- [ ] Không tra được hợp đồng vẫn lưu được đơn\n- [ ] Có lỗi thì không gọi API\n\n**Nguồn:** LAB-4 U-10, LAB-4 GAP-06, LAB-4 YK_ORDER_NEW\n**Phụ thuộc:** {{E05-01}}, {{E03-05}}, {{E01-06}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-10",
+    "GAP-06",
+    "YK_ORDER_NEW"
+   ],
+   "dependsOn": [
+    "E05-01",
+    "E03-05",
+    "E01-06"
+   ],
+   "role": "FE",
+   "swp": null,
+   "hours": null,
+   "assignee": "FE-1",
+   "number": null
+  },
+  {
+   "key": "E05-03",
+   "epic": "E05",
+   "parent": "E05",
+   "kind": "issue",
+   "title": "Danh sách đơn hàng",
+   "body": "Sales cần thấy đơn nào đang treo hoặc phải phân bổ lại.\n\n**Phạm vi**\n- API-30 có lọc, phân trang\n- Màn YK_ORDER_LIST với cột cần chú ý\n\n**Không gồm**\n- Xuất file\n\n**Tiêu chí nghiệm thu**\n- [ ] Tìm được theo mã đơn và số tham chiếu của khách\n- [ ] Cột cần chú ý nêu dòng treo và lô bị cách ly\n- [ ] Mặc định lọc ngày giao hôm nay\n\n**Nguồn:** LAB-4 U-10, LAB-4 GAP-06, LAB-4 YK_ORDER_LIST\n**Phụ thuộc:** {{E05-01}}, {{E01-06}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-10",
+    "GAP-06",
+    "YK_ORDER_LIST"
+   ],
+   "dependsOn": [
+    "E05-01",
+    "E01-06"
+   ],
+   "role": "FE",
+   "swp": null,
+   "hours": null,
+   "assignee": "FE-1",
+   "number": null
+  },
+  {
+   "key": "E05-04",
+   "epic": "E05",
+   "parent": "E05",
+   "kind": "issue",
+   "title": "Hủy đơn chưa giao",
+   "body": "Prototype có trạng thái hủy nhưng không có thao tác nào tới được.\n\n**Phạm vi**\n- API-34 và hộp thoại lý do\n- Trả lại hàng đang giữ\n- Đơn nằm trên tuyến đã công bố: hủy được, nêu mã tuyến và báo ở trang chủ Điều phối\n\n**Không gồm**\n- Tự sửa tuyến\n\n**Tiêu chí nghiệm thu**\n- [ ] Đơn đã có lần giao còn hiệu lực: 409 M_67\n- [ ] Hàng đang giữ về lại tồn dùng được trong cùng transaction\n- [ ] Điều phối thấy tuyến có đơn đã hủy\n\n**Nguồn:** LAB-4 U-10, LAB-4 GAP-20, LAB-4 YK_ORDER_ALLOCATION, PREMISE.md T-13\n**Phụ thuộc:** {{E05-01}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-10",
+    "GAP-20",
+    "YK_ORDER_ALLOCATION",
+    "PREMISE:T-13"
+   ],
+   "dependsOn": [
+    "E05-01"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E05-05",
+   "epic": "E05",
+   "parent": "E05",
+   "kind": "issue",
+   "title": "Luật lọc và chọn lô",
+   "body": "Năm bước lọc chạy đúng thứ tự, lô dừng ở bước đầu tiên không qua.\n\n**Phạm vi**\n- Năm sub-issue theo từng luật\n\n**Không gồm**\n- Khóa và ghi (E05-06)\n\n**Tiêu chí nghiệm thu**\n- [ ] Đổi thứ tự hai bước bất kỳ thì có test đỏ\n\n**Nguồn:** LAB-4 U-11, LAB-4 GAP-07",
+   "labels": [
+    "task",
+    "rb:han-dung"
+   ],
+   "specRefs": [
+    "U-11",
+    "GAP-07"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E05-05a",
+   "epic": "E05",
+   "parent": "E05-05",
+   "kind": "sub",
+   "title": "Phân bổ: chặn cứng hạn tiêu thụ và ghi sự kiện chặn",
+   "body": "Không ai được vượt, và mỗi lần chặn phải để lại bằng chứng.\n\n**Phạm vi**\n- Loại lô có hạn tiêu thụ tới vào ngày giao\n- Ghi block_events cùng transaction\n\n**Không gồm**\n- Cửa sổ giao theo hợp đồng\n\n**Tiêu chí nghiệm thu**\n- [ ] Hạn bằng ngày giao: chặn, M_68, đúng một sự kiện\n- [ ] Hạn sau ngày giao một ngày: qua\n- [ ] Hạn ngon nhất không đi vào nhánh này\n\n**Nguồn:** LAB-4 U-11, LAB-4 GAP-07, LAB-4 ORDER_ALLOCATE\n**Phụ thuộc:** {{E01-02}}",
+   "labels": [
+    "sub-task",
+    "rb:han-dung"
+   ],
+   "specRefs": [
+    "U-11",
+    "GAP-07",
+    "ORDER_ALLOCATE"
+   ],
+   "dependsOn": [
+    "E01-02"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E05-05b",
+   "epic": "E05",
+   "parent": "E05-05",
+   "kind": "sub",
+   "title": "Phân bổ: loại lô sai dải nhiệt và sai trạng thái",
+   "body": "Lô cách ly hoặc cất sai khu không được bán.\n\n**Phạm vi**\n- So dải nhiệt nơi cất với dải của SKU\n- Chỉ nhận lô available hoặc released\n\n**Không gồm**\n- Chuyển khu\n\n**Tiêu chí nghiệm thu**\n- [ ] Lô đông ở khu mát: loại, M_69\n- [ ] Lô pending, quarantined, disposed: loại, M_70\n- [ ] Lô released: dùng được\n\n**Nguồn:** LAB-4 U-11, LAB-4 GAP-05, LAB-4 ORDER_ALLOCATE\n**Phụ thuộc:** {{E01-02}}",
+   "labels": [
+    "sub-task",
+    "rb:nhiet-do"
+   ],
+   "specRefs": [
+    "U-11",
+    "GAP-05",
+    "ORDER_ALLOCATE"
+   ],
+   "dependsOn": [
+    "E01-02"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E05-05c",
+   "epic": "E05",
+   "parent": "E05-05",
+   "kind": "sub",
+   "title": "Phân bổ: cửa sổ giao theo hợp đồng và treo dòng chưa chốt",
+   "body": "Cửa sổ giao là tập quán theo hợp đồng, tách khỏi luật hạn tiêu thụ để đổi được độc lập.\n\n**Phạm vi**\n- Tính ngày giao cuối cho 1/3, 1/2, theo nhãn\n- Treo dòng khi hợp đồng chưa chốt hoặc không có hợp đồng\n- Các dòng khác vẫn chạy\n\n**Không gồm**\n- Đoán cửa sổ thay Sales\n\n**Tiêu chí nghiệm thu**\n- [ ] Sản xuất 29/12, hạn 12/01, cửa sổ 1/3: ngày cuối 02/01, giao 03/01 bị loại M_71\n- [ ] Chưa chốt: dòng treo M_64; không có hợp đồng: M_65\n- [ ] Đơn hai dòng, một dòng treo thì dòng kia vẫn giữ hàng\n\n**Nguồn:** LAB-4 U-11, LAB-4 U-05, LAB-4 GAP-06, LAB-4 GAP-15, LAB-4 ORDER_ALLOCATE\n**Phụ thuộc:** {{E03-03a}}",
+   "labels": [
+    "sub-task",
+    "rb:han-dung"
+   ],
+   "specRefs": [
+    "U-11",
+    "U-05",
+    "GAP-06",
+    "GAP-15",
+    "ORDER_ALLOCATE"
+   ],
+   "dependsOn": [
+    "E03-03a"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E05-05d",
+   "epic": "E05",
+   "parent": "E05-05",
+   "kind": "sub",
+   "title": "Phân bổ: cấm ngày ngược theo khách và SKU",
+   "body": "Khách không chấp nhận nhận lô có hạn sớm hơn lô họ vừa nhận.\n\n**Phạm vi**\n- Tìm lần giao gần nhất khách đã nhận, chưa đảo, cùng SKU\n- So hạn lô với hạn lần đó\n\n**Không gồm**\n- So với ngày hôm nay\n\n**Tiêu chí nghiệm thu**\n- [ ] Lần trước hạn 20, lô hạn 18: loại M_72; hạn 20: được\n- [ ] Khách khác chưa từng nhận: lô hạn 18 dùng được\n- [ ] Lần giao đã đảo không được tính\n\n**Nguồn:** LAB-4 U-11, LAB-4 GAP-18, LAB-4 ADR-004, LAB-4 ORDER_ALLOCATE\n**Phụ thuộc:** {{E01-02}}",
+   "labels": [
+    "sub-task",
+    "rb:han-dung"
+   ],
+   "specRefs": [
+    "U-11",
+    "GAP-18",
+    "ADR-004",
+    "ORDER_ALLOCATE"
+   ],
+   "dependsOn": [
+    "E01-02"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E05-05e",
+   "epic": "E05",
+   "parent": "E05-05",
+   "kind": "sub",
+   "title": "Phân bổ: hạn sớm trước, nhập trước, báo thiếu",
+   "body": "Sau khi lọc, thứ tự chọn quyết định lượng hàng phải bỏ.\n\n**Phạm vi**\n- Xếp hạn sớm trước, cùng hạn thì nhập trước\n- Giữ phần có, báo số thiếu\n\n**Không gồm**\n- Đề xuất hàng thay thế\n\n**Tiêu chí nghiệm thu**\n- [ ] Hai lô cùng hạn: lấy lô nhập trước\n- [ ] Cần 10 có 7: giữ 7, báo thiếu 3, M_73\n- [ ] Một dòng lấy từ nhiều lô, tổng không vượt số đặt\n\n**Nguồn:** LAB-4 U-11, LAB-4 ORDER_ALLOCATE\n**Phụ thuộc:** {{E01-02}}",
+   "labels": [
+    "sub-task",
+    "rb:han-dung"
+   ],
+   "specRefs": [
+    "U-11",
+    "ORDER_ALLOCATE"
+   ],
+   "dependsOn": [
+    "E01-02"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E05-06",
+   "epic": "E05",
+   "parent": "E05",
+   "kind": "issue",
+   "title": "API phân bổ có khóa, hai người chạy cùng lúc không giữ quá tồn",
+   "body": "Đây là chỗ prototype dễ giữ quá tồn nhất.\n\n**Phạm vi**\n- API-33: khóa đơn, dòng, lô; bỏ phần giữ cũ; chạy luật; ghi kết quả và lý do từng lô\n- Phát hiện người khác vừa phân bổ\n\n**Không gồm**\n- Tự phân bổ khi mở màn\n\n**Tiêu chí nghiệm thu**\n- [ ] Lô 10 thùng, hai đơn 8 thùng chạy song song: tổng giữ không quá 10, một đơn thiếu 6\n- [ ] Người sau thấy dữ liệu đã đổi: 409 M_14\n- [ ] Gửi lại cùng mã: không thêm sự kiện chặn\n\n**Nguồn:** LAB-4 U-11, LAB-4 GAP-07, LAB-4 GAP-08, LAB-4 ORDER_ALLOCATE\n**Phụ thuộc:** {{E05-05a}}, {{E05-05b}}, {{E05-05c}}, {{E05-05d}}, {{E05-05e}}, {{E01-03}}, {{E05-01}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-11",
+    "GAP-07",
+    "GAP-08",
+    "ORDER_ALLOCATE"
+   ],
+   "dependsOn": [
+    "E05-05a",
+    "E05-05b",
+    "E05-05c",
+    "E05-05d",
+    "E05-05e",
+    "E01-03",
+    "E05-01"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E05-07",
+   "epic": "E05",
+   "parent": "E05",
+   "kind": "issue",
+   "title": "Màn kết quả phân bổ",
+   "body": "Sales phải trả lời được khách vì sao không giao lô này.\n\n**Phạm vi**\n- API-32 và màn YK_ORDER_ALLOCATION\n- Lý do từng lô, dòng treo, thiếu hàng, cần phân bổ lại\n- Lịch sử sự kiện chặn\n\n**Không gồm**\n- Nút bỏ qua kiểm tra\n\n**Tiêu chí nghiệm thu**\n- [ ] Mở màn không tự chạy phân bổ\n- [ ] Đủ 6 trạng thái: chặn, loại, treo, thiếu, cần làm lại, người khác vừa đổi\n- [ ] Không vai trò nào thấy nút vượt hạn tiêu thụ\n\n**Nguồn:** LAB-4 U-11, LAB-4 GAP-05, LAB-4 GAP-06, LAB-4 YK_ORDER_ALLOCATION\n**Phụ thuộc:** {{E05-06}}, {{E01-06}}",
+   "labels": [
+    "task",
+    "rb:han-dung"
+   ],
+   "specRefs": [
+    "U-11",
+    "GAP-05",
+    "GAP-06",
+    "YK_ORDER_ALLOCATION"
+   ],
+   "dependsOn": [
+    "E05-06",
+    "E01-06"
+   ],
+   "role": "FE",
+   "swp": null,
+   "hours": null,
+   "assignee": "FE-1",
+   "number": null
+  },
+  {
+   "key": "E05-08",
+   "epic": "E05",
+   "parent": "E05",
+   "kind": "issue",
+   "title": "Làm rõ: đơn có hai điều kiện giao, khách muốn đổi điều kiện từng lần",
+   "body": "Điều kiện giao nay lấy từ hợp đồng, nhưng chưa rõ khách có được đổi cho một lần giao hay không.\n\n**Phạm vi**\n- Hỏi câu Q10 của LAB-4 kèm trường hợp một đơn hai điều kiện\n- Xác nhận giả định GĐ-04 về hợp đồng chưa chốt\n\n**Không gồm**\n- Đổi thiết kế khi chưa có trả lời\n\n**Tiêu chí nghiệm thu**\n- [ ] Câu hỏi đã gửi kèm ví dụ cụ thể\n- [ ] Trả lời được ghi vào PREMISE\n\n**Nguồn:** LAB-4 U-05, LAB-4 U-10",
+   "labels": [
+    "lam-ro"
+   ],
+   "specRefs": [
+    "U-05",
+    "U-10"
+   ],
+   "dependsOn": [],
+   "role": "PL",
+   "swp": null,
+   "hours": null,
+   "assignee": "BrSE-1",
+   "number": null
+  },
+  {
+   "key": "E06",
+   "epic": "E06",
+   "parent": null,
+   "kind": "epic",
+   "title": "Xác nhận giao và đảo giao",
+   "body": "Kiểm lại lần cuối theo giờ khách nhận thật, và lịch sử giao chỉ được thêm.\n\n**Phạm vi**\n- Kiểm lại\n- Ghi giao\n- Đảo giao có duyệt\n\n**Không gồm**\n- App tài xế, chứng từ giao\n\n**Tiêu chí nghiệm thu**\n- [ ] Mọi issue con đã xong\n- [ ] Các ví dụ xác nhận giao của LAB-4 (VD1–VD11) đều qua\n\n**Nguồn:** LAB-4 U-12, LAB-4 U-13",
+   "labels": [
+    "epic"
+   ],
+   "specRefs": [
+    "U-12",
+    "U-13"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E06-01",
+   "epic": "E06",
+   "parent": "E06",
+   "kind": "issue",
+   "title": "Kiểm lại lúc xác nhận giao",
+   "body": "Từ lúc phân bổ tới lúc giao có thể đã qua ngày hoặc lô vừa bị cách ly.\n\n**Phạm vi**\n- Ba sub-issue: chặn cứng, ngày ngược, quá cửa sổ\n\n**Không gồm**\n- Ghi giao (E06-02)\n\n**Tiêu chí nghiệm thu**\n- [ ] Mọi phép kiểm dùng giờ khách nhận, không dùng giờ bấm nút\n\n**Nguồn:** LAB-4 U-12, LAB-4 GAP-18",
+   "labels": [
+    "task",
+    "rb:han-dung"
+   ],
+   "specRefs": [
+    "U-12",
+    "GAP-18"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E06-01a",
+   "epic": "E06",
+   "parent": "E06-01",
+   "kind": "sub",
+   "title": "Xác nhận giao: chặn hạn tiêu thụ và lô không còn dùng được",
+   "body": "Bị chặn vẫn phải lưu bằng chứng dù nghiệp vụ không được ghi.\n\n**Phạm vi**\n- Kiểm hạn tiêu thụ và trạng thái lô\n- Lưu sự kiện chặn rồi mới trả lỗi\n- Từ chối giờ khách nhận trong tương lai hoặc sớm hơn giờ nhập kho của lô\n\n**Không gồm**\n- Cửa sổ giao\n\n**Tiêu chí nghiệm thu**\n- [ ] Hạn bằng ngày khách nhận: 409 M_81, tồn không đổi, có một sự kiện\n- [ ] Lô vừa cách ly: 409 M_83, không ghi sự kiện chặn\n- [ ] Giờ nhận trước giờ nhập kho: 422\n\n**Nguồn:** LAB-4 U-12, LAB-4 GAP-07, LAB-4 GAP-18, LAB-4 DELIVERY_CONFIRM, PREMISE.md T-07\n**Phụ thuộc:** {{E05-05a}}",
+   "labels": [
+    "sub-task",
+    "rb:han-dung"
+   ],
+   "specRefs": [
+    "U-12",
+    "GAP-07",
+    "GAP-18",
+    "DELIVERY_CONFIRM",
+    "PREMISE:T-07"
+   ],
+   "dependsOn": [
+    "E05-05a"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E06-01b",
+   "epic": "E06",
+   "parent": "E06-01",
+   "kind": "sub",
+   "title": "Xác nhận giao: ngày ngược theo giờ khách nhận và nhập bù",
+   "body": "Nhập bù lần giao cũ làm đổi thứ tự các lần đã nhận.\n\n**Phạm vi**\n- So với lần liền trước giờ nhận đang xét\n- Có lần sau đó với hạn nhỏ hơn: cảnh báo, bắt lý do\n\n**Không gồm**\n- Sửa lần giao cũ\n\n**Tiêu chí nghiệm thu**\n- [ ] Hạn sớm hơn lần liền trước: 409 M_82 và một sự kiện chặn\n- [ ] Nhập bù có lần sau hạn nhỏ hơn: thiếu lý do thì 422 M_85\n- [ ] Hai lần cùng giờ: lấy hạn muộn hơn\n\n**Nguồn:** LAB-4 U-12, LAB-4 GAP-18, LAB-4 ADR-004, LAB-4 DELIVERY_CONFIRM\n**Phụ thuộc:** {{E05-05d}}",
+   "labels": [
+    "sub-task",
+    "rb:han-dung"
+   ],
+   "specRefs": [
+    "U-12",
+    "GAP-18",
+    "ADR-004",
+    "DELIVERY_CONFIRM"
+   ],
+   "dependsOn": [
+    "E05-05d"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E06-01c",
+   "epic": "E06",
+   "parent": "E06-01",
+   "kind": "sub",
+   "title": "Xác nhận giao: quá cửa sổ thì cảnh báo và bắt lý do",
+   "body": "Cửa sổ giao không phải luật nên không chặn cứng ở bước này.\n\n**Phạm vi**\n- Dùng đúng hợp đồng đã lưu lúc phân bổ\n- Bắt lý do khi quá ngày giao cuối\n\n**Không gồm**\n- Đổi hợp đồng\n\n**Tiêu chí nghiệm thu**\n- [ ] Quá một ngày, thiếu lý do: 422 M_84; có lý do: lưu được\n- [ ] Hợp đồng đổi sau khi phân bổ: vẫn dùng bản đã lưu\n\n**Nguồn:** LAB-4 U-12, LAB-4 GAP-18, LAB-4 DELIVERY_CONFIRM\n**Phụ thuộc:** {{E05-05c}}",
+   "labels": [
+    "sub-task",
+    "rb:han-dung"
+   ],
+   "specRefs": [
+    "U-12",
+    "GAP-18",
+    "DELIVERY_CONFIRM"
+   ],
+   "dependsOn": [
+    "E05-05c"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E06-02",
+   "epic": "E06",
+   "parent": "E06",
+   "kind": "issue",
+   "title": "API ghi lần giao",
+   "body": "Ghi giao, trừ tồn và tính lại trạng thái đơn phải đi cùng nhau.\n\n**Phạm vi**\n- API-41: khóa cặp khách–SKU, kiểm lại, ghi lần giao, trừ tồn, tính trạng thái đơn\n\n**Không gồm**\n- Giao một phần của số đang giữ\n\n**Tiêu chí nghiệm thu**\n- [ ] Hai người xác nhận cùng một phần: người sau 409 M_86\n- [ ] Tồn không bao giờ âm khi chạy song song\n- [ ] Lưu cả giờ khách nhận và giờ hệ thống ghi\n\n**Nguồn:** LAB-4 U-12, LAB-4 GAP-08, LAB-4 DELIVERY_CONFIRM\n**Phụ thuộc:** {{E06-01a}}, {{E06-01b}}, {{E06-01c}}, {{E05-06}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-12",
+    "GAP-08",
+    "DELIVERY_CONFIRM"
+   ],
+   "dependsOn": [
+    "E06-01a",
+    "E06-01b",
+    "E06-01c",
+    "E05-06"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E06-03",
+   "epic": "E06",
+   "parent": "E06",
+   "kind": "issue",
+   "title": "Màn giao hàng: hàng chờ và lịch sử",
+   "body": "Sales xác nhận giao thay tài xế vì chưa có app.\n\n**Phạm vi**\n- API-40 cho hàng chờ và lịch sử, có phân trang\n- Khối nhập giờ khách nhận và lý do\n- Hiện lý do khi bị chặn, link phân bổ lại\n\n**Không gồm**\n- App tài xế\n\n**Tiêu chí nghiệm thu**\n- [ ] QA, vận hành, kiểm toán chỉ thấy lịch sử\n- [ ] Giờ nhận lệch giờ ghi thì hiện cả hai\n- [ ] Ô lý do thành bắt buộc ngay khi giờ nhận quá cửa sổ\n\n**Nguồn:** LAB-4 U-12, LAB-4 GAP-18, LAB-4 YK_DELIVERY_LIST\n**Phụ thuộc:** {{E06-02}}, {{E01-06}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-12",
+    "GAP-18",
+    "YK_DELIVERY_LIST"
+   ],
+   "dependsOn": [
+    "E06-02",
+    "E01-06"
+   ],
+   "role": "FE",
+   "swp": null,
+   "hours": null,
+   "assignee": "FE-1",
+   "number": null
+  },
+  {
+   "key": "E06-04",
+   "epic": "E06",
+   "parent": "E06",
+   "kind": "issue",
+   "title": "Đảo lần giao có người duyệt",
+   "body": "Đảo giao gỡ căn cứ của luật ngày ngược nên không để một người tự làm.\n\n**Phạm vi**\n- API; khối trên màn\n\n**Không gồm**\n- Cộng lại tồn\n\n**Tiêu chí nghiệm thu**\n- [ ] Lần giao gốc không bao giờ bị sửa\n\n**Nguồn:** LAB-4 U-13, LAB-4 GAP-19",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-13",
+    "GAP-19"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E06-04a",
+   "epic": "E06",
+   "parent": "E06-04",
+   "kind": "sub",
+   "title": "API xin đảo và ghi dòng đảo khi QA duyệt",
+   "body": "Hàng về phải kiểm nhập lại nên đảo không cộng tồn.\n\n**Phạm vi**\n- API-42 gửi yêu cầu\n- Khi duyệt: thêm dòng đảo, tính lại trạng thái đơn\n\n**Không gồm**\n- Phiếu hàng về (E04-05)\n\n**Tiêu chí nghiệm thu**\n- [ ] Duyệt xong tồn không đổi\n- [ ] Đang có yêu cầu chờ: 409 M_87; đã đảo: 409 M_88\n- [ ] Sau khi đảo, luật ngày ngược bỏ qua lần giao đó\n\n**Nguồn:** LAB-4 U-13, LAB-4 GAP-19, LAB-4 ADR-004\n**Phụ thuộc:** {{E06-02}}, {{E02-04a}}",
+   "labels": [
+    "sub-task"
+   ],
+   "specRefs": [
+    "U-13",
+    "GAP-19",
+    "ADR-004"
+   ],
+   "dependsOn": [
+    "E06-02",
+    "E02-04a"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E06-04b",
+   "epic": "E06",
+   "parent": "E06-04",
+   "kind": "sub",
+   "title": "Khối xin đảo và duyệt đảo trên màn giao hàng",
+   "body": "Sales xin, QA duyệt trên cùng một màn.\n\n**Phạm vi**\n- Khối xin đảo có lý do\n- Khối duyệt cho QA, mở được từ trang chủ\n- Nút lập phiếu hàng về\n\n**Không gồm**\n- Khiếu nại\n\n**Tiêu chí nghiệm thu**\n- [ ] Đang chờ duyệt thì lần giao vẫn hiện còn hiệu lực\n- [ ] Nhắc rõ là không cộng lại tồn\n- [ ] Người chỉ có vai trò Sales không bấm được nút lập phiếu hàng về\n\n**Nguồn:** LAB-4 U-13, LAB-4 GAP-19, LAB-4 YK_DELIVERY_LIST\n**Phụ thuộc:** {{E06-04a}}, {{E06-03}}, {{E02-04b}}",
+   "labels": [
+    "sub-task"
+   ],
+   "specRefs": [
+    "U-13",
+    "GAP-19",
+    "YK_DELIVERY_LIST"
+   ],
+   "dependsOn": [
+    "E06-04a",
+    "E06-03",
+    "E02-04b"
+   ],
+   "role": "FE",
+   "swp": null,
+   "hours": null,
+   "assignee": "FE-1",
+   "number": null
+  },
+  {
+   "key": "E06-05",
+   "epic": "E06",
+   "parent": "E06",
+   "kind": "issue",
+   "title": "Làm rõ: lần giao gần nhất, nhập bù, quá cửa sổ, đảo giao",
+   "body": "Bốn cách hiểu này quyết định khi nào hàng bị chặn, khách chưa xác nhận cách nào.\n\n**Phạm vi**\n- Hỏi GĐ-01, GĐ-05, GĐ-06 và câu Q4 của LAB-4\n- Mỗi câu kèm một ví dụ ngày cụ thể\n\n**Không gồm**\n- Đổi luật khi chưa có trả lời\n\n**Tiêu chí nghiệm thu**\n- [ ] Bốn câu đã gửi\n- [ ] Trả lời được ghi vào PREMISE, nêu issue phải sửa\n\n**Nguồn:** LAB-4 U-12, LAB-4 U-13",
+   "labels": [
+    "lam-ro"
+   ],
+   "specRefs": [
+    "U-12",
+    "U-13"
+   ],
+   "dependsOn": [],
+   "role": "PL",
+   "swp": null,
+   "hours": null,
+   "assignee": "BrSE-1",
+   "number": null
+  },
+  {
+   "key": "E07",
+   "epic": "E07",
+   "parent": null,
+   "kind": "epic",
+   "title": "Lập tuyến, công bố, phiên bản",
+   "body": "Điều phối tự xếp tuyến; hệ thống kiểm, công bố và giữ lại mọi phiên bản.\n\n**Phạm vi**\n- Đơn chưa xếp\n- Tuyến nháp\n- Bản đồ\n- Công bố, phiên bản, hủy\n\n**Không gồm**\n- Giới hạn giờ lái (E08)\n- Tối ưu tuyến tự động\n- App tài xế\n\n**Tiêu chí nghiệm thu**\n- [ ] Mọi issue con đã xong\n- [ ] Đổi tuyến sau công bố không làm mất bản cũ\n\n**Nguồn:** LAB-4 U-14, LAB-4 U-17",
+   "labels": [
+    "epic"
+   ],
+   "specRefs": [
+    "U-14",
+    "U-17"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E07-01",
+   "epic": "E07",
+   "parent": "E07",
+   "kind": "issue",
+   "title": "Danh sách đơn chưa xếp tuyến kèm lý do",
+   "body": "Đơn chưa xếp phải luôn hiện kèm lý do, không được lặng lẽ biến mất.\n\n**Phạm vi**\n- API-70 tính theo từng cặp đơn và dải nhiệt\n- Năm lý do theo thứ tự ưu tiên\n\n**Không gồm**\n- Gợi ý tuyến\n\n**Tiêu chí nghiệm thu**\n- [ ] Đơn có hàng mát và đông cho hai dòng\n- [ ] Đơn treo vì hợp đồng hoặc có lô cách ly: không thêm được vào tuyến\n- [ ] Tuyến bị hủy thì đơn quay lại danh sách\n\n**Nguồn:** LAB-4 U-14, LAB-4 GAP-14, LAB-4 YK_ROUTE_NEW\n**Phụ thuộc:** {{E05-06}}",
+   "labels": [
+    "task",
+    "rb:nhiet-do"
+   ],
+   "specRefs": [
+    "U-14",
+    "GAP-14",
+    "YK_ROUTE_NEW"
+   ],
+   "dependsOn": [
+    "E05-06"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E07-02",
+   "epic": "E07",
+   "parent": "E07",
+   "kind": "issue",
+   "title": "API tuyến nháp",
+   "body": "Tuyến phải gắn đơn tại điểm giao, prototype chỉ có số phút.\n\n**Phạm vi**\n- API-60 đến API-64: danh sách, tạo, xem, sửa, xóa nháp\n- Kiểm dải nhiệt xe với hàng và đơn đã nằm tuyến khác\n\n**Không gồm**\n- Kiểm giờ lái\n\n**Tiêu chí nghiệm thu**\n- [ ] Xe mát nhận hàng đông: M_101\n- [ ] Cặp đơn và dải nhiệt đã ở tuyến khác: 409 M_102\n- [ ] Không có đoạn lái: 422 M_105\n- [ ] Bản nháp người khác vừa sửa: 409 M_14\n\n**Nguồn:** LAB-4 U-14, LAB-4 GAP-14, LAB-4 GAP-20, LAB-4 YK_ROUTE_NEW\n**Phụ thuộc:** {{E01-03}}, {{E07-01}}",
+   "labels": [
+    "task",
+    "rb:nhiet-do"
+   ],
+   "specRefs": [
+    "U-14",
+    "GAP-14",
+    "GAP-20",
+    "YK_ROUTE_NEW"
+   ],
+   "dependsOn": [
+    "E01-03",
+    "E07-01"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E07-03",
+   "epic": "E07",
+   "parent": "E07",
+   "kind": "issue",
+   "title": "Ước tính thời gian chặng bằng bản đồ, có đường nhập tay",
+   "body": "Bản đồ hỏng thì việc lập tuyến vẫn phải đi tiếp.\n\n**Phạm vi**\n- Lớp nối dịch vụ bản đồ, chờ 5 giây, thử lại 2 lần\n- API-71 trả số phút và nguồn\n- Lưu tạm kết quả\n\n**Không gồm**\n- Chọn nhà cung cấp bản đồ thay khách\n\n**Tiêu chí nghiệm thu**\n- [ ] Dịch vụ không trả lời: M_104, vẫn lưu được số phút nhập tay\n- [ ] Tính lại không ghi đè đoạn nhập tay nếu chưa hỏi\n- [ ] Test chạy với dịch vụ giả lập, không cần khóa thật\n\n**Nguồn:** LAB-4 U-14, LAB-4 YK_ROUTE_NEW, LAB-4 YUKI_DESIGN\n**Phụ thuộc:** {{E07-02}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-14",
+    "YK_ROUTE_NEW",
+    "YUKI_DESIGN"
+   ],
+   "dependsOn": [
+    "E07-02"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E07-04",
+   "epic": "E07",
+   "parent": "E07",
+   "kind": "issue",
+   "title": "Màn lập tuyến",
+   "body": "Điều phối xếp đơn, sắp thứ tự đoạn và thấy tổng giờ ngay.\n\n**Phạm vi**\n- Chọn xe, tài xế, đơn\n- Thêm, xóa, đổi thứ tự đoạn bằng chuột và bàn phím\n- Tổng thời gian tính lại khi sửa\n\n**Không gồm**\n- Kéo thả trên bản đồ\n\n**Tiêu chí nghiệm thu**\n- [ ] Chọn xe thì danh sách đơn lọc theo dải nhiệt của xe\n- [ ] Xóa đoạn bốc dỡ thì đơn quay lại danh sách\n- [ ] Lưu nháp được cả khi thiếu số dư giờ tài xế\n\n**Nguồn:** LAB-4 U-14, LAB-4 GAP-14, LAB-4 YK_ROUTE_NEW\n**Phụ thuộc:** {{E07-02}}, {{E07-03}}, {{E03-05}}, {{E01-06}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-14",
+    "GAP-14",
+    "YK_ROUTE_NEW"
+   ],
+   "dependsOn": [
+    "E07-02",
+    "E07-03",
+    "E03-05",
+    "E01-06"
+   ],
+   "role": "FE",
+   "swp": null,
+   "hours": null,
+   "assignee": "FE-1",
+   "number": null
+  },
+  {
+   "key": "E07-05",
+   "epic": "E07",
+   "parent": "E07",
+   "kind": "issue",
+   "title": "Tự thêm chặng về kho vào tuyến",
+   "body": "Thiết kế cũ không tính chặng về kho nên giờ làm của tài xế bị thiếu.\n\n**Phạm vi**\n- Thêm đơn đầu tiên thì tự có đoạn lái về kho ở cuối\n- Điều phối xóa được nhưng phải nhập lý do\n- Màn kiểm hiện cảnh báo khi tuyến không có chặng về\n\n**Không gồm**\n- Giờ điểm danh trước và sau chuyến (chờ làm rõ)\n\n**Tiêu chí nghiệm thu**\n- [ ] Tuyến một điểm giao có hai đoạn lái: đi và về\n- [ ] Xóa chặng về không lý do: không lưu\n- [ ] Chặng về được tính vào kiểm giờ lái\n\n**Nguồn:** LAB-4 U-14, LAB-4 YK_ROUTE_NEW, LAB-4 ADR-005, PREMISE.md T-04\n**Phụ thuộc:** {{E07-02}}, {{E07-03}}",
+   "labels": [
+    "task",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-14",
+    "YK_ROUTE_NEW",
+    "ADR-005",
+    "PREMISE:T-04"
+   ],
+   "dependsOn": [
+    "E07-02",
+    "E07-03"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E07-06",
+   "epic": "E07",
+   "parent": "E07",
+   "kind": "issue",
+   "title": "Công bố, phiên bản và hủy tuyến",
+   "body": "Đổi tuyến sau công bố là việc thường ngày nên không thể khóa hẳn.\n\n**Phạm vi**\n- Công bố; phiên bản mới và hủy\n\n**Không gồm**\n- Kiểm giờ lái lúc công bố (E08-09)\n\n**Tiêu chí nghiệm thu**\n- [ ] Mỗi mã tuyến chỉ có một bản đang công bố\n\n**Nguồn:** LAB-4 U-17, LAB-4 GAP-04",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-17",
+    "GAP-04"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E07-06a",
+   "epic": "E07",
+   "parent": "E07-06",
+   "kind": "sub",
+   "title": "API công bố tuyến và đóng băng bản đã công bố",
+   "body": "Hai Điều phối có thể công bố hai tuyến của cùng tài xế, xe cùng lúc.\n\n**Phạm vi**\n- API-67: khóa tài xế, xe, đơn, tuyến theo thứ tự cố định\n- Kiểm lại dải nhiệt, đơn, chồng giờ xe, ước tính bản đồ quá 24 giờ\n- Lưu phiên bản luật và kết quả kiểm vào tuyến\n\n**Không gồm**\n- Các giới hạn giờ lái\n\n**Tiêu chí nghiệm thu**\n- [ ] Hai người công bố hai tuyến chồng giờ của một xe: một bên bị từ chối\n- [ ] Ước tính quá 24 giờ: 409 M_117\n- [ ] Đơn đã hủy nằm trong tuyến: không công bố được\n- [ ] Tuyến đã công bố không sửa được\n\n**Nguồn:** LAB-4 U-17, LAB-4 GAP-04, LAB-4 GAP-08, LAB-4 ROUTE_PUBLISH, LAB-4 ADR-006\n**Phụ thuộc:** {{E07-02}}, {{E01-02}}",
+   "labels": [
+    "sub-task"
+   ],
+   "specRefs": [
+    "U-17",
+    "GAP-04",
+    "GAP-08",
+    "ROUTE_PUBLISH",
+    "ADR-006"
+   ],
+   "dependsOn": [
+    "E07-02",
+    "E01-02"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E07-06b",
+   "epic": "E07",
+   "parent": "E07-06",
+   "kind": "sub",
+   "title": "API tạo phiên bản mới và hủy tuyến",
+   "body": "Bản cũ vẫn có hiệu lực cho tới khi bản mới được công bố.\n\n**Phạm vi**\n- API-68 chép thành bản nháp kèm lý do\n- Công bố bản mới thì bản cũ thành superseded trong cùng transaction\n- API-69 hủy tuyến kèm lý do\n\n**Không gồm**\n- Báo cho tài xế\n\n**Tiêu chí nghiệm thu**\n- [ ] Đã có bản nháp: 409 M_110\n- [ ] Bản mới không đạt: bản cũ giữ nguyên\n- [ ] Hủy tuyến: đơn về danh sách chưa xếp\n\n**Nguồn:** LAB-4 U-17, LAB-4 GAP-04, LAB-4 ROUTE_PUBLISH, LAB-4 ADR-006\n**Phụ thuộc:** {{E07-06a}}",
+   "labels": [
+    "sub-task"
+   ],
+   "specRefs": [
+    "U-17",
+    "GAP-04",
+    "ROUTE_PUBLISH",
+    "ADR-006"
+   ],
+   "dependsOn": [
+    "E07-06a"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E07-07",
+   "epic": "E07",
+   "parent": "E07",
+   "kind": "issue",
+   "title": "Khối phiên bản, công bố và hủy trên màn kiểm tuyến",
+   "body": "Điều phối cần thấy bản mới khác bản cũ ở đâu trước khi công bố.\n\n**Phạm vi**\n- Danh sách phiên bản và bảng khác biệt\n- Ô lý do đổi, nút công bố, hộp thoại hủy\n\n**Không gồm**\n- So sánh hai bản không liền nhau\n\n**Tiêu chí nghiệm thu**\n- [ ] Từ phiên bản 2 trở đi thiếu lý do: 422 M_109\n- [ ] Còn vi phạm hoặc thiếu dữ liệu thì nút công bố khóa\n- [ ] Quản lý vận hành chỉ xem\n\n**Nguồn:** LAB-4 U-17, LAB-4 GAP-04, LAB-4 YK_ROUTE_CHECK\n**Phụ thuộc:** {{E07-06b}}, {{E08-07b}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "U-17",
+    "GAP-04",
+    "YK_ROUTE_CHECK"
+   ],
+   "dependsOn": [
+    "E07-06b",
+    "E08-07b"
+   ],
+   "role": "FE",
+   "swp": null,
+   "hours": null,
+   "assignee": "FE-1",
+   "number": null
+  },
+  {
+   "key": "E08",
+   "epic": "E08",
+   "parent": null,
+   "kind": "epic",
+   "title": "Giới hạn giờ lái xe tải từ 2024",
+   "body": "Quy định giờ làm của tài xế xe tải áp dụng từ 04/2024; công bố một tuyến vi phạm là rủi ro pháp lý cho khách.\n\n**Phạm vi**\n- Luật giờ lái có phiên bản\n- Sổ giờ và số dư đầu kỳ\n- Từng giới hạn một issue\n- Kiểm trước và kiểm lại lúc công bố\n\n**Không gồm**\n- Thỏa thuận ngoại lệ 3.400/310 giờ, nghỉ chia nhỏ, hai tài xế, đi phà\n- Trừ giờ do bất khả kháng\n\n**Tiêu chí nghiệm thu**\n- [ ] Mọi issue con đã xong\n- [ ] VD1–VD14 của phần kiểm và VD1–VD5 của phần công bố đều qua\n- [ ] Thiếu dữ liệu không bao giờ hiện là đạt\n\n**Nguồn:** LAB-4 U-04, LAB-4 U-15, LAB-4 U-16, LAB-4 U-17",
+   "labels": [
+    "epic"
+   ],
+   "specRefs": [
+    "U-04",
+    "U-15",
+    "U-16",
+    "U-17"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E08-01",
+   "epic": "E08",
+   "parent": "E08",
+   "kind": "issue",
+   "title": "Phiên bản luật giờ lái và bốn ngày mốc",
+   "body": "Tổng theo tuần, tháng, năm phụ thuộc ngày bắt đầu kỳ; khách chưa cho ngày này.\n\n**Phạm vi**\n- Các giới hạn và bốn ngày mốc: đầu năm, đầu tháng, đầu tuần, mốc khối 2 tuần\n- Thẻ Luật giờ lái trên màn luật\n- Đổi giờ sang phút trước khi lưu\n\n**Không gồm**\n- Đoán ngày mốc thay khách\n\n**Tiêu chí nghiệm thu**\n- [ ] Thiếu một ngày mốc: không gửi duyệt được, M_151\n- [ ] Ngày bắt đầu tháng chỉ nhận 1 đến 28\n- [ ] Tuyến đã công bố giữ phiên bản luật cũ khi có bản mới\n\n**Nguồn:** LAB-4 U-04, PREMISE.md GĐ-09, LAB-4 GAP-01, LAB-4 GAP-02, LAB-4 GAP-15, LAB-4 ADR-003, LAB-4 ADR-005\n**Phụ thuộc:** {{E03-01}}, {{E02-04b}}",
+   "labels": [
+    "task",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-04",
+    "PREMISE:GĐ-09",
+    "GAP-01",
+    "GAP-02",
+    "GAP-15",
+    "ADR-003",
+    "ADR-005"
+   ],
+   "dependsOn": [
+    "E03-01",
+    "E02-04b"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E08-02",
+   "epic": "E08",
+   "parent": "E08",
+   "kind": "issue",
+   "title": "Sổ giờ tài xế, chỉ thêm",
+   "body": "Mọi giới hạn cộng dồn đọc từ một sổ giờ duy nhất.\n\n**Phạm vi**\n- Ghi từng đoạn lái, bốc dỡ, nghỉ, việc khác khi công bố\n- Chỉ tính đoạn của tuyến đang công bố\n- Hàm đọc giờ theo khoảng ngày\n\n**Không gồm**\n- Nhập giờ chạy thực tế\n\n**Tiêu chí nghiệm thu**\n- [ ] Tuyến bị thay hoặc hủy: giờ cũ không còn tính nhưng dòng vẫn còn\n- [ ] Sửa hoặc xóa dòng sổ giờ bị từ chối\n- [ ] Đoạn vắt qua nửa đêm được đọc đúng ở cả hai ngày\n\n**Nguồn:** LAB-4 U-15, LAB-4 GAP-01, LAB-4 GAP-03, LAB-4 ADR-005\n**Phụ thuộc:** {{E01-01d}}",
+   "labels": [
+    "task",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-15",
+    "GAP-01",
+    "GAP-03",
+    "ADR-005"
+   ],
+   "dependsOn": [
+    "E01-01d"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E08-03",
+   "epic": "E08",
+   "parent": "E08",
+   "kind": "issue",
+   "title": "Số dư giờ đầu kỳ của tài xế",
+   "body": "Hệ thống bật giữa năm nên phải biết tài xế đã làm bao nhiêu giờ trước đó.\n\n**Phạm vi**\n- API; thẻ màn hình\n\n**Không gồm**\n- Nạp số dư từ hệ thống chấm công\n\n**Tiêu chí nghiệm thu**\n- [ ] Tài xế thiếu số dư lập được nháp nhưng không công bố được\n\n**Nguồn:** LAB-4 U-15, LAB-4 GAP-01",
+   "labels": [
+    "task",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-15",
+    "GAP-01"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E08-03a",
+   "epic": "E08",
+   "parent": "E08-03",
+   "kind": "sub",
+   "title": "API số dư giờ có người duyệt",
+   "body": "Nhập sai số dư là mọi kết quả kiểm sau đó sai.\n\n**Phạm vi**\n- API-94, API-95\n- Số dư năm, tháng, khối 2 tuần, tuần và ca cuối\n- Bản mới duyệt xong thì bản cũ thành retired\n\n**Không gồm**\n- Sửa số dư đã duyệt\n\n**Tiêu chí nghiệm thu**\n- [ ] Ba ô ca cuối nhập thiếu: M_154\n- [ ] Điều phối tự duyệt: 409 M_91\n- [ ] Giờ của chính ngày chốt không nằm trong số dư\n\n**Nguồn:** LAB-4 U-15, LAB-4 GAP-01, LAB-4 ADR-005\n**Phụ thuộc:** {{E02-04a}}, {{E01-01c}}",
+   "labels": [
+    "sub-task",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-15",
+    "GAP-01",
+    "ADR-005"
+   ],
+   "dependsOn": [
+    "E02-04a",
+    "E01-01c"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E08-03b",
+   "epic": "E08",
+   "parent": "E08-03",
+   "kind": "sub",
+   "title": "Thẻ Số dư giờ tài xế",
+   "body": "Điều phối cần thấy ngay tài xế nào chưa có số dư.\n\n**Phạm vi**\n- Bảng theo tài xế, ghi rõ chưa có\n- Biểu mẫu nhập giờ và phút, nguồn số liệu\n- Khối duyệt\n\n**Không gồm**\n- Nhập hàng loạt\n\n**Tiêu chí nghiệm thu**\n- [ ] Tài xế chưa có số dư nằm trên đầu\n- [ ] Nhập 08:30 lưu đúng 510 phút\n- [ ] Quản lý vận hành chỉ xem\n\n**Nguồn:** LAB-4 U-15, LAB-4 GAP-01, LAB-4 YK_RULE_SETTINGS\n**Phụ thuộc:** {{E08-03a}}, {{E02-04b}}",
+   "labels": [
+    "sub-task",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-15",
+    "GAP-01",
+    "YK_RULE_SETTINGS"
+   ],
+   "dependsOn": [
+    "E08-03a",
+    "E02-04b"
+   ],
+   "role": "FE",
+   "swp": null,
+   "hours": null,
+   "assignee": "FE-1",
+   "number": null
+  },
+  {
+   "key": "E08-04",
+   "epic": "E08",
+   "parent": "E08",
+   "kind": "issue",
+   "title": "Gom các tuyến thành ca",
+   "body": "Prototype coi mỗi tuyến là một ca nên bỏ sót ngày chạy hai chuyến.\n\n**Phạm vi**\n- Hai tuyến cách nhau dưới 9 giờ là một ca\n- Nối với ca cuối trong số dư đầu kỳ\n- Trả ca trước, ca này, ca sau\n\n**Không gồm**\n- Tính từng giới hạn\n\n**Tiêu chí nghiệm thu**\n- [ ] 06:00–09:00 và 13:00–17:00: một ca 11 giờ (VD1)\n- [ ] Cách đúng 9 giờ: hai ca (VD3)\n- [ ] Cách 8 giờ 59 phút: một ca\n\n**Nguồn:** LAB-4 U-16, LAB-4 GAP-03, LAB-4 ROUTE_CHECK, LAB-4 ADR-005\n**Phụ thuộc:** {{E08-02}}",
+   "labels": [
+    "task",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-16",
+    "GAP-03",
+    "ROUTE_CHECK",
+    "ADR-005"
+   ],
+   "dependsOn": [
+    "E08-02"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E08-05",
+   "epic": "E08",
+   "parent": "E08",
+   "kind": "issue",
+   "title": "Các giới hạn xét theo ca",
+   "body": "Mỗi giới hạn có cửa sổ thời gian và cách tính riêng nên kiểm riêng.\n\n**Phạm vi**\n- Năm sub-issue, mỗi giới hạn một mục\n\n**Không gồm**\n- Giới hạn cộng dồn (E08-06)\n\n**Tiêu chí nghiệm thu**\n- [ ] Mỗi kết quả nêu giá trị, giới hạn và khoảng giờ xét\n\n**Nguồn:** LAB-4 U-16, LAB-4 GAP-02, LAB-4 GAP-03",
+   "labels": [
+    "task",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-16",
+    "GAP-02",
+    "GAP-03"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E08-05a",
+   "epic": "E08",
+   "parent": "E08-05",
+   "kind": "sub",
+   "title": "Giới hạn: giờ ràng buộc trong 24 giờ, cảnh báo quá 13, chặn quá 15",
+   "body": "Tính từ lúc bắt đầu ca, gồm cả phần ca sau lấn vào.\n\n**Phạm vi**\n- Cửa sổ 24 giờ từ giờ bắt đầu ca\n- Cộng phần của ca kế tiếp rơi vào cửa sổ\n\n**Không gồm**\n- Giờ nghỉ giữa ca\n\n**Tiêu chí nghiệm thu**\n- [ ] Đúng 13 giờ: đạt; quá 13: cảnh báo\n- [ ] 13 giờ cộng 2 giờ lấn từ hôm sau: 15 giờ, chỉ cảnh báo (VD6)\n- [ ] 16 giờ: chặn (VD2)\n\n**Nguồn:** LAB-4 U-16, LAB-4 GAP-03, LAB-4 ROUTE_CHECK\n**Phụ thuộc:** {{E08-04}}",
+   "labels": [
+    "sub-task",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-16",
+    "GAP-03",
+    "ROUTE_CHECK"
+   ],
+   "dependsOn": [
+    "E08-04"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E08-05b",
+   "epic": "E08",
+   "parent": "E08-05",
+   "kind": "sub",
+   "title": "Giới hạn: nghỉ giữa hai ca, cảnh báo dưới 11 giờ",
+   "body": "Dưới 9 giờ thì hai đoạn thành một ca, nên lỗi hiện ở giờ ràng buộc chứ không ở giờ nghỉ.\n\n**Phạm vi**\n- Tính khoảng nghỉ với ca liền trước và liền sau\n- Thông báo gom ca khi dưới 9 giờ\n\n**Không gồm**\n- Nghỉ chia nhỏ\n\n**Tiêu chí nghiệm thu**\n- [ ] Nghỉ 9 giờ: cảnh báo; 11 giờ: đạt\n- [ ] Nghỉ 8 giờ: gom ca, có thông báo M_114\n- [ ] Kiểm cả ca sau đã công bố, không chỉ ca trước\n\n**Nguồn:** LAB-4 U-16, LAB-4 GAP-03, LAB-4 ROUTE_CHECK\n**Phụ thuộc:** {{E08-04}}",
+   "labels": [
+    "sub-task",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-16",
+    "GAP-03",
+    "ROUTE_CHECK"
+   ],
+   "dependsOn": [
+    "E08-04"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E08-05c",
+   "epic": "E08",
+   "parent": "E08-05",
+   "kind": "sub",
+   "title": "Giới hạn: lái bình quân 2 ngày tối đa 9 giờ",
+   "body": "Prototype chặn 9 giờ từng ngày, chặt hơn quy định và chặn nhầm tuyến hợp lệ.\n\n**Phạm vi**\n- Xét ngày giữa với ngày trước và ngày sau\n- Chỉ vi phạm khi cả hai cặp ngày đều quá 9 giờ\n\n**Không gồm**\n- Giới hạn lái theo một ngày\n\n**Tiêu chí nghiệm thu**\n- [ ] Lái 10, 9, 9 giờ: đạt (VD4)\n- [ ] Lái 10, 10, 9 giờ: chặn (VD5)\n- [ ] Thêm tuyến hôm nay làm ngày hôm qua vi phạm thì vẫn phát hiện\n\n**Nguồn:** LAB-4 U-16, LAB-4 GAP-02, LAB-4 ROUTE_CHECK, LAB-4 ADR-005\n**Phụ thuộc:** {{E08-04}}",
+   "labels": [
+    "sub-task",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-16",
+    "GAP-02",
+    "ROUTE_CHECK",
+    "ADR-005"
+   ],
+   "dependsOn": [
+    "E08-04"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E08-05d",
+   "epic": "E08",
+   "parent": "E08-05",
+   "kind": "sub",
+   "title": "Giới hạn: lái liên tục tối đa 4 giờ",
+   "body": "Bốc dỡ không phải nghỉ, và lần nghỉ dưới 10 phút không được tính.\n\n**Phạm vi**\n- Cộng phút lái tới khi đủ 30 phút nghỉ\n- Chỉ tính lần nghỉ từ 10 phút\n\n**Không gồm**\n- Tự chèn nghỉ (E08-08)\n\n**Tiêu chí nghiệm thu**\n- [ ] Đúng 240 phút: đạt; 241: chặn\n- [ ] Nghỉ 20 phút, bốc dỡ 40 phút: vẫn tính liên tục (VD7)\n- [ ] Nghỉ 20 rồi 10 phút: tính lại từ 0 (VD8)\n\n**Nguồn:** LAB-4 U-16, LAB-4 ROUTE_CHECK\n**Phụ thuộc:** {{E08-04}}",
+   "labels": [
+    "sub-task",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-16",
+    "ROUTE_CHECK"
+   ],
+   "dependsOn": [
+    "E08-04"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E08-05e",
+   "epic": "E08",
+   "parent": "E08-05",
+   "kind": "sub",
+   "title": "Giới hạn: một tài xế không có hai tuyến chồng giờ",
+   "body": "Hai tuyến chồng nhau làm mọi phép cộng giờ sai theo.\n\n**Phạm vi**\n- So khoảng giờ của tuyến với các tuyến đang công bố của tài xế\n\n**Không gồm**\n- Chồng giờ xe (E07-06a)\n\n**Tiêu chí nghiệm thu**\n- [ ] Chồng 30 phút: chặn (VD14)\n- [ ] Kết thúc 09:00 và bắt đầu 09:00: không chồng\n- [ ] Bản cũ của chính tuyến này không tính là chồng\n\n**Nguồn:** LAB-4 U-16, LAB-4 ROUTE_CHECK\n**Phụ thuộc:** {{E08-04}}",
+   "labels": [
+    "sub-task",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-16",
+    "ROUTE_CHECK"
+   ],
+   "dependsOn": [
+    "E08-04"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E08-06",
+   "epic": "E08",
+   "parent": "E08",
+   "kind": "issue",
+   "title": "Các giới hạn cộng dồn",
+   "body": "Ba cách tính dùng ba kỳ khác nhau, gộp chung thì sai kỳ nào cũng khó thấy.\n\n**Phạm vi**\n- Ba sub-issue theo cách tính\n\n**Không gồm**\n- Giới hạn theo ca (E08-05)\n\n**Tiêu chí nghiệm thu**\n- [ ] Thiếu số dư hoặc ngày mốc: trả thiếu dữ liệu, không trả đạt\n\n**Nguồn:** LAB-4 U-15, LAB-4 U-16, LAB-4 GAP-01",
+   "labels": [
+    "task",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-15",
+    "U-16",
+    "GAP-01"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E08-06a",
+   "epic": "E08",
+   "parent": "E08-06",
+   "kind": "sub",
+   "title": "Giới hạn: lái tối đa 88 giờ trong khối 2 tuần",
+   "body": "Khối 2 tuần cố định theo ngày mốc, không phải 14 ngày gần nhất.\n\n**Phạm vi**\n- Xác định khối chứa ngày chạy\n- Cộng giờ lái và số dư nếu khối bắt đầu trước ngày chốt\n\n**Không gồm**\n- Kỳ tháng và năm\n\n**Tiêu chí nghiệm thu**\n- [ ] Đúng 88 giờ: đạt (VD10); thêm 1 phút: chặn (VD11)\n- [ ] Thiếu ngày mốc khối: thiếu dữ liệu (VD9)\n- [ ] Sang khối mới thì về 0\n\n**Nguồn:** LAB-4 U-15, LAB-4 U-16, LAB-4 GAP-01, LAB-4 ROUTE_CHECK\n**Phụ thuộc:** {{E08-01}}, {{E08-03a}}, {{E08-04}}",
+   "labels": [
+    "sub-task",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-15",
+    "U-16",
+    "GAP-01",
+    "ROUTE_CHECK"
+   ],
+   "dependsOn": [
+    "E08-01",
+    "E08-03a",
+    "E08-04"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E08-06b",
+   "epic": "E08",
+   "parent": "E08-06",
+   "kind": "sub",
+   "title": "Giới hạn: ràng buộc 284 giờ mỗi tháng và 3.300 giờ mỗi năm",
+   "body": "Tháng và năm cùng cộng giờ ràng buộc, chỉ khác ngày đầu kỳ, nên đi chung một hàm.\n\n**Phạm vi**\n- Tổng giờ ràng buộc theo kỳ tháng và kỳ năm\n- Ca vắt cuối kỳ tính theo ngày bắt đầu ca\n\n**Không gồm**\n- Thỏa thuận 3.400/310 giờ\n\n**Tiêu chí nghiệm thu**\n- [ ] Tháng 285 giờ: chặn (VD12)\n- [ ] Sang tháng mới: tháng về 0, năm vẫn cộng (VD13)\n- [ ] Ca của ngày đã nằm trong số dư không cộng lại\n\n**Nguồn:** LAB-4 U-15, LAB-4 U-16, LAB-4 GAP-01, LAB-4 ROUTE_CHECK\n**Phụ thuộc:** {{E08-01}}, {{E08-03a}}, {{E08-04}}",
+   "labels": [
+    "sub-task",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-15",
+    "U-16",
+    "GAP-01",
+    "ROUTE_CHECK"
+   ],
+   "dependsOn": [
+    "E08-01",
+    "E08-03a",
+    "E08-04"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E08-06c",
+   "epic": "E08",
+   "parent": "E08-06",
+   "kind": "sub",
+   "title": "Giới hạn: làm thêm tối đa 960 giờ mỗi năm",
+   "body": "Đây là giới hạn theo luật lao động, cách tính khác hẳn giờ ràng buộc.\n\n**Phạm vi**\n- Phần quá 8 giờ mỗi ca, trừ giờ nghỉ\n- Cộng phần quá 40 giờ mỗi tuần chưa tính ở trên\n- Cộng số dư đầu kỳ\n\n**Không gồm**\n- Tách riêng ngày nghỉ luật định\n\n**Tiêu chí nghiệm thu**\n- [ ] Mười ca làm 11 giờ, hai tuần: 30 giờ làm thêm, không cộng đôi phần tuần (VD10)\n- [ ] Đúng 960 giờ: đạt; thêm 1 phút: chặn\n- [ ] Thiếu ngày đầu tuần: thiếu dữ liệu\n\n**Nguồn:** LAB-4 U-15, LAB-4 U-16, LAB-4 GAP-01, LAB-4 ROUTE_CHECK\n**Phụ thuộc:** {{E08-01}}, {{E08-03a}}, {{E08-04}}",
+   "labels": [
+    "sub-task",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-15",
+    "U-16",
+    "GAP-01",
+    "ROUTE_CHECK"
+   ],
+   "dependsOn": [
+    "E08-01",
+    "E08-03a",
+    "E08-04"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E08-07",
+   "epic": "E08",
+   "parent": "E08",
+   "kind": "issue",
+   "title": "Kết quả kiểm giờ lái",
+   "body": "Điều phối phải biết sai ở khoảng giờ nào, không chỉ biết là sai.\n\n**Phạm vi**\n- API; màn hình\n\n**Không gồm**\n- Công bố\n\n**Tiêu chí nghiệm thu**\n- [ ] Hiện đủ mọi giới hạn, không dừng ở lỗi đầu tiên\n\n**Nguồn:** LAB-4 U-16, LAB-4 GAP-01, LAB-4 GAP-03",
+   "labels": [
+    "task",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-16",
+    "GAP-01",
+    "GAP-03"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E08-07a",
+   "epic": "E08",
+   "parent": "E08-07",
+   "kind": "sub",
+   "title": "API kiểm giờ lái, gộp mọi giới hạn",
+   "body": "Một lần gọi trả đủ kết quả để màn hình và bước công bố dùng chung.\n\n**Phạm vi**\n- API-65 chỉ tính, không ghi\n- Kết quả nặng nhất theo thứ tự: vi phạm, thiếu dữ liệu, cảnh báo, đạt\n- Danh sách dữ liệu còn thiếu\n\n**Không gồm**\n- Khóa dòng\n\n**Tiêu chí nghiệm thu**\n- [ ] Vừa thiếu số dư vừa vi phạm 4 giờ: trả cả hai\n- [ ] Tuyến đã công bố trả kết quả đã đóng băng\n- [ ] Không có luật hiệu lực: M_44\n\n**Nguồn:** LAB-4 U-16, LAB-4 GAP-01, LAB-4 ROUTE_CHECK\n**Phụ thuộc:** {{E08-05a}}, {{E08-05b}}, {{E08-05c}}, {{E08-05d}}, {{E08-05e}}, {{E08-06a}}, {{E08-06b}}, {{E08-06c}}, {{E07-02}}",
+   "labels": [
+    "sub-task",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-16",
+    "GAP-01",
+    "ROUTE_CHECK"
+   ],
+   "dependsOn": [
+    "E08-05a",
+    "E08-05b",
+    "E08-05c",
+    "E08-05d",
+    "E08-05e",
+    "E08-06a",
+    "E08-06b",
+    "E08-06c",
+    "E07-02"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E08-07b",
+   "epic": "E08",
+   "parent": "E08-07",
+   "kind": "sub",
+   "title": "Màn kiểm tuyến: dải ca và bảng kết quả",
+   "body": "Màn này là bằng chứng cho khách rằng tuyến tuân thủ quy định.\n\n**Phạm vi**\n- Dải thời gian của ca và bảng thay thế cho trình đọc màn hình\n- Bảng từng giới hạn: giá trị, mức, khoảng giờ, kết quả\n- Khối thiếu dữ liệu kèm link đi bổ sung\n\n**Không gồm**\n- Khối phiên bản (E07-07)\n\n**Tiêu chí nghiệm thu**\n- [ ] Bốn trạng thái phân biệt bằng ký hiệu và chữ\n- [ ] Ca gom hai tuyến hiện cả hai tuyến\n- [ ] Thiếu dữ liệu không hiện màu hay chữ của đạt\n\n**Nguồn:** LAB-4 U-16, LAB-4 GAP-01, LAB-4 GAP-03, LAB-4 YK_ROUTE_CHECK\n**Phụ thuộc:** {{E08-07a}}, {{E01-06}}",
+   "labels": [
+    "sub-task",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-16",
+    "GAP-01",
+    "GAP-03",
+    "YK_ROUTE_CHECK"
+   ],
+   "dependsOn": [
+    "E08-07a",
+    "E01-06"
+   ],
+   "role": "FE",
+   "swp": null,
+   "hours": null,
+   "assignee": "FE-1",
+   "number": null
+  },
+  {
+   "key": "E08-08",
+   "epic": "E08",
+   "parent": "E08",
+   "kind": "issue",
+   "title": "Tự chèn điểm nghỉ khi lái quá 4 giờ",
+   "body": "Giúp Điều phối sửa nhanh lỗi thường gặp nhất.\n\n**Phạm vi**\n- API-66 và nút trên màn kiểm\n- Chèn nghỉ đủ 30 phút trước khi chạm 4 giờ\n- Đẩy giờ các đoạn sau rồi kiểm lại\n\n**Không gồm**\n- Đổi thứ tự điểm giao\n\n**Tiêu chí nghiệm thu**\n- [ ] Lái 5 giờ liền: sau khi chèn không còn vi phạm liên tục\n- [ ] Chèn làm trễ khung giờ nhận hàng: có cảnh báo M_103\n- [ ] Gửi lại cùng mã không chèn hai lần\n\n**Nguồn:** LAB-4 U-16, LAB-4 ROUTE_CHECK\n**Phụ thuộc:** {{E08-05d}}, {{E07-02}}",
+   "labels": [
+    "task",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-16",
+    "ROUTE_CHECK"
+   ],
+   "dependsOn": [
+    "E08-05d",
+    "E07-02"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E08-09",
+   "epic": "E08",
+   "parent": "E08",
+   "kind": "issue",
+   "title": "Kiểm lại giờ lái lúc công bố, sau khi khóa tài xế",
+   "body": "Hai tuyến riêng lẻ đều đạt nhưng cộng lại thì vi phạm.\n\n**Phạm vi**\n- Kiểm lại từ đầu sau khi khóa, không tin kết quả trên màn\n- Bỏ giờ của bản cũ khi công bố bản mới\n- Ghi sổ giờ trong cùng transaction\n\n**Không gồm**\n- Cho phép vượt có lý do\n\n**Tiêu chí nghiệm thu**\n- [ ] Hai người cùng công bố 05:00–09:00 và 17:00–21:00: người sau bị 409 M_106\n- [ ] Thiếu số dư: 409 M_107, tuyến vẫn là nháp\n- [ ] Đổi giờ ở bản 2: không cộng đôi giờ bản 1\n\n**Nguồn:** LAB-4 U-17, LAB-4 U-16, LAB-4 GAP-01, LAB-4 GAP-08, LAB-4 ROUTE_PUBLISH\n**Phụ thuộc:** {{E08-07a}}, {{E07-06a}}",
+   "labels": [
+    "task",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-17",
+    "U-16",
+    "GAP-01",
+    "GAP-08",
+    "ROUTE_PUBLISH"
+   ],
+   "dependsOn": [
+    "E08-07a",
+    "E07-06a"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E08-10",
+   "epic": "E08",
+   "parent": "E08",
+   "kind": "issue",
+   "title": "Hiện ca đã có của tài xế khi lập tuyến",
+   "body": "Biết trước thì Điều phối đỡ phải lập rồi sửa.\n\n**Phạm vi**\n- API-72\n- Khối ca đã có trên màn lập tuyến\n\n**Không gồm**\n- Gợi ý tài xế\n\n**Tiêu chí nghiệm thu**\n- [ ] Tài xế chưa có số dư: ghi rõ chưa có\n- [ ] Hiện ca ngày trước, trong ngày và ngày sau\n- [ ] Đổi ngày chạy thì tải lại\n\n**Nguồn:** LAB-4 U-15, LAB-4 GAP-03, LAB-4 YK_ROUTE_NEW\n**Phụ thuộc:** {{E08-04}}, {{E07-04}}",
+   "labels": [
+    "task",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-15",
+    "GAP-03",
+    "YK_ROUTE_NEW"
+   ],
+   "dependsOn": [
+    "E08-04",
+    "E07-04"
+   ],
+   "role": "FE",
+   "swp": null,
+   "hours": null,
+   "assignee": "FE-1",
+   "number": null
+  },
+  {
+   "key": "E08-11",
+   "epic": "E08",
+   "parent": "E08",
+   "kind": "issue",
+   "title": "Bộ test biên giờ lái",
+   "body": "Test trong từng issue kiểm từng luật; bộ này kiểm các luật chạy cùng nhau.\n\n**Phạm vi**\n- Chạy 14 ví dụ của phần kiểm và 5 ví dụ của phần công bố qua API\n- Thêm ca vắt nửa đêm, vắt cuối tháng, vắt mốc 2 tuần\n- Đổi phiên bản luật giữa chuỗi ca\n\n**Không gồm**\n- Thử tải\n\n**Tiêu chí nghiệm thu**\n- [ ] 19 ví dụ ra đúng kết quả\n- [ ] Mỗi giới hạn có ca ngay dưới, đúng bằng và ngay trên mức\n- [ ] Sửa một hằng số giới hạn thì ít nhất một test đỏ\n\n**Nguồn:** LAB-4 U-16, LAB-4 U-17, LAB-4 ROUTE_CHECK, LAB-4 ROUTE_PUBLISH\n**Phụ thuộc:** {{E08-07a}}, {{E08-09}}",
+   "labels": [
+    "task",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-16",
+    "U-17",
+    "ROUTE_CHECK",
+    "ROUTE_PUBLISH"
+   ],
+   "dependsOn": [
+    "E08-07a",
+    "E08-09"
+   ],
+   "role": "QA",
+   "swp": null,
+   "hours": null,
+   "assignee": "QA-1",
+   "number": null
+  },
+  {
+   "key": "E08-12",
+   "epic": "E08",
+   "parent": "E08",
+   "kind": "issue",
+   "title": "Làm rõ: ngày mốc 2 tuần, năm, tháng, tuần và thỏa thuận 3.400/310 giờ",
+   "body": "Thiếu ngày mốc thì không tuyến nào công bố được khi chạy thật.\n\n**Phạm vi**\n- Hỏi câu Q2 của LAB-4\n- Nêu hậu quả và hạn cần trả lời\n\n**Không gồm**\n- Tự chọn ngày mốc cho hệ thống thật\n\n**Tiêu chí nghiệm thu**\n- [ ] Câu hỏi đã gửi bộ phận vận tải của khách, có hạn trả lời\n- [ ] Trả lời được ghi vào PREMISE và vào phiên bản luật\n\n**Nguồn:** LAB-4 U-04, LAB-4 U-15",
+   "labels": [
+    "lam-ro",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-04",
+    "U-15"
+   ],
+   "dependsOn": [],
+   "role": "PL",
+   "swp": null,
+   "hours": null,
+   "assignee": "BrSE-1",
+   "number": null
+  },
+  {
+   "key": "E08-13",
+   "epic": "E08",
+   "parent": "E08",
+   "kind": "issue",
+   "title": "Làm rõ: ca vắt cuối tháng và ngày nghỉ luật định trong 960 giờ",
+   "body": "Hai cách hiểu cho ra tổng giờ khác nhau; thiết kế đang chọn cách chặt hơn.\n\n**Phạm vi**\n- Hỏi câu Q3 của LAB-4 kèm ví dụ số\n\n**Không gồm**\n- Tư vấn pháp lý thay chuyên viên của khách\n\n**Tiêu chí nghiệm thu**\n- [ ] Câu hỏi đã gửi kèm hai kết quả tính khác nhau\n- [ ] Trả lời được ghi vào PREMISE\n\n**Nguồn:** LAB-4 U-15, LAB-4 U-16",
+   "labels": [
+    "lam-ro",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-15",
+    "U-16"
+   ],
+   "dependsOn": [],
+   "role": "PL",
+   "swp": null,
+   "hours": null,
+   "assignee": "BrSE-1",
+   "number": null
+  },
+  {
+   "key": "E08-14",
+   "epic": "E08",
+   "parent": "E08",
+   "kind": "issue",
+   "title": "Làm rõ: giờ điểm danh, chặng về kho và giờ chạy thực tế",
+   "body": "Sổ giờ có loại việc khác và giờ thực tế nhưng không màn nào nhập được, nên giờ làm có thể bị tính thiếu.\n\n**Phạm vi**\n- Hỏi có tính giờ điểm danh, kiểm xe trước và sau chuyến không, bao nhiêu phút\n- Hỏi chặng về kho luôn tính hay không\n- Hỏi nguồn giờ thực tế khi chưa có app\n\n**Không gồm**\n- Làm màn nhập giờ thực tế\n\n**Tiêu chí nghiệm thu**\n- [ ] Ba câu đã gửi kèm ví dụ tuyến 12 giờ 30 phút thành quá 13 giờ khi cộng 40 phút\n- [ ] Trả lời được ghi vào PREMISE\n\n**Nguồn:** LAB-4 U-15, LAB-4 U-16",
+   "labels": [
+    "lam-ro",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "U-15",
+    "U-16"
+   ],
+   "dependsOn": [],
+   "role": "PL",
+   "swp": null,
+   "hours": null,
+   "assignee": "BrSE-1",
+   "number": null
+  },
+  {
+   "key": "E09",
+   "epic": "E09",
+   "parent": null,
+   "kind": "epic",
+   "title": "Nhiệt độ và HACCP",
+   "body": "Số đo ngoài ngưỡng phải khóa lô ngay trong lần ghi, và QA phải duyệt trong 15 phút.\n\n**Phạm vi**\n- Nạp số đo\n- Case và cách ly\n- Duyệt, điều tra, đóng\n- Chốt ngày\n\n**Không gồm**\n- Nối thẳng thiết bị đo\n- Bản ghi vệ sinh, khách ra vào\n\n**Tiêu chí nghiệm thu**\n- [ ] Mọi issue con đã xong\n- [ ] Các ví dụ xử lý báo động của LAB-4 (VD1–VD6) đều qua\n\n**Nguồn:** LAB-4 U-18, LAB-4 U-19, LAB-4 U-20",
+   "labels": [
+    "epic"
+   ],
+   "specRefs": [
+    "U-18",
+    "U-19",
+    "U-20"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E09-01",
+   "epic": "E09",
+   "parent": "E09",
+   "kind": "issue",
+   "title": "Nạp tệp nhiệt độ CSV",
+   "body": "Tệp nạp theo ca hoặc theo ngày, nên báo động thường tới sau sự việc vài giờ.\n\n**Phạm vi**\n- Đọc và kiểm tệp; ghi số đo\n\n**Không gồm**\n- Nối thẳng thiết bị\n\n**Tiêu chí nghiệm thu**\n- [ ] Nạp lại cùng tệp không đổi dữ liệu\n\n**Nguồn:** LAB-4 U-18, LAB-4 GAP-05, LAB-4 GAP-11",
+   "labels": [
+    "task",
+    "rb:nhiet-do"
+   ],
+   "specRefs": [
+    "U-18",
+    "GAP-05",
+    "GAP-11"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E09-01a",
+   "epic": "E09",
+   "parent": "E09-01",
+   "kind": "sub",
+   "title": "Đọc và kiểm tệp CSV thiết bị đo",
+   "body": "Chưa có tệp mẫu của khách nên phần đọc cột phải đổi được dễ.\n\n**Phạm vi**\n- Đọc tối thiểu ba cột: mã thiết bị, giờ đo có múi giờ, nhiệt độ\n- Tách bản đồ cột ra cấu hình\n- Phân biệt lỗi cả tệp và lỗi từng dòng\n\n**Không gồm**\n- Tệp Excel\n\n**Tiêu chí nghiệm thu**\n- [ ] Thiếu cột hoặc sai mã hóa: 422 M_125, không nhận dòng nào\n- [ ] Tệp của thiết bị khác khu: 422 M_126\n- [ ] Dòng lỗi nêu đúng số dòng, dòng đúng vẫn nhận\n\n**Nguồn:** LAB-4 U-18, LAB-4 TEMP_ALARM_HANDLE\n**Phụ thuộc:** {{E01-08}}",
+   "labels": [
+    "sub-task",
+    "rb:nhiet-do"
+   ],
+   "specRefs": [
+    "U-18",
+    "TEMP_ALARM_HANDLE"
+   ],
+   "dependsOn": [
+    "E01-08"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E09-01b",
+   "epic": "E09",
+   "parent": "E09-01",
+   "kind": "sub",
+   "title": "API nạp tệp, chống nạp trùng, chặn ngày đã chốt",
+   "body": "Số đo, case và cách ly phải cùng được ghi hoặc cùng không.\n\n**Phạm vi**\n- API-81 trong một transaction\n- Nhận ra tệp cũ bằng SHA-256\n- Lưu giờ đo và giờ hệ thống nhận riêng nhau\n\n**Không gồm**\n- Giao diện nạp\n\n**Tiêu chí nghiệm thu**\n- [ ] Tệp đã nạp: trả kết quả cũ, M_124\n- [ ] Có số đo thuộc ngày đã chốt: 409 M_128, không ghi dòng nào\n- [ ] 96 số đo của một khu nạp dưới 3 giây trên máy thử\n\n**Nguồn:** LAB-4 U-18, LAB-4 GAP-08, LAB-4 GAP-11, LAB-4 TEMP_ALARM_HANDLE\n**Phụ thuộc:** {{E09-01a}}, {{E01-02}}",
+   "labels": [
+    "sub-task",
+    "rb:nhiet-do"
+   ],
+   "specRefs": [
+    "U-18",
+    "GAP-08",
+    "GAP-11",
+    "TEMP_ALARM_HANDLE"
+   ],
+   "dependsOn": [
+    "E09-01a",
+    "E01-02"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E09-02",
+   "epic": "E09",
+   "parent": "E09",
+   "kind": "issue",
+   "title": "Đánh giá số đo và gộp thành case",
+   "body": "Một lần hỏng máy lạnh qua đêm không nên thành hàng chục case.\n\n**Phạm vi**\n- So với ngưỡng hiệu lực tại ngày đo\n- Số đo ngoài ngưỡng liền nhau của một khu gộp một case\n- Lưu giờ đầu, giờ cuối, mức cao nhất\n\n**Không gồm**\n- Mức nghiêm trọng\n\n**Tiêu chí nghiệm thu**\n- [ ] Khu mát 5,0°C đạt; 5,1°C mở case\n- [ ] Ngoài, ngoài, trong, ngoài: hai case\n- [ ] Nạp tệp nối tiếp đợt đang mở: nối vào case cũ\n\n**Nguồn:** LAB-4 U-18, LAB-4 GAP-05, LAB-4 ADR-007, LAB-4 TEMP_ALARM_HANDLE\n**Phụ thuộc:** {{E03-01}}, {{E09-01b}}",
+   "labels": [
+    "task",
+    "rb:nhiet-do"
+   ],
+   "specRefs": [
+    "U-18",
+    "GAP-05",
+    "ADR-007",
+    "TEMP_ALARM_HANDLE"
+   ],
+   "dependsOn": [
+    "E03-01",
+    "E09-01b"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E09-03",
+   "epic": "E09",
+   "parent": "E09",
+   "kind": "issue",
+   "title": "Tìm lô có mặt lúc đo và tự cách ly",
+   "body": "Lấy lô đang ở khu lúc nạp tệp sẽ sót lô đã chuyển đi.\n\n**Phạm vi**\n- Dựng lại vị trí lô từ lịch sử chuyển khu\n- Cách ly lô available, released; đưa vào case\n- Lô đã giao hết vẫn vào case kèm số đã giao\n\n**Không gồm**\n- Thu hồi hàng đã giao\n\n**Tiêu chí nghiệm thu**\n- [ ] Lô ở khu mát 02:00, chuyển đi 05:00, tệp nạp 08:00 có số đo xấu lúc 02:00: lô bị cách ly\n- [ ] Lô vào khu sau giờ đo: không bị\n- [ ] Đơn đang giữ lô hiện cần phân bổ lại\n\n**Nguồn:** LAB-4 U-18, LAB-4 GAP-05, LAB-4 ADR-007, LAB-4 TEMP_ALARM_HANDLE\n**Phụ thuộc:** {{E09-02}}, {{E04-07b}}",
+   "labels": [
+    "task",
+    "rb:nhiet-do"
+   ],
+   "specRefs": [
+    "U-18",
+    "GAP-05",
+    "ADR-007",
+    "TEMP_ALARM_HANDLE"
+   ],
+   "dependsOn": [
+    "E09-02",
+    "E04-07b"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E09-04",
+   "epic": "E09",
+   "parent": "E09",
+   "kind": "issue",
+   "title": "Ghi tay một số đo",
+   "body": "Dùng khi thiết bị mất số hoặc cần đo lại.\n\n**Phạm vi**\n- API-82, dùng chung phần đánh giá và cách ly\n\n**Không gồm**\n- Sửa số đo cũ\n\n**Tiêu chí nghiệm thu**\n- [ ] Đo lại cùng giờ: thêm dòng mới, số cũ vẫn còn\n- [ ] Một trong hai số cùng giờ ngoài ngưỡng: giờ đó ngoài ngưỡng\n- [ ] Ngoài ngưỡng: mở case, M_134\n\n**Nguồn:** LAB-4 U-18, LAB-4 TEMP_ALARM_HANDLE, LAB-4 YK_HACCP_DAILY\n**Phụ thuộc:** {{E09-03}}",
+   "labels": [
+    "task",
+    "rb:nhiet-do"
+   ],
+   "specRefs": [
+    "U-18",
+    "TEMP_ALARM_HANDLE",
+    "YK_HACCP_DAILY"
+   ],
+   "dependsOn": [
+    "E09-03"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E09-05",
+   "epic": "E09",
+   "parent": "E09",
+   "kind": "issue",
+   "title": "Duyệt báo động trong 15 phút",
+   "body": "Đồng hồ chạy từ lúc hệ thống nhận số đo, không phải từ giờ đo.\n\n**Phạm vi**\n- API-84 duyệt mọi báo động chưa duyệt của case\n- Hạn lấy từ phiên bản ngưỡng nhiệt\n- Giữ nhãn trễ vĩnh viễn\n\n**Không gồm**\n- Gửi email khi trễ\n\n**Tiêu chí nghiệm thu**\n- [ ] Nhận 08:00, duyệt 08:15: đúng hạn; 08:16: trễ 1 phút\n- [ ] Quá hạn vẫn duyệt được\n- [ ] Số đo xấu mới tới sau đó có hạn riêng\n\n**Nguồn:** LAB-4 U-19, LAB-4 GAP-11, LAB-4 TEMP_ALARM_HANDLE, PREMISE.md T-05\n**Phụ thuộc:** {{E09-02}}",
+   "labels": [
+    "task",
+    "rb:nhiet-do"
+   ],
+   "specRefs": [
+    "U-19",
+    "GAP-11",
+    "TEMP_ALARM_HANDLE",
+    "PREMISE:T-05"
+   ],
+   "dependsOn": [
+    "E09-02"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E09-06",
+   "epic": "E09",
+   "parent": "E09",
+   "kind": "issue",
+   "title": "Điều tra, bằng chứng và đóng case",
+   "body": "Case đóng thiếu bằng chứng thì hồ sơ kiểm toán không dùng được.\n\n**Phạm vi**\n- API-83, API-85, API-87\n- Nguyên nhân, hành động, quyết định cho từng lô, bằng chứng\n\n**Không gồm**\n- Tự đổi trạng thái lô theo quyết định\n\n**Tiêu chí nghiệm thu**\n- [ ] Thiếu một lô chưa quyết hoặc thiếu bằng chứng: 409 M_130 nêu từng mục\n- [ ] Chưa duyệt báo động: 409 M_132\n- [ ] Case đã đóng không sửa, không mở lại\n\n**Nguồn:** LAB-4 U-19, LAB-4 GAP-05, LAB-4 TEMP_ALARM_HANDLE\n**Phụ thuộc:** {{E09-05}}, {{E01-05}}",
+   "labels": [
+    "task",
+    "rb:nhiet-do"
+   ],
+   "specRefs": [
+    "U-19",
+    "GAP-05",
+    "TEMP_ALARM_HANDLE"
+   ],
+   "dependsOn": [
+    "E09-05",
+    "E01-05"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E09-07",
+   "epic": "E09",
+   "parent": "E09",
+   "kind": "issue",
+   "title": "Hồ sơ nhiệt độ theo ngày và chốt ngày",
+   "body": "Prototype cho chốt ngày khi hồ sơ còn thiếu.\n\n**Phạm vi**\n- API-80 tổng hợp theo khu và khung giờ\n- API-88 kiểm đủ rồi mới chốt\n- Chỉ xét khu dùng trọn ngày\n\n**Không gồm**\n- Chốt phần vệ sinh, khách ra vào\n\n**Tiêu chí nghiệm thu**\n- [ ] Đủ 96 khung giờ mỗi khu và mọi báo động đã duyệt: chốt được\n- [ ] Thiếu 03:15 ở khu đông: 409 M_129 nêu đúng khu và giờ\n- [ ] Hồ sơ vẫn ghi chưa đủ vì thiếu phần vệ sinh\n\n**Nguồn:** LAB-4 U-20, LAB-4 GAP-17, LAB-4 TEMP_ALARM_HANDLE\n**Phụ thuộc:** {{E09-05}}",
+   "labels": [
+    "task",
+    "rb:nhiet-do"
+   ],
+   "specRefs": [
+    "U-20",
+    "GAP-17",
+    "TEMP_ALARM_HANDLE"
+   ],
+   "dependsOn": [
+    "E09-05"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E09-08",
+   "epic": "E09",
+   "parent": "E09",
+   "kind": "issue",
+   "title": "Màn nhiệt độ và HACCP",
+   "body": "QA làm việc cả ngày trên màn này.\n\n**Phạm vi**\n- Nạp và chốt ngày; báo động và case\n\n**Không gồm**\n- Biểu đồ xu hướng nhiều ngày\n\n**Tiêu chí nghiệm thu**\n- [ ] Tải lại mỗi 60 giây, không mất chữ đang nhập\n\n**Nguồn:** LAB-4 U-18, LAB-4 U-19, LAB-4 U-20",
+   "labels": [
+    "task",
+    "rb:nhiet-do"
+   ],
+   "specRefs": [
+    "U-18",
+    "U-19",
+    "U-20"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E09-08a",
+   "epic": "E09",
+   "parent": "E09-08",
+   "kind": "sub",
+   "title": "Khối nạp tệp, ghi tay, hồ sơ và chốt ngày",
+   "body": "Người nạp cần biết dòng nào lỗi và lô nào vừa bị cách ly.\n\n**Phạm vi**\n- Kết quả nạp, dòng lỗi, lô bị cách ly\n- Bảng khung giờ thiếu theo khu\n- Nút chốt kèm danh sách điều kiện\n\n**Không gồm**\n- Sửa số đo\n\n**Tiêu chí nghiệm thu**\n- [ ] Thiếu số đo hiện rõ khu và khung giờ\n- [ ] Ngày đã chốt thì khóa phần nạp\n- [ ] Quản trị hệ thống chỉ thấy lỗi nạp tệp\n\n**Nguồn:** LAB-4 U-18, LAB-4 U-20, LAB-4 GAP-17, LAB-4 YK_HACCP_DAILY\n**Phụ thuộc:** {{E09-01b}}, {{E09-04}}, {{E09-07}}, {{E01-06}}",
+   "labels": [
+    "sub-task",
+    "rb:nhiet-do"
+   ],
+   "specRefs": [
+    "U-18",
+    "U-20",
+    "GAP-17",
+    "YK_HACCP_DAILY"
+   ],
+   "dependsOn": [
+    "E09-01b",
+    "E09-04",
+    "E09-07",
+    "E01-06"
+   ],
+   "role": "FE",
+   "swp": null,
+   "hours": null,
+   "assignee": "FE-1",
+   "number": null
+  },
+  {
+   "key": "E09-08b",
+   "epic": "E09",
+   "parent": "E09-08",
+   "kind": "sub",
+   "title": "Khối báo động, đồng hồ 15 phút và case",
+   "body": "QA cần biết việc nào sắp quá hạn trước.\n\n**Phạm vi**\n- Đếm ngược theo giờ server\n- Giờ đo và giờ nhận hiện cạnh nhau\n- Khối điều tra, quyết định từng lô, đóng case\n\n**Không gồm**\n- Thông báo đẩy\n\n**Tiêu chí nghiệm thu**\n- [ ] Đồng hồ máy sai 10 phút vẫn đếm đúng\n- [ ] Case xếp theo hạn duyệt còn lại\n- [ ] Vai trò chỉ xem không bấm lưu được\n\n**Nguồn:** LAB-4 U-19, LAB-4 GAP-11, LAB-4 YK_HACCP_DAILY\n**Phụ thuộc:** {{E09-05}}, {{E09-06}}, {{E01-06}}",
+   "labels": [
+    "sub-task",
+    "rb:nhiet-do"
+   ],
+   "specRefs": [
+    "U-19",
+    "GAP-11",
+    "YK_HACCP_DAILY"
+   ],
+   "dependsOn": [
+    "E09-05",
+    "E09-06",
+    "E01-06"
+   ],
+   "role": "FE",
+   "swp": null,
+   "hours": null,
+   "assignee": "FE-1",
+   "number": null
+  },
+  {
+   "key": "E09-09",
+   "epic": "E09",
+   "parent": "E09",
+   "kind": "issue",
+   "title": "Làm rõ: xin tệp CSV mẫu của thiết bị đo",
+   "body": "Đọc sai cột là sai toàn bộ hồ sơ nhiệt độ.\n\n**Phạm vi**\n- Xin tệp mẫu một ngày của từng loại thiết bị\n- Hỏi mã hóa chữ, múi giờ, cách ghi khi mất tín hiệu\n\n**Không gồm**\n- Tự nối thiết bị\n\n**Tiêu chí nghiệm thu**\n- [ ] Có tệp mẫu đã xóa thông tin nhận dạng, hoặc ghi rõ đang chờ\n- [ ] Bản đồ cột trong cấu hình khớp tệp mẫu\n\n**Nguồn:** LAB-4 U-18",
+   "labels": [
+    "lam-ro",
+    "rb:nhiet-do"
+   ],
+   "specRefs": [
+    "U-18"
+   ],
+   "dependsOn": [],
+   "role": "PL",
+   "swp": null,
+   "hours": null,
+   "assignee": "BrSE-1",
+   "number": null
+  },
+  {
+   "key": "E09-10",
+   "epic": "E09",
+   "parent": "E09",
+   "kind": "issue",
+   "title": "Làm rõ: gộp case, thiết bị hỏng, mức nghiêm trọng, mốc 15 phút",
+   "body": "Thiết bị hỏng mất hẳn số đo thì hiện không có cách nào chốt ngày.\n\n**Phạm vi**\n- Hỏi câu Q5, Q6, QA-004 và giả định GĐ-03 của LAB-4\n\n**Không gồm**\n- Cho chốt ngày thiếu số đo khi chưa có trả lời\n\n**Tiêu chí nghiệm thu**\n- [ ] Bốn câu đã gửi QA của khách\n- [ ] Trả lời được ghi vào PREMISE\n\n**Nguồn:** LAB-4 U-18, LAB-4 U-19, LAB-4 U-20",
+   "labels": [
+    "lam-ro",
+    "rb:nhiet-do"
+   ],
+   "specRefs": [
+    "U-18",
+    "U-19",
+    "U-20"
+   ],
+   "dependsOn": [],
+   "role": "PL",
+   "swp": null,
+   "hours": null,
+   "assignee": "BrSE-1",
+   "number": null
+  },
+  {
+   "key": "E10",
+   "epic": "E10",
+   "parent": null,
+   "kind": "epic",
+   "title": "Truy xuất nguồn gốc",
+   "body": "Từ một lô ra mọi khách đã nhận, và từ một khách ra mọi lô, trong thời gian một cuộc gọi.\n\n**Phạm vi**\n- Tra xuôi\n- Tra ngược\n- Báo chỗ đứt chuỗi\n\n**Không gồm**\n- Case thu hồi, thông báo thu hồi\n\n**Tiêu chí nghiệm thu**\n- [ ] Mọi issue con đã xong\n- [ ] Các ví dụ truy xuất của LAB-4 (VD1–VD5) đều qua\n\n**Nguồn:** LAB-4 U-21",
+   "labels": [
+    "epic"
+   ],
+   "specRefs": [
+    "U-21"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E10-01",
+   "epic": "E10",
+   "parent": "E10",
+   "kind": "issue",
+   "title": "Tra xuôi từ lô tới khách",
+   "body": "Có sáu cách bắt đầu tra; gạo và bò theo hai luật khác nhau.\n\n**Phạm vi**\n- Ba sub-issue theo nhóm cách tra\n\n**Không gồm**\n- Tra ngược\n\n**Tiêu chí nghiệm thu**\n- [ ] Lô đã giao cho nhiều khách hiện đủ mọi khách\n\n**Nguồn:** LAB-4 U-21, LAB-4 GAP-12",
+   "labels": [
+    "task",
+    "rb:truy-xuat"
+   ],
+   "specRefs": [
+    "U-21",
+    "GAP-12"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E10-01a",
+   "epic": "E10",
+   "parent": "E10-01",
+   "kind": "sub",
+   "title": "Tra xuôi theo lô, SKU, nhà cung cấp, số lô nhà cung cấp",
+   "body": "Hàng không phải gạo, bò vẫn phải tra được theo lô nội bộ.\n\n**Phạm vi**\n- API-75 với bốn kiểu tra\n- Phân trang 500 dòng, báo rõ khi còn trang sau\n\n**Không gồm**\n- Xuất file\n\n**Tiêu chí nghiệm thu**\n- [ ] Số lô trùng ở hai nhà cung cấp: chỉ ra đúng nhà cung cấp đã chọn\n- [ ] 501 dòng: có trang 2 và M_143\n- [ ] Lần giao đã đảo hiện là đã đảo, không biến mất\n\n**Nguồn:** LAB-4 U-21, LAB-4 GAP-12, LAB-4 LOT_TRACE\n**Phụ thuộc:** {{E04-02}}, {{E06-02}}",
+   "labels": [
+    "sub-task",
+    "rb:truy-xuat"
+   ],
+   "specRefs": [
+    "U-21",
+    "GAP-12",
+    "LOT_TRACE"
+   ],
+   "dependsOn": [
+    "E04-02",
+    "E06-02"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E10-01b",
+   "epic": "E10",
+   "parent": "E10-01",
+   "kind": "sub",
+   "title": "Tra xuôi theo xuất xứ hoặc mã giao dịch gạo",
+   "body": "Luật truy xuất gạo yêu cầu giữ xuất xứ, giao dịch, số lượng, ngày và đối tác.\n\n**Phạm vi**\n- Xuất xứ khớp một phần, mã giao dịch khớp đúng\n- Trả đủ các trường luật gạo yêu cầu\n\n**Không gồm**\n- Kiểm xuất xứ với nguồn ngoài\n\n**Tiêu chí nghiệm thu**\n- [ ] Tra 新潟 ra lô ghi 新潟県\n- [ ] Mã giao dịch gần giống không được trả\n- [ ] Lô thiếu mã vẫn hiện kèm cảnh báo\n\n**Nguồn:** LAB-4 U-21, LAB-4 GAP-12, LAB-4 LOT_TRACE\n**Phụ thuộc:** {{E10-01a}}, {{E04-01c}}",
+   "labels": [
+    "sub-task",
+    "rb:truy-xuat"
+   ],
+   "specRefs": [
+    "U-21",
+    "GAP-12",
+    "LOT_TRACE"
+   ],
+   "dependsOn": [
+    "E10-01a",
+    "E04-01c"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E10-01c",
+   "epic": "E10",
+   "parent": "E10-01",
+   "kind": "sub",
+   "title": "Tra xuôi theo mã cá thể bò",
+   "body": "Mã cá thể phải giữ nguyên từ lúc nhập tới lúc giao.\n\n**Phạm vi**\n- Tra đúng 10 chữ số\n\n**Không gồm**\n- Tra một phần mã\n\n**Tiêu chí nghiệm thu**\n- [ ] 9 chữ số: M_36, không gọi database\n- [ ] Một mã nằm ở hai lô: ra cả hai\n- [ ] Mã bắt đầu bằng số 0 tra đúng\n\n**Nguồn:** LAB-4 U-21, LAB-4 GAP-16, LAB-4 LOT_TRACE\n**Phụ thuộc:** {{E10-01a}}, {{E04-01d}}",
+   "labels": [
+    "sub-task",
+    "rb:truy-xuat"
+   ],
+   "specRefs": [
+    "U-21",
+    "GAP-16",
+    "LOT_TRACE"
+   ],
+   "dependsOn": [
+    "E10-01a",
+    "E04-01d"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E10-02",
+   "epic": "E10",
+   "parent": "E10",
+   "kind": "issue",
+   "title": "Tra ngược từ khách hoặc đơn hàng",
+   "body": "Khách báo hàng có vấn đề thì phải tìm được lô gốc.\n\n**Phạm vi**\n- API-75 theo khách trong khoảng ngày và theo mã đơn\n\n**Không gồm**\n- Khiếu nại\n\n**Tiêu chí nghiệm thu**\n- [ ] Khoảng ngày tính theo giờ khách nhận\n- [ ] Đơn nhận từ ba lô: ra đủ ba lô và nhà cung cấp\n- [ ] Không có kết quả: trả 200 và M_144\n\n**Nguồn:** LAB-4 U-21, LAB-4 LOT_TRACE\n**Phụ thuộc:** {{E10-01a}}",
+   "labels": [
+    "task",
+    "rb:truy-xuat"
+   ],
+   "specRefs": [
+    "U-21",
+    "LOT_TRACE"
+   ],
+   "dependsOn": [
+    "E10-01a"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E10-03",
+   "epic": "E10",
+   "parent": "E10",
+   "kind": "issue",
+   "title": "Báo chỗ đứt chuỗi truy xuất",
+   "body": "Kết quả thiếu mà không báo thì người dùng tưởng là đủ.\n\n**Phạm vi**\n- Liệt kê lô thiếu thông tin và thiếu trường nào\n- Phân biệt thiếu trường luật bắt buộc và trường nên có\n\n**Không gồm**\n- Đoán phần thiếu\n\n**Tiêu chí nghiệm thu**\n- [ ] Bò thiếu mã: thiếu bắt buộc; hàng thường thiếu số lô nhà cung cấp: nên có\n- [ ] Mỗi chỗ đứt chỉ tới đúng lô\n- [ ] Đủ hết thì danh sách rỗng\n\n**Nguồn:** LAB-4 U-21, LAB-4 GAP-12, LAB-4 GAP-16, LAB-4 LOT_TRACE\n**Phụ thuộc:** {{E10-01b}}, {{E10-01c}}, {{E10-02}}",
+   "labels": [
+    "task",
+    "rb:truy-xuat"
+   ],
+   "specRefs": [
+    "U-21",
+    "GAP-12",
+    "GAP-16",
+    "LOT_TRACE"
+   ],
+   "dependsOn": [
+    "E10-01b",
+    "E10-01c",
+    "E10-02"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-1",
+   "number": null
+  },
+  {
+   "key": "E10-04",
+   "epic": "E10",
+   "parent": "E10",
+   "kind": "issue",
+   "title": "Màn truy xuất",
+   "body": "Kiểm toán và Sales dùng khi khách đang chờ trả lời.\n\n**Phạm vi**\n- Tám kiểu tra, ô nhập đổi theo kiểu\n- Bảng xuôi, bảng ngược, cảnh báo đứt chuỗi\n- Phân trang\n\n**Không gồm**\n- Sửa dữ liệu\n\n**Tiêu chí nghiệm thu**\n- [ ] Mở từ chi tiết lô thì tự tra lô đó\n- [ ] Đổi kiểu tra xóa kết quả cũ\n- [ ] Quá 60 giây: báo lỗi, giữ điều kiện đã nhập\n\n**Nguồn:** LAB-4 U-21, LAB-4 GAP-12, LAB-4 YK_TRACE\n**Phụ thuộc:** {{E10-01a}}, {{E10-01b}}, {{E10-01c}}, {{E10-02}}, {{E10-03}}, {{E01-06}}",
+   "labels": [
+    "task",
+    "rb:truy-xuat"
+   ],
+   "specRefs": [
+    "U-21",
+    "GAP-12",
+    "YK_TRACE"
+   ],
+   "dependsOn": [
+    "E10-01a",
+    "E10-01b",
+    "E10-01c",
+    "E10-02",
+    "E10-03",
+    "E01-06"
+   ],
+   "role": "FE",
+   "swp": null,
+   "hours": null,
+   "assignee": "FE-1",
+   "number": null
+  },
+  {
+   "key": "E10-05",
+   "epic": "E10",
+   "parent": "E10",
+   "kind": "issue",
+   "title": "Đo truy xuất trên dữ liệu 3 năm",
+   "body": "Mục tiêu 60 giây chưa được đo; tìm xuất xứ theo một phần chữ dễ chậm.\n\n**Phạm vi**\n- Sinh 300.000 dòng giao giả\n- Đo cả tám kiểu tra\n- Thêm index nếu cần\n\n**Không gồm**\n- Thử nhiều người cùng lúc (E11-04)\n\n**Tiêu chí nghiệm thu**\n- [ ] Kiểu chậm nhất không quá 60 giây\n- [ ] Ghi lại thời gian từng kiểu và cấu hình máy\n- [ ] Dữ liệu sinh ra không chứa thông tin thật\n\n**Nguồn:** LAB-4 U-21, LAB-4 LOT_TRACE, LAB-4 YUKI_DESIGN\n**Phụ thuộc:** {{E10-03}}",
+   "labels": [
+    "task",
+    "rb:truy-xuat"
+   ],
+   "specRefs": [
+    "U-21",
+    "LOT_TRACE",
+    "YUKI_DESIGN"
+   ],
+   "dependsOn": [
+    "E10-03"
+   ],
+   "role": "QA",
+   "swp": null,
+   "hours": null,
+   "assignee": "QA-1",
+   "number": null
+  },
+  {
+   "key": "E11",
+   "epic": "E11",
+   "parent": null,
+   "kind": "epic",
+   "title": "Kiểm thử hệ thống và phát hành",
+   "body": "Phần việc LAB-4 có nêu yêu cầu nhưng chưa giao cho đơn vị nào.\n\n**Phạm vi**\n- Môi trường\n- Sao lưu, giám sát, thử tải\n- Kiểm thử đầu cuối\n- Chuyển phiên bản\n\n**Không gồm**\n- Vận hành sau bàn giao\n- Chuyển dữ liệu cũ\n\n**Tiêu chí nghiệm thu**\n- [ ] Mọi issue con đã xong\n- [ ] 12 kịch bản nghiệm thu AC1–AC12 đều qua\n\n**Nguồn:** PREMISE.md T-01",
+   "labels": [
+    "epic"
+   ],
+   "specRefs": [
+    "PREMISE:T-01"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E11-01",
+   "epic": "E11",
+   "parent": "E11",
+   "kind": "issue",
+   "title": "Môi trường thử và kiểm tự động",
+   "body": "Cần từ ngày đầu để mọi issue khác chứng minh được là xong.\n\n**Phạm vi**\n- Database thử tạo mới theo mỗi lần chạy\n- Chạy kiểm kiểu, test và build mỗi lần gộp code\n- Quản lý khóa bí mật ngoài kho mã\n\n**Không gồm**\n- Môi trường chạy thật của khách\n\n**Tiêu chí nghiệm thu**\n- [ ] Test đỏ thì không gộp được\n- [ ] Dựng môi trường mới theo hướng dẫn không quá 30 phút\n- [ ] Quét khóa bí mật chạy trong mỗi lần kiểm\n\n**Nguồn:** PREMISE.md T-01, LAB-4 YUKI_DESIGN",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "PREMISE:T-01",
+    "YUKI_DESIGN"
+   ],
+   "dependsOn": [],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E11-02",
+   "epic": "E11",
+   "parent": "E11",
+   "kind": "issue",
+   "title": "Sao lưu và diễn tập phục hồi",
+   "body": "Yêu cầu là chạy lại trong 4 giờ và mất tối đa 15 phút dữ liệu.\n\n**Phạm vi**\n- Cấu hình sao lưu liên tục\n- Viết và chạy thử quy trình phục hồi, gồm cả tệp đính kèm\n\n**Không gồm**\n- Trung tâm dữ liệu dự phòng\n\n**Tiêu chí nghiệm thu**\n- [ ] Phục hồi xong trong 4 giờ, đo thật\n- [ ] Dữ liệu mất không quá 15 phút, kiểm bằng dòng cuối cùng\n- [ ] Ảnh mở được sau khi phục hồi\n\n**Nguồn:** PREMISE.md T-01, LAB-4 YUKI_DESIGN\n**Phụ thuộc:** {{E11-01}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "PREMISE:T-01",
+    "YUKI_DESIGN"
+   ],
+   "dependsOn": [
+    "E11-01"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E11-03",
+   "epic": "E11",
+   "parent": "E11",
+   "kind": "issue",
+   "title": "Giám sát và cảnh báo vận hành",
+   "body": "Mức sẵn sàng 99,5% trong khung 05:00–23:00 phải đo được.\n\n**Phạm vi**\n- Kiểm sống định kỳ, thống kê theo khung giờ phục vụ\n- Cảnh báo lỗi 500 và tác vụ nền hỏng\n- Kiểm lô âm và phân bổ vượt tồn mỗi giờ\n\n**Không gồm**\n- Trực vận hành\n\n**Tiêu chí nghiệm thu**\n- [ ] Tắt ứng dụng thử: có cảnh báo trong 5 phút\n- [ ] Báo cáo sẵn sàng không tính giờ ngoài khung\n- [ ] Tạo lô âm giả trong môi trường thử: có cảnh báo\n\n**Nguồn:** PREMISE.md T-01, LAB-4 YUKI_DESIGN\n**Phụ thuộc:** {{E11-01}}, {{E01-04}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "PREMISE:T-01",
+    "YUKI_DESIGN"
+   ],
+   "dependsOn": [
+    "E11-01",
+    "E01-04"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E11-04",
+   "epic": "E11",
+   "parent": "E11",
+   "kind": "issue",
+   "title": "Thử tải 80 người dùng cùng lúc",
+   "body": "Thao tác kho và truy xuất dùng chung một database.\n\n**Phạm vi**\n- Kịch bản đọc, ghi trộn theo tỷ lệ công việc\n- Nhiều người cùng phân bổ một SKU\n- Nạp tệp nhiệt độ trong lúc tải\n\n**Không gồm**\n- Tối ưu ngoài các điểm không đạt\n\n**Tiêu chí nghiệm thu**\n- [ ] 95% lần đọc không quá 2 giây, lần ghi không quá 3 giây\n- [ ] Không lô âm, không bản ghi trùng sau khi thử\n- [ ] Báo cáo nêu điểm nghẽn và cấu hình\n\n**Nguồn:** PREMISE.md T-01, LAB-4 YUKI_DESIGN, LAB-4 ADR-001\n**Phụ thuộc:** {{E11-01}}, {{E05-06}}, {{E06-02}}, {{E09-03}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "PREMISE:T-01",
+    "YUKI_DESIGN",
+    "ADR-001"
+   ],
+   "dependsOn": [
+    "E11-01",
+    "E05-06",
+    "E06-02",
+    "E09-03"
+   ],
+   "role": "QA",
+   "swp": null,
+   "hours": null,
+   "assignee": "QA-1",
+   "number": null
+  },
+  {
+   "key": "E11-05",
+   "epic": "E11",
+   "parent": "E11",
+   "kind": "issue",
+   "title": "Kiểm thử đầu cuối theo kịch bản nghiệm thu",
+   "body": "12 kịch bản đi qua nhiều epic nên không thuộc riêng issue nào.\n\n**Phạm vi**\n- Ba nhóm kịch bản\n\n**Không gồm**\n- Test từng luật (nằm trong issue của luật)\n\n**Tiêu chí nghiệm thu**\n- [ ] Đủ AC1–AC12\n\n**Nguồn:** PREMISE.md T-01, LAB-4 YUKI_DESIGN",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "PREMISE:T-01",
+    "YUKI_DESIGN"
+   ],
+   "dependsOn": [],
+   "role": "",
+   "swp": null,
+   "hours": null,
+   "assignee": null,
+   "number": null
+  },
+  {
+   "key": "E11-05a",
+   "epic": "E11",
+   "parent": "E11-05",
+   "kind": "sub",
+   "title": "Đầu cuối: nhập, phân bổ, giao, đảo giao",
+   "body": "Luồng chính của kho, từ hàng vào tới hàng về.\n\n**Phạm vi**\n- AC1, AC2, AC3, AC4, AC8, AC9, AC11\n- Chạy song song thật với hai kết nối\n\n**Không gồm**\n- Tuyến và nhiệt độ\n\n**Tiêu chí nghiệm thu**\n- [ ] 7 kịch bản qua khi chạy tự động ba lần liên tiếp\n- [ ] Chạy trên database sạch, không phụ thuộc thứ tự\n\n**Nguồn:** PREMISE.md T-01, LAB-4 YUKI_DESIGN\n**Phụ thuộc:** {{E04-07d}}, {{E05-07}}, {{E06-04b}}, {{E04-05}}",
+   "labels": [
+    "sub-task",
+    "rb:han-dung",
+    "rb:truy-xuat"
+   ],
+   "specRefs": [
+    "PREMISE:T-01",
+    "YUKI_DESIGN"
+   ],
+   "dependsOn": [
+    "E04-07d",
+    "E05-07",
+    "E06-04b",
+    "E04-05"
+   ],
+   "role": "QA",
+   "swp": null,
+   "hours": null,
+   "assignee": "QA-1",
+   "number": null
+  },
+  {
+   "key": "E11-05b",
+   "epic": "E11",
+   "parent": "E11-05",
+   "kind": "sub",
+   "title": "Đầu cuối: lập tuyến, giờ lái, công bố",
+   "body": "Chứng minh cho khách là tuyến vi phạm không công bố được.\n\n**Phạm vi**\n- AC5, AC6\n- Thêm: đổi tuyến sau công bố, hủy tuyến, hai người công bố cùng lúc\n\n**Không gồm**\n- Bộ ví dụ biên (E08-11)\n\n**Tiêu chí nghiệm thu**\n- [ ] Hai chuyến một ngày thành ca 11 giờ và công bố được\n- [ ] Thiếu số dư: tuyến vẫn là nháp\n- [ ] Có bản ghi kết quả để đưa khách xem\n\n**Nguồn:** PREMISE.md T-01, LAB-4 YUKI_DESIGN\n**Phụ thuộc:** {{E08-09}}, {{E07-07}}, {{E08-11}}",
+   "labels": [
+    "sub-task",
+    "rb:gio-lai-2024"
+   ],
+   "specRefs": [
+    "PREMISE:T-01",
+    "YUKI_DESIGN"
+   ],
+   "dependsOn": [
+    "E08-09",
+    "E07-07",
+    "E08-11"
+   ],
+   "role": "QA",
+   "swp": null,
+   "hours": null,
+   "assignee": "QA-1",
+   "number": null
+  },
+  {
+   "key": "E11-05c",
+   "epic": "E11",
+   "parent": "E11-05",
+   "kind": "sub",
+   "title": "Đầu cuối: nhiệt độ, case, chốt ngày, khu kho",
+   "body": "Luồng an toàn thực phẩm phải chạy đúng cả khi tệp tới trễ.\n\n**Phạm vi**\n- AC7, AC10, AC12\n- Thêm: nạp trùng tệp, giải phóng lô sau khi đóng case\n\n**Không gồm**\n- Thử tải\n\n**Tiêu chí nghiệm thu**\n- [ ] 3 kịch bản qua khi chạy tự động\n- [ ] Lô trong hai case chỉ giải phóng được khi cả hai đã quyết\n\n**Nguồn:** PREMISE.md T-01, LAB-4 YUKI_DESIGN\n**Phụ thuộc:** {{E09-08a}}, {{E09-08b}}, {{E03-04b}}",
+   "labels": [
+    "sub-task",
+    "rb:nhiet-do"
+   ],
+   "specRefs": [
+    "PREMISE:T-01",
+    "YUKI_DESIGN"
+   ],
+   "dependsOn": [
+    "E09-08a",
+    "E09-08b",
+    "E03-04b"
+   ],
+   "role": "QA",
+   "swp": null,
+   "hours": null,
+   "assignee": "QA-1",
+   "number": null
+  },
+  {
+   "key": "E11-06",
+   "epic": "E11",
+   "parent": "E11",
+   "kind": "issue",
+   "title": "Rà tiếng Nhật và khả năng tiếp cận",
+   "body": "Chữ sai trong kho lạnh có thể dẫn tới thao tác sai.\n\n**Phạm vi**\n- Người đọc tiếng Nhật rà 15 màn hình và mã lỗi\n- Công cụ kiểm WCAG 2.2 mức AA\n- Dùng hết luồng chính bằng bàn phím\n\n**Không gồm**\n- Bản tiếng Anh\n\n**Tiêu chí nghiệm thu**\n- [ ] Không còn chữ tiếng Việt\n- [ ] Công cụ không báo lỗi mức AA nào chưa có lý do\n- [ ] Danh sách lỗi có người nhận và hạn sửa\n\n**Nguồn:** PREMISE.md T-01, LAB-4 U-22, LAB-4 GAP-13, LAB-4 YUKI_DESIGN\n**Phụ thuộc:** {{E01-07}}, {{E04-07d}}, {{E07-07}}, {{E09-08b}}, {{E10-04}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "PREMISE:T-01",
+    "U-22",
+    "GAP-13",
+    "YUKI_DESIGN"
+   ],
+   "dependsOn": [
+    "E01-07",
+    "E04-07d",
+    "E07-07",
+    "E09-08b",
+    "E10-04"
+   ],
+   "role": "QA",
+   "swp": null,
+   "hours": null,
+   "assignee": "QA-1",
+   "number": null
+  },
+  {
+   "key": "E11-07",
+   "epic": "E11",
+   "parent": "E11",
+   "kind": "issue",
+   "title": "Dữ liệu khởi tạo và cấp vai trò ban đầu",
+   "body": "Chưa có màn quản lý người dùng nên ngày đầu phải cấp vai trò bằng cách khác.\n\n**Phạm vi**\n- Script cấp và thu hồi vai trò, có người chạy và lý do trong nhật ký\n- Mẫu nhập khu kho, luật, số dư\n- Gán khu cho lô còn tồn\n\n**Không gồm**\n- Màn quản lý người dùng\n\n**Tiêu chí nghiệm thu**\n- [ ] Cấp vai trò đặc quyền cần hai người xác nhận trên lệnh\n- [ ] Lô còn tồn chưa có khu: script liệt kê và không cho mở hệ thống\n- [ ] Không có dữ liệu người thật trong kho mã\n\n**Nguồn:** PREMISE.md T-03, LAB-4 U-02, LAB-4 YUKI_DESIGN, LAB-4 YUKI_DB\n**Phụ thuộc:** {{E02-03}}, {{E03-04a}}, {{E08-03a}}, {{E08-01}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "PREMISE:T-03",
+    "U-02",
+    "YUKI_DESIGN",
+    "YUKI_DB"
+   ],
+   "dependsOn": [
+    "E02-03",
+    "E03-04a",
+    "E08-03a",
+    "E08-01"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E11-08",
+   "epic": "E11",
+   "parent": "E11",
+   "kind": "issue",
+   "title": "Diễn tập chuyển phiên bản và đường lùi",
+   "body": "Khi đã có dữ liệu mới thì không lùi được mà không mất dữ liệu.\n\n**Phạm vi**\n- Chạy đủ chuỗi: dừng, sao lưu, đổi schema, phát hành, khởi tạo\n- Đo thời gian ngừng\n- Kế hoạch lùi trước khi mở cho người dùng\n\n**Không gồm**\n- Chuyển dữ liệu từ hệ thống cũ của khách\n\n**Tiêu chí nghiệm thu**\n- [ ] Hai lần diễn tập liên tiếp không phải sửa tay\n- [ ] Biết số phút ngừng để báo khách\n- [ ] Lùi trước khi mở: dữ liệu trùng bản sao lưu\n\n**Nguồn:** PREMISE.md T-01, LAB-4 YUKI_DB, LAB-4 YUKI_DESIGN\n**Phụ thuộc:** {{E01-01d}}, {{E11-02}}, {{E11-07}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "PREMISE:T-01",
+    "YUKI_DB",
+    "YUKI_DESIGN"
+   ],
+   "dependsOn": [
+    "E01-01d",
+    "E11-02",
+    "E11-07"
+   ],
+   "role": "BE",
+   "swp": null,
+   "hours": null,
+   "assignee": "BE-2",
+   "number": null
+  },
+  {
+   "key": "E11-09",
+   "epic": "E11",
+   "parent": "E11",
+   "kind": "issue",
+   "title": "Soát bảo mật trước phát hành",
+   "body": "Hệ thống giữ tên tài xế, ảnh và lịch sử giao của khách hàng.\n\n**Phạm vi**\n- Thử vượt quyền theo từng vai trò\n- Kiểm link tệp, cookie, Origin, log\n- Quét thư viện có lỗ hổng\n\n**Không gồm**\n- Thuê bên thứ ba kiểm xâm nhập\n\n**Tiêu chí nghiệm thu**\n- [ ] Không API nào trả dữ liệu cho người chưa đăng nhập ngoài màn đăng nhập\n- [ ] Không còn lỗ hổng mức cao trong thư viện\n- [ ] Mỗi phát hiện có issue riêng\n\n**Nguồn:** PREMISE.md T-01, LAB-4 ADR-008, LAB-4 YUKI_DESIGN\n**Phụ thuộc:** {{E02-02}}, {{E02-03}}, {{E01-05}}, {{E01-08}}",
+   "labels": [
+    "task"
+   ],
+   "specRefs": [
+    "PREMISE:T-01",
+    "ADR-008",
+    "YUKI_DESIGN"
+   ],
+   "dependsOn": [
+    "E02-02",
+    "E02-03",
+    "E01-05",
+    "E01-08"
+   ],
+   "role": "QA",
+   "swp": null,
+   "hours": null,
+   "assignee": "QA-1",
+   "number": null
+  }
+ ]
+}
