@@ -8,8 +8,9 @@ PEOPLE = [("BE-1", "BLUE"), ("BE-2", "BLUE"), ("FE-1", "PINK"), ("QA-1", "ORANGE
 LABELS = {"epic": "5319e7", "task": "1d76db", "sub-task": "c5def5", "lam-ro": "fbca04",
           "rb:gio-lai-2024": "b60205", "rb:han-dung": "d93f0b", "rb:nhiet-do": "0e8a16", "rb:truy-xuat": "006b75"}
 SPRINTS = [("Sprint 1", "2027-01-04"), ("Sprint 2", "2027-01-18"), ("Sprint 3", "2027-02-01")]
-PAUSE = 1.0  # tạo issue: GitHub giới hạn khoảng 80 nội dung mới mỗi phút
+PAUSE = 0.3  # tạo issue: mỗi cái thêm khoảng 1,5 giây gọi API, dưới giới hạn 80 nội dung mới mỗi phút
 SHORT = 0.2  # thao tác khác
+SETTLE = 8  # chờ Project tự thêm sub-issue xong
 
 
 def gh(args, stdin=None):
@@ -81,27 +82,47 @@ class Sync:
                 if new:
                     self.issues[i["key"]] = new
         numbers = {k: v["number"] for k, v in self.issues.items()}
+        changes = []
         for i in scope:  # lượt hai: đủ số issue rồi mới điền phần phụ thuộc
             now = self.issues.get(i["key"])
             if not now:
                 continue
             title, body = f"[{i['key']}] {i['title']}", self.body(i, numbers)
+            if (now["parent"] or {}).get("number") != numbers.get(i["parent"]) and i["parent"]:
+                self.do(f"nối cha cho {i['key']}", lambda: self.link(i, now["id"]))
             if (now["title"], now["body"].replace("\r\n", "\n")) != (title, body):
-                self.do(f"cập nhật {i['key']}", lambda: gql(
-                    "mutation($id:ID!,$t:String!,$b:String!){updateIssue(input:{id:$id,title:$t,body:$b}){issue{id}}}",
-                    id=now["id"], t=title, b=body))
+                changes.append((i["key"], {"id": now["id"], "title": title, "body": body}))
+        self.batch("cập nhật", changes, "updateIssue", "UpdateIssueInput", 10)
         if self.apply:
             for i in self.items:
                 i["number"] = numbers.get(i["key"])
             BACKLOG.write_text(json.dumps(self.data, ensure_ascii=False, indent=1))
 
+    def batch(self, what, rows, mutation, kind, size):
+        """Gộp nhiều mutation cùng loại vào một lần gọi. rows: (key, input). Trả về {key: kết quả}."""
+        done = {}
+        for at in range(0, len(rows), size):
+            part = rows[at:at + size]
+            head = ",".join(f"$i{n}:{kind}!" for n in range(len(part)))
+            pick = "item{id}" if mutation == "addProjectV2ItemById" else "clientMutationId"
+            body = " ".join(f"m{n}:{mutation}(input:$i{n}){{{pick}}}" for n in range(len(part)))
+            out = self.do(f"{what}: {', '.join(k for k, _ in part)}", lambda: gql(
+                f"mutation({head}){{{body}}}", **{f"i{n}": v for n, (_, v) in enumerate(part)}))
+            if out:
+                done.update({k: out[f"m{n}"] for n, (k, _) in enumerate(part)})
+        return done
+
+    def link(self, i, child_id):
+        gql("mutation($p:ID!,$c:ID!){addSubIssue(input:{issueId:$p,subIssueId:$c}){issue{id}}}",
+            p=self.issues[i["parent"]]["id"], c=child_id)
+
     def create(self, i):
         payload = {"title": f"[{i['key']}] {i['title']}", "body": self.body(i, {}), "labels": i["labels"]}
         made = json.loads(gh(["api", f"repos/{self.repo}/issues", "--input", "-"], json.dumps(payload)))
-        node = {"id": made["node_id"], "number": made["number"], "title": made["title"], "body": made["body"]}
+        node = {"id": made["node_id"], "number": made["number"], "title": made["title"], "body": made["body"], "parent": None}
         if i["parent"]:
-            gql("mutation($p:ID!,$c:ID!){addSubIssue(input:{issueId:$p,subIssueId:$c}){issue{id}}}",
-                p=self.issues[i["parent"]]["id"], c=node["id"])
+            self.link(i, node["id"])
+            node["parent"] = {"number": self.issues[i["parent"]]["number"]}
         return node
 
     def load_project(self):
@@ -177,34 +198,32 @@ class Sync:
         if not self.project:
             print(f"THỬ  đưa {len(scope)} issue vào Project và điền trường")
             return
+        pid = self.project["id"]
+        # Project tự thêm sub-issue khi có issue cha, nên thêm từng tầng và đọc lại trước mỗi tầng
+        for kind in ("epic", "issue", "sub"):
+            self.load_values()
+            new = [(i["key"], {"projectId": pid, "contentId": self.issues.get(i["key"], {}).get("id")}) for i in scope
+                   if i["kind"] == kind and self.issues.get(i["key"], {}).get("number") not in self.values]
+            self.batch("đưa vào Project", new, "addProjectV2ItemById", "AddProjectV2ItemByIdInput", 20)
+            if new and self.apply:
+                time.sleep(SETTLE)
         self.load_values()
+        rows = []
         for i in scope:
-            issue = self.issues.get(i["key"])
-            if not issue:
-                print(f"THỬ  đưa {i['key']} vào Project")
-                continue
-            if issue["number"] not in self.values:
-                new = self.do(f"đưa {i['key']} vào Project", lambda: gql(
-                    "mutation($p:ID!,$c:ID!){addProjectV2ItemById(input:{projectId:$p,contentId:$c}){item{id}}}", p=self.project["id"], c=issue["id"]))
-                self.values[issue["number"]] = (new["addProjectV2ItemById"]["item"]["id"] if new else None, {})
-            item_id, now = self.values[issue["number"]]
-            diff = {k: v for k, v in self.target(i).items() if now.get(k) != v}
-            if diff:
-                self.do(f"{i['key']}: {diff}", lambda: self.set_values(item_id, diff))
+            item_id, now = self.values.get(self.issues.get(i["key"], {}).get("number"), (None, {}))
+            rows += [(f"{i['key']} {name}={value}", {"projectId": pid, "itemId": item_id, "fieldId": self.fields[name]["id"],
+                                                     "value": self.value(name, value)})
+                     for name, value in self.target(i).items() if now.get(name) != value]
+        self.batch("điền", rows, "updateProjectV2ItemFieldValue", "UpdateProjectV2ItemFieldValueInput", 40)
 
-    def set_values(self, item_id, diff):
-        parts = []
-        for n, (name, value) in enumerate(diff.items()):
-            f = self.fields[name]
-            if "options" in f:
-                v = 'singleSelectOptionId:"%s"' % next(o["id"] for o in f["options"] if o["name"] == value)
-            elif "configuration" in f:
-                its = f["configuration"]["iterations"] + f["configuration"]["completedIterations"]
-                v = 'iterationId:"%s"' % next(x["id"] for x in its if x["title"] == value)
-            else:
-                v = f"number:{value}"
-            parts.append(f'm{n}:updateProjectV2ItemFieldValue(input:{{projectId:"{self.project["id"]}",itemId:"{item_id}",fieldId:"{f["id"]}",value:{{{v}}}}}){{clientMutationId}}')
-        gql("mutation{" + " ".join(parts) + "}")
+    def value(self, name, value):
+        f = self.fields[name]
+        if "options" in f:
+            return {"singleSelectOptionId": next(o["id"] for o in f["options"] if o["name"] == value)}
+        if "configuration" in f:
+            its = f["configuration"]["iterations"] + f["configuration"]["completedIterations"]
+            return {"iterationId": next(x["id"] for x in its if x["title"] == value)}
+        return {"number": value}
 
     def verify(self):
         """Đọc lại GitHub và so với backlog.json, không ghi gì."""

@@ -58,6 +58,10 @@ for name, text in (("PREMISE", premise), ("task-breakdown", breakdown)):
     for k in sorted(set(re.findall(r"E\d\d(?:-\d\d[a-e]?)?", text)) - set(by_key)):
         errors.append(f"{name} nhắc {k} không có trong backlog")
 
+    for k, n in re.findall(r"(E\d\d(?:-\d\d[a-e]?)?) \(\[#(\d+)\]", text):
+        if by_key.get(k, {}).get("number") != int(n):
+            errors.append(f"{name} ghi sai số issue của {k}: #{n}")
+
 rows = [r for r in breakdown.split("## 4.")[1].splitlines() if r.startswith("| `") or r.startswith("| U-")]
 for r in rows:
     how = r.split("|")[3].strip()
